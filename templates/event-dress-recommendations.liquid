@@ -1,0 +1,65 @@
+{% comment %}
+  Event Dress Recommendations Page
+  This page lets users tell the theme of their event, then filters dresses from your collection
+{% endcomment %}
+
+<div class="event-recommendations" style="max-width: 800px; margin: 0 auto; padding: 30px; font-family: Arial, sans-serif;">
+  <h1 style="text-align: center;">Find Your Perfect Dress</h1>
+  <p style="text-align: center; font-size: 1.1em;">Tell us about your event and we'll recommend the perfect dresses for you.</p>
+
+  <!-- Form -->
+  <form id="eventForm" style="margin-top: 20px;">
+    <label for="eventTheme" style="display: block; margin-bottom: 8px; font-weight: bold;">What’s the theme or vibe of your event?</label>
+    <input type="text" id="eventTheme" name="eventTheme" placeholder="e.g. Elegant dinner, beach wedding..." 
+           style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 15px;">
+
+    <button type="submit" 
+            style="background: black; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 1em;">
+      Show Recommendations
+    </button>
+  </form>
+
+  <!-- Results -->
+  <div id="recommendations" style="margin-top: 30px;">
+    <!-- Dresses will load here -->
+  </div>
+</div>
+
+<script>
+document.getElementById('eventForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const theme = document.getElementById('eventTheme').value.toLowerCase();
+  const results = document.getElementById('recommendations');
+  results.innerHTML = "<p>Loading matching dresses...</p>";
+
+  // Fetch dresses collection JSON (replace 'dresses' with your collection handle)
+  fetch('/collections/dresses/products.json')
+    .then(res => res.json())
+    .then(data => {
+      const dresses = data.products;
+
+      // Simple match: check if theme word appears in product title or tags
+      const filtered = dresses.filter(product => {
+        const title = product.title.toLowerCase();
+        const tags = product.tags.join(' ').toLowerCase();
+        return title.includes(theme) || tags.includes(theme);
+      });
+
+      if (filtered.length > 0) {
+        results.innerHTML = filtered.map(product => `
+          <div style="border: 1px solid #ddd; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <img src="${product.images[0] ? product.images[0].src : ''}" alt="${product.title}" style="width: 100%; border-radius: 6px;">
+            <h3 style="margin: 10px 0;">${product.title}</h3>
+            <a href="/products/${product.handle}" style="color: white; background: black; padding: 8px 14px; border-radius: 4px; text-decoration: none;">View Product</a>
+          </div>
+        `).join('');
+      } else {
+        results.innerHTML = "<p>No matching dresses found for that theme. Try a different description!</p>";
+      }
+    })
+    .catch(() => {
+      results.innerHTML = "<p>Something went wrong. Please try again later.</p>";
+    });
+});
+</script>

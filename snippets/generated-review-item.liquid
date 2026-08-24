@@ -1,0 +1,272 @@
+{% comment %}
+  Generated Review Item Snippet
+  Renders a single review using the same structure as block reviews
+  Usage: {% render 'generated-review-item', review: review_data, section: section %}
+{% endcomment %}
+
+<li class="rw-container-contant" data-generated-review="true">
+  <div class="review-wrapper">
+    <div class="main-review">
+      <div class="rw-text">
+        <div class="rw-detail">
+          <div style="display: grid;grid-gap: 14px;">
+            <div style="display: flex;align-items: center;justify-content: space-between;">
+              <div class="customer-info" style="display: flex; align-items: center; gap: 12px;">
+                {% if section.settings.show_customer_images %}
+                  <div class="customer-avatar" style="
+                    width: {{ section.settings.customer_image_size }}px;
+                    height: {{ section.settings.customer_image_size }}px;
+                    border-radius: {{ section.settings.customer_image_radius }}px;
+                    overflow: hidden;
+                    flex-shrink: 0;
+                  ">
+                    {% assign name_parts = review.name | split: ' ' %}
+                    {% assign initials = '' %}
+                    {% for part in name_parts %}
+                      {% assign initials = initials | append: part | slice: 0, 1 %}
+                    {% endfor %}
+                    <div class="customer-initials" style="
+                      width: 100%;
+                      height: 100%;
+                      background-color: {{ section.settings.customer_initials_bg }};
+                      color: {{ section.settings.customer_initials_color }};
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-weight: bold;
+                      font-size: {{ section.settings.customer_image_size | times: 0.4 }}px;
+                      text-transform: uppercase;
+                    ">
+                      {{ initials | slice: 0, 2 }}
+                    </div>
+                  </div>
+                {% endif %}
+                
+                <div class="customer-details" style="display: flex; align-items: center; gap: 8px;">
+                  <span class="rw-text-name h2">
+                    {{ review.name }}
+                  </span>
+                  
+                  {% if section.settings.show_country_flags and review.country_code != blank %}
+                    {% assign country_code = review.country_code %}
+                    {% comment %} Handle common country code mappings {% endcomment %}
+                    {% if country_code == 'UK' or country_code == 'EN' or country_code == 'SC' or country_code == 'WA' or country_code == 'NI' %}
+                      {% assign flag_code = 'gb' %}
+                    {% elsif country_code == 'USA' or country_code == 'America' %}
+                      {% assign flag_code = 'us' %}
+                    {% elsif country_code == 'Canada' %}
+                      {% assign flag_code = 'ca' %}
+                    {% elsif country_code == 'Australia' %}
+                      {% assign flag_code = 'au' %}
+                    {% elsif country_code == 'Germany' %}
+                      {% assign flag_code = 'de' %}
+                    {% elsif country_code == 'France' %}
+                      {% assign flag_code = 'fr' %}
+                    {% elsif country_code == 'Spain' %}
+                      {% assign flag_code = 'es' %}
+                    {% elsif country_code == 'Italy' %}
+                      {% assign flag_code = 'it' %}
+                    {% elsif country_code == 'Netherlands' %}
+                      {% assign flag_code = 'nl' %}
+                    {% elsif country_code == 'Belgium' %}
+                      {% assign flag_code = 'be' %}
+                    {% elsif country_code == 'Switzerland' %}
+                      {% assign flag_code = 'ch' %}
+                    {% elsif country_code == 'Austria' %}
+                      {% assign flag_code = 'at' %}
+                    {% elsif country_code == 'Sweden' %}
+                      {% assign flag_code = 'se' %}
+                    {% elsif country_code == 'Norway' %}
+                      {% assign flag_code = 'no' %}
+                    {% elsif country_code == 'Denmark' %}
+                      {% assign flag_code = 'dk' %}
+                    {% elsif country_code == 'Finland' %}
+                      {% assign flag_code = 'fi' %}
+                    {% elsif country_code == 'Poland' %}
+                      {% assign flag_code = 'pl' %}
+                    {% elsif country_code == 'Czech Republic' %}
+                      {% assign flag_code = 'cz' %}
+                    {% elsif country_code == 'Slovakia' %}
+                      {% assign flag_code = 'sk' %}
+                    {% elsif country_code == 'Hungary' %}
+                      {% assign flag_code = 'hu' %}
+                    {% elsif country_code == 'Romania' %}
+                      {% assign flag_code = 'ro' %}
+                    {% elsif country_code == 'Bulgaria' %}
+                      {% assign flag_code = 'bg' %}
+                    {% elsif country_code == 'Greece' %}
+                      {% assign flag_code = 'gr' %}
+                    {% elsif country_code == 'Portugal' %}
+                      {% assign flag_code = 'pt' %}
+                    {% elsif country_code == 'Ireland' %}
+                      {% assign flag_code = 'ie' %}
+                    {% elsif country_code == 'New Zealand' %}
+                      {% assign flag_code = 'nz' %}
+                    {% elsif country_code == 'Japan' %}
+                      {% assign flag_code = 'jp' %}
+                    {% elsif country_code == 'South Korea' %}
+                      {% assign flag_code = 'kr' %}
+                    {% elsif country_code == 'China' %}
+                      {% assign flag_code = 'cn' %}
+                    {% elsif country_code == 'India' %}
+                      {% assign flag_code = 'in' %}
+                    {% elsif country_code == 'Brazil' %}
+                      {% assign flag_code = 'br' %}
+                    {% elsif country_code == 'Mexico' %}
+                      {% assign flag_code = 'mx' %}
+                    {% elsif country_code == 'Argentina' %}
+                      {% assign flag_code = 'ar' %}
+                    {% elsif country_code == 'Chile' %}
+                      {% assign flag_code = 'cl' %}
+                    {% elsif country_code == 'South Africa' %}
+                      {% assign flag_code = 'za' %}
+                    {% else %}
+                      {% assign flag_code = country_code | downcase %}
+                    {% endif %}
+                    
+                    <div class="country-flag" style="
+                      width: 24px;
+                      height: 16px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      flex-shrink: 0;
+                    ">
+                      <img src="https://flagcdn.com/{{ flag_code }}.svg" 
+                           alt="{{ country_code | append: ' flag' }}" 
+                           width="24"
+                           height="16"
+                           loading="lazy"
+                           onerror="this.style.display='none'; this.parentElement.style.display='none';"
+                           style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              
+              <span class="rw-date">
+                {{ review.date }}
+              </span>
+            </div>
+
+            {% if section.settings.star_style == 'star' %}
+                <span class="star-rating" style="zoom: {{ section.settings.star_size }};">
+                  {% assign max_stars = 5 %}
+                  {% assign full_stars = review.rating | floor %}
+                  {% assign half_star = review.rating | minus: full_stars | times: 2 | round %}
+                  {% assign remaining_stars = max_stars | minus: full_stars | minus: half_star %}
+
+                  {% for i in (1..full_stars) %}
+                    <svg class="star full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="{{ section.settings.feature_svg_color }}">
+                      <path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.826 1.608 8.144L12 18.896l-7.544 4.38 1.608-8.144L.587 9.306l8.332-1.151z"/>
+                    </svg>
+                  {% endfor %}
+
+                  {% if half_star == 1 %}
+                    <svg class="star half" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                      <defs>
+                        <linearGradient id="halfStarGradient{{ forloop.index }}">
+                          <stop offset="50%" stop-color="{{ section.settings.feature_svg_color }}"/>
+                          <stop offset="50%" stop-color="{{ section.settings.feature_svg_color_disable }}"/>
+                        </linearGradient>
+                      </defs>
+                      <path fill="url(#halfStarGradient{{ forloop.index }})" d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.826 1.608 8.144L12 18.896l-7.544 4.38 1.608-8.144L.587 9.306l8.332-1.151z"/>
+                    </svg>
+                  {% endif %}
+
+                  {% for i in (1..remaining_stars) %}
+                    <svg class="star empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="{{ section.settings.feature_svg_color_disable }}">
+                      <path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.826 1.608 8.144L12 18.896l-7.544 4.38 1.608-8.144L.587 9.306l8.332-1.151z"/>
+                    </svg>
+                  {% endfor %}
+                </span>
+              {% elsif section.settings.star_style == 'star_bg' %}
+                {% render 'rating-star-background', rating: review.rating, section: section %}
+              {% elsif section.settings.star_style == 'star_bg_2' %}
+                {% render 'rating-star-crisp', rating: review.rating, section: section %}
+              {% endif %}
+            </div>
+
+            <div class="rw-detail-main" style="margin-top:24px;">
+              <div class="rw-text-head h4" style="margin-bottom:10px;">
+                {{ review.title }}
+              </div>
+              <div class="rw-text-main">
+                {{ review.text }}
+              </div>
+              {% if review.image1 != blank %}
+                {% assign img1_width = section.settings.rw_img_size | default: 300 %}
+                <img src="{{ review.image1 }}" 
+                     alt="Review image" 
+                     width="{{ img1_width }}"
+                     height="auto"
+                     loading="lazy" 
+                     class="review-image"
+                     style="max-width: {{section.settings.rw_img_size}}px ; height: auto; object-fit: contain;">
+              {% endif %}
+              {% if review.image2 != blank %}
+                {% assign img2_width = section.settings.rw_img_size | default: 300 %}
+                <img src="{{ review.image2 }}" 
+                     alt="Review image 2" 
+                     width="{{ img2_width }}"
+                     height="auto"
+                     loading="lazy" 
+                     class="review-image"
+                     style="max-width: {{section.settings.rw_img_size}}px; height: auto; object-fit: contain;">
+              {% endif %}
+
+              {% if section.settings.show_footer %}
+                <div class="rw-text-footer">
+                  {% if section.settings.show_product %}
+                    <span style="display: flex;align-items: center;gap: 10px;">
+                      {% if product.images.size > 0 %}
+                        <div
+                          style="
+                            background-image: url('{{ product.images[0] | image_url: width: 300 }}');
+                            background-size: cover;
+                            background-position: center;
+                            width: 50px;
+                            min-width: 50px;
+                            height: 50px;
+                            display:block;
+                            border-radius: {{ section.settings.product_image_radius }}px;
+                          "
+                          role="img"
+                          aria-label="{{ product.title }}"
+                        ></div>
+                      {% endif %}
+                      <span class="lm-text-clip">{{ product.title | escape }}</span>
+                    </span>
+                  {% endif %}
+                  {% if section.settings.like_text != blank %}
+                    <span
+                      {% unless section.settings.show_product %}
+                        style="display: flex;justify-content: space-between;width: 100%;"
+                      {% endunless %}
+                    >
+                      <span>
+                        {{ section.settings.like_text }}
+                      </span>
+                      <span>
+                        <svg enable-background="new 0 0 949.3 949.3" style="height:auto;margin:0 2px 0 10px;width:14px" version="1.1" viewBox="0 0 949.3 949.3" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+                          <path d="m899.3 338.1-355.3-0.4s20.6-84.3 24.3-123.8c2.5-27 3.101-53.9-3.1-80.5-9.2-40-19.5-65-35.9-96-8.8-16.4-25.8-26.6-44.3-26.6h-68.8c-27.7 0-50.101 22.5-50 50.2 0.2 46.3 0.2 108.1-0.8 110.2-27 56.8-58.3 111.3-93.6 163.3-16.1 23.8-33 46.9-52.6 68-8.6 9.2-13.3 21.4-13.3 33.9v437.2c0 12.898 5 25.398 14 34.699 13.4 13.801 37.4 30.199 76.8 30.199 124.3-0.5 325.7-1.6 468.9-0.6 17.9 0.1 34.5-9.299 43.5-24.799l126.3-216.2c8.6-15 13.1-32 13.199-49.299l0.7-259.3c1e-3 -27.7-22.399-50.1-49.999-50.2z"/><path d="m94.8 409.5h-44.8c-27.6 0-50 22.4-50 50v429c0 27.602 22.4 50 50 50h44.7c27.6 0 50-22.398 50-50v-429c0.1-27.6-22.3-50-49.9-50z"/>
+                        </svg>
+                        {{ review.likes | default: 0 }}
+                        <svg enable-background="new 0 0 512 512" style="height:auto;margin:0 2px 0 10px;width:14px" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+                          <path d="m495.97 297.23-24.695 14.225c-9.711 5.598-20.727 8.543-31.945 8.543h-71.329c-8.836 0-16 7.164-16 16v132.16c0 15.375-12.469 27.84-27.844 27.84h-0.094c-11.977 0-22.617-7.668-26.406-19.035l-30.719-80.355c-7.117-18.611-19.844-34.547-36.422-45.598l-70.515-47.012v-240h14.273c11.602 0 22.977-3.152 32.93-9.121l49.594-29.758c9.953-5.969 21.328-9.121 32.93-9.121h136.94c13.852 0 27.32 4.492 38.398 12.801l34.141 25.6c8.054 6.042 12.796 15.527 12.796 25.599v189.5c0 11.443-6.109 22.016-16.031 27.728z"/><path d="m128 304v-240c0-17.672-14.328-32-32-32h-96v304h96c17.672 0 32-14.326 32-32zm-32-208c0 17.672-14.328 32-32 32s-32-14.328-32-32 14.328-32 32-32 32 14.328 32 32z"/>
+                        </svg>
+                        {{ review.dislikes | default: 0 }}
+                      </span>
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if section.settings.show_border %}
+      <lr></lr>
+    {% endif %}
+</li>
+

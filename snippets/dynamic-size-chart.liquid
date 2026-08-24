@@ -1,0 +1,1472 @@
+{% comment %}
+  Dynamic Size Chart Snippet
+  Generates size charts based on product tags and type
+  Usage: {% render 'dynamic-size-chart', product: product %}
+{% endcomment %}
+
+{% assign product_tags = product.tags | join: ',' | downcase %}
+{% assign product_type = product.type | downcase %}
+{% assign product_title_lower = product.title | downcase %}
+
+{% comment %} Detect product category from tags and type {% endcomment %}
+{% assign dress_type = '' %}
+{% assign shoe_type = '' %}
+{% assign is_dress = false %}
+{% assign is_pants = false %}
+{% assign is_skirt = false %}
+{% assign is_top = false %}
+{% assign is_coat = false %}
+{% assign is_jacket = false %}
+{% assign is_bag = false %}
+{% assign is_shoes = false %}
+
+{% comment %} Check for shoes first (before pants to avoid false matches) {% endcomment %}
+{% if product_tags contains 'shoe' or product_tags contains 'heel' or product_tags contains 'sneaker' or product_tags contains 'boot' or product_tags contains 'sandal' or product_tags contains 'flat' or product_type contains 'shoe' or product_type contains 'heel' or product_title_lower contains 'shoe' or product_title_lower contains 'heel' %}
+  {% assign is_shoes = true %}
+  {% if product_tags contains 'heel' or product_title_lower contains 'heel' or product_title_lower contains 'pump' or product_title_lower contains 'stiletto' %}
+    {% assign shoe_type = 'heels' %}
+  {% elsif product_tags contains 'sneaker' or product_title_lower contains 'sneaker' or product_title_lower contains 'athletic' %}
+    {% assign shoe_type = 'sneakers' %}
+  {% elsif product_tags contains 'boot' or product_title_lower contains 'boot' %}
+    {% assign shoe_type = 'boots' %}
+  {% elsif product_tags contains 'sandal' or product_title_lower contains 'sandal' %}
+    {% assign shoe_type = 'sandals' %}
+  {% elsif product_tags contains 'flat' or product_title_lower contains 'flat' %}
+    {% assign shoe_type = 'flats' %}
+  {% else %}
+    {% assign shoe_type = 'standard' %}
+  {% endif %}
+{% comment %} Check for skirts (before pants to avoid false matches) {% endcomment %}
+{% elsif product_tags contains 'skirt' or product_type contains 'skirt' or product_title_lower contains 'skirt' %}
+  {% assign is_skirt = true %}
+{% comment %} Check for dress types in tags {% endcomment %}
+{% elsif product_tags contains 'dress' or product_type contains 'dress' or product_title_lower contains 'dress' %}
+  {% assign is_dress = true %}
+  {% if product_tags contains 'cocktail' or product_tags contains 'evening' or product_tags contains 'formal' %}
+    {% assign dress_type = 'cocktail' %}
+  {% elsif product_tags contains 'casual' or product_tags contains 'day' or product_tags contains 'everyday' %}
+    {% assign dress_type = 'casual' %}
+  {% elsif product_tags contains 'wedding' or product_tags contains 'bridal' or product_tags contains 'gown' %}
+    {% assign dress_type = 'wedding' %}
+  {% elsif product_tags contains 'maxi' or product_tags contains 'long' %}
+    {% assign dress_type = 'maxi' %}
+  {% elsif product_tags contains 'mini' or product_tags contains 'short' %}
+    {% assign dress_type = 'mini' %}
+  {% elsif product_tags contains 'midi' or product_tags contains 'knee' %}
+    {% assign dress_type = 'midi' %}
+  {% else %}
+    {% assign dress_type = 'standard' %}
+  {% endif %}
+{% elsif product_tags contains 'pant' or product_tags contains 'trouser' or product_tags contains 'jean' or product_type contains 'pant' or product_type contains 'trouser' %}
+  {% assign is_pants = true %}
+{% elsif product_tags contains 'top' or product_tags contains 'shirt' or product_tags contains 'blouse' or product_type contains 'top' or product_type contains 'shirt' %}
+  {% assign is_top = true %}
+{% elsif product_tags contains 'coat' or product_type contains 'coat' %}
+  {% assign is_coat = true %}
+{% elsif product_tags contains 'jacket' or product_type contains 'jacket' %}
+  {% assign is_jacket = true %}
+{% elsif product_tags contains 'bag' or product_type contains 'bag' %}
+  {% assign is_bag = true %}
+{% endif %}
+
+{% comment %} Size Chart Data - Standard Dress Sizes {% endcomment %}
+{% if is_dress %}
+  <div class="dynamic-size-chart" data-product-type="dress">
+    <h3 class="size-chart-title">DRESSES SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>US/CAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>32-33</td>
+            <td>24-25</td>
+            <td>34-35</td>
+            <td>0/1</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>34-35</td>
+            <td>26-27</td>
+            <td>36-37</td>
+            <td>3/5</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>36-37</td>
+            <td>28-29</td>
+            <td>38-39</td>
+            <td>7/9</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>38-40</td>
+            <td>30.5-32</td>
+            <td>40-42</td>
+            <td>11/13</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>42-44</td>
+            <td>33 1/2</td>
+            <td>44 1/2</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>46-48</td>
+            <td>37-38.5</td>
+            <td>47-48.5</td>
+            <td>14/16</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>50-52</td>
+            <td>40-42</td>
+            <td>50-52</td>
+            <td>18/20</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>54-56</td>
+            <td>44-46</td>
+            <td>54-56</td>
+            <td>22/24</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>UK</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>81-84</td>
+            <td>61-64</td>
+            <td>86-89</td>
+            <td>2/4</td>
+            <td>32/34</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>86-89</td>
+            <td>66-69</td>
+            <td>91-94</td>
+            <td>6/8</td>
+            <td>36/38</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>91-94</td>
+            <td>71-74</td>
+            <td>97-99</td>
+            <td>10/12</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>97-102</td>
+            <td>77-81</td>
+            <td>102-107</td>
+            <td>14</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>107-112</td>
+            <td>85</td>
+            <td>113</td>
+            <td>16</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>117-122</td>
+            <td>94-98</td>
+            <td>119-123</td>
+            <td>18</td>
+            <td>44/46</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>127-132</td>
+            <td>102-107</td>
+            <td>127-132</td>
+            <td>20/22</td>
+            <td>48/50</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>137-142</td>
+            <td>112-117</td>
+            <td>137-142</td>
+            <td>24/26</td>
+            <td>52/54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-chart-note"><em>Measure around the fullest part of your bust, natural waistline, and fullest part of your hips. For best fit, choose the size that matches your largest measurement.</em></p>
+  </div>
+
+{% elsif is_pants %}
+  <div class="dynamic-size-chart" data-product-type="pants">
+    <h3 class="size-chart-title">JEANS & BOTTOMS SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>US/CAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>24-25</td>
+            <td>35-36</td>
+            <td>0/1</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>26-27</td>
+            <td>37-38</td>
+            <td>3/5</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>28-29</td>
+            <td>39-40</td>
+            <td>7/9</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>30.5-32</td>
+            <td>41.5-43</td>
+            <td>11/13</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>33 1/2</td>
+            <td>44 1/2</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>37-38.5</td>
+            <td>47-48.5</td>
+            <td>14/16</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>40-42</td>
+            <td>50-52</td>
+            <td>18/20</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>44-46</td>
+            <td>54-56</td>
+            <td>22/24</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>UK</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>61-64</td>
+            <td>89-91</td>
+            <td>2/4</td>
+            <td>32/34</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>66-69</td>
+            <td>94-97</td>
+            <td>6/8</td>
+            <td>36/38</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>71-74</td>
+            <td>99-102</td>
+            <td>10/12</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>77-81</td>
+            <td>105-109</td>
+            <td>14</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>85</td>
+            <td>113</td>
+            <td>16</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>94-98</td>
+            <td>119-123</td>
+            <td>18</td>
+            <td>44/46</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>102-107</td>
+            <td>127-132</td>
+            <td>20/22</td>
+            <td>48/50</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>112-117</td>
+            <td>137-142</td>
+            <td>24/26</td>
+            <td>52/54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% elsif is_skirt %}
+  <div class="dynamic-size-chart" data-product-type="skirt">
+    <h3 class="size-chart-title">SKIRTS SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>US/CAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>24-25</td>
+            <td>35-36</td>
+            <td>0/1</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>26-27</td>
+            <td>37-38</td>
+            <td>3/5</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>28-29</td>
+            <td>39-40</td>
+            <td>7/9</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>30.5-32</td>
+            <td>41.5-43</td>
+            <td>11/13</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>33 1/2</td>
+            <td>44 1/2</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>37-38.5</td>
+            <td>47-48.5</td>
+            <td>14/16</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>40-42</td>
+            <td>50-52</td>
+            <td>18/20</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>44-46</td>
+            <td>54-56</td>
+            <td>22/24</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>UK</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>61-64</td>
+            <td>89-91</td>
+            <td>2/4</td>
+            <td>32/34</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>66-69</td>
+            <td>94-97</td>
+            <td>6/8</td>
+            <td>36/38</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>71-74</td>
+            <td>99-102</td>
+            <td>10/12</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>77-81</td>
+            <td>105-109</td>
+            <td>14</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>85</td>
+            <td>113</td>
+            <td>16</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>94-98</td>
+            <td>119-123</td>
+            <td>18</td>
+            <td>44/46</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>102-107</td>
+            <td>127-132</td>
+            <td>20/22</td>
+            <td>48/50</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>112-117</td>
+            <td>137-142</td>
+            <td>24/26</td>
+            <td>52/54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-chart-note"><em>Measure around your natural waistline and the fullest part of your hips. For best fit, choose the size that matches your largest measurement.</em></p>
+  </div>
+
+{% elsif is_shoes %}
+  <div class="dynamic-size-chart" data-product-type="shoes">
+    <h3 class="size-chart-title">{% if shoe_type == 'heels' %}HEELS SIZE GUIDE{% elsif shoe_type == 'sneakers' %}SNEAKERS SIZE GUIDE{% elsif shoe_type == 'boots' %}BOOTS SIZE GUIDE{% elsif shoe_type == 'sandals' %}SANDALS SIZE GUIDE{% elsif shoe_type == 'flats' %}FLATS SIZE GUIDE{% else %}SHOES SIZE GUIDE{% endif %}</h3>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table shoes-size-table">
+        <thead>
+          <tr>
+            <th>US</th>
+            <th>UK</th>
+            <th>EU</th>
+            <th>Foot Length (in.)</th>
+            <th>Foot Length (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>3</td>
+            <td>35</td>
+            <td>8 5/8</td>
+            <td>22.0</td>
+          </tr>
+          <tr>
+            <td><strong>5.5</strong></td>
+            <td>3.5</td>
+            <td>35.5</td>
+            <td>8 7/8</td>
+            <td>22.5</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>4</td>
+            <td>36</td>
+            <td>9</td>
+            <td>22.9</td>
+          </tr>
+          <tr>
+            <td><strong>6.5</strong></td>
+            <td>4.5</td>
+            <td>36.5</td>
+            <td>9 1/8</td>
+            <td>23.3</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>5</td>
+            <td>37</td>
+            <td>9 1/4</td>
+            <td>23.7</td>
+          </tr>
+          <tr>
+            <td><strong>7.5</strong></td>
+            <td>5.5</td>
+            <td>37.5</td>
+            <td>9 3/8</td>
+            <td>24.1</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td>6</td>
+            <td>38</td>
+            <td>9 1/2</td>
+            <td>24.5</td>
+          </tr>
+          <tr>
+            <td><strong>8.5</strong></td>
+            <td>6.5</td>
+            <td>38.5</td>
+            <td>9 5/8</td>
+            <td>24.9</td>
+          </tr>
+          <tr>
+            <td><strong>9</strong></td>
+            <td>7</td>
+            <td>39</td>
+            <td>9 3/4</td>
+            <td>25.3</td>
+          </tr>
+          <tr>
+            <td><strong>9.5</strong></td>
+            <td>7.5</td>
+            <td>39.5</td>
+            <td>9 7/8</td>
+            <td>25.7</td>
+          </tr>
+          <tr>
+            <td><strong>10</strong></td>
+            <td>8</td>
+            <td>40</td>
+            <td>10</td>
+            <td>25.9</td>
+          </tr>
+          <tr>
+            <td><strong>10.5</strong></td>
+            <td>8.5</td>
+            <td>40.5</td>
+            <td>10 1/8</td>
+            <td>26.3</td>
+          </tr>
+          <tr>
+            <td><strong>11</strong></td>
+            <td>9</td>
+            <td>41</td>
+            <td>10 1/4</td>
+            <td>26.7</td>
+          </tr>
+          <tr>
+            <td><strong>11.5</strong></td>
+            <td>9.5</td>
+            <td>41.5</td>
+            <td>10 3/8</td>
+            <td>27.1</td>
+          </tr>
+          <tr>
+            <td><strong>12</strong></td>
+            <td>10</td>
+            <td>42</td>
+            <td>10 1/2</td>
+            <td>27.5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="size-chart-measurement-guide">
+      <h4 style="font-size: 14px; font-weight: 600; margin: 16px 0 8px 0;">How to Measure Your Foot:</h4>
+      <ol style="font-size: 13px; line-height: 1.6; padding-left: 20px; margin: 0;">
+        <li>Place your foot on a piece of paper and trace around it</li>
+        <li>Measure from the heel to the longest toe</li>
+        <li>Measure in the evening when your feet are at their largest</li>
+        <li>{% if shoe_type == 'heels' %}For heels, we recommend going up 1/2 size for comfort{% elsif shoe_type == 'sneakers' %}For sneakers, measure with the socks you'll wear{% elsif shoe_type == 'boots' %}For boots, measure with the socks you'll wear{% else %}Use the measurement to find your size in the chart above{% endif %}</li>
+      </ol>
+      {% if shoe_type == 'heels' %}
+      <p style="font-size: 12px; color: #666; margin-top: 12px; font-style: italic;"><strong>Heels Sizing Tip:</strong> If you're between sizes, we recommend sizing up. Heels with pointed toes may require going up 1/2 to 1 full size.</p>
+      {% endif %}
+    </div>
+  </div>
+
+{% elsif is_top %}
+  <div class="dynamic-size-chart" data-product-type="top">
+    <h3 class="size-chart-title">TOPS & SHIRTS SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>US/CAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>32-33</td>
+            <td>24-25</td>
+            <td>0/1</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>34-35</td>
+            <td>26-27</td>
+            <td>3/5</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>36-37</td>
+            <td>28-29</td>
+            <td>7/9</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>38-40</td>
+            <td>30.5-32</td>
+            <td>11/13</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>42-44</td>
+            <td>33 1/2</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>46-48</td>
+            <td>37-38.5</td>
+            <td>14/16</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>50-52</td>
+            <td>40-42</td>
+            <td>18/20</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>54-56</td>
+            <td>44-46</td>
+            <td>22/24</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>UK</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>81-84</td>
+            <td>61-64</td>
+            <td>2/4</td>
+            <td>32/34</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>86-89</td>
+            <td>66-69</td>
+            <td>6/8</td>
+            <td>36/38</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>91-94</td>
+            <td>71-74</td>
+            <td>10/12</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>97-102</td>
+            <td>77-81</td>
+            <td>14</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>107-112</td>
+            <td>85</td>
+            <td>16</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>117-122</td>
+            <td>94-98</td>
+            <td>18</td>
+            <td>44/46</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>127-132</td>
+            <td>102-107</td>
+            <td>20/22</td>
+            <td>48/50</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>137-142</td>
+            <td>112-117</td>
+            <td>24/26</td>
+            <td>52/54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-chart-note"><em>Measure around the fullest part of your bust and your natural waistline. For best fit, choose the size that matches your largest measurement.</em></p>
+  </div>
+
+{% elsif is_coat %}
+  <div class="dynamic-size-chart" data-product-type="coat">
+    <h3 class="size-chart-title">COATS SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>US/CAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>32-33</td>
+            <td>24-25</td>
+            <td>0/1</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>34-35</td>
+            <td>26-27</td>
+            <td>3/5</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>36-37</td>
+            <td>28-29</td>
+            <td>7/9</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>38-40</td>
+            <td>30.5-32</td>
+            <td>11/13</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>42-44</td>
+            <td>33 1/2</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>46-48</td>
+            <td>37-38.5</td>
+            <td>14/16</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>50-52</td>
+            <td>40-42</td>
+            <td>18/20</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>54-56</td>
+            <td>44-46</td>
+            <td>22/24</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>UK</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>81-84</td>
+            <td>61-64</td>
+            <td>2/4</td>
+            <td>32/34</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>86-89</td>
+            <td>66-69</td>
+            <td>6/8</td>
+            <td>36/38</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>91-94</td>
+            <td>71-74</td>
+            <td>10/12</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>97-102</td>
+            <td>77-81</td>
+            <td>14</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>107-112</td>
+            <td>85</td>
+            <td>16</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>117-122</td>
+            <td>94-98</td>
+            <td>18</td>
+            <td>44/46</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>127-132</td>
+            <td>102-107</td>
+            <td>20/22</td>
+            <td>48/50</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>137-142</td>
+            <td>112-117</td>
+            <td>24/26</td>
+            <td>52/54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-chart-note"><em>Measure around the fullest part of your bust and your natural waistline. Coats should fit comfortably over your regular clothing.</em></p>
+  </div>
+
+{% elsif is_jacket %}
+  <div class="dynamic-size-chart" data-product-type="jacket">
+    <h3 class="size-chart-title">JACKETS SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>US/CAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>32-33</td>
+            <td>24-25</td>
+            <td>0/1</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>34-35</td>
+            <td>26-27</td>
+            <td>3/5</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>36-37</td>
+            <td>28-29</td>
+            <td>7/9</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>38-40</td>
+            <td>30.5-32</td>
+            <td>11/13</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>42-44</td>
+            <td>33 1/2</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>46-48</td>
+            <td>37-38.5</td>
+            <td>14/16</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>50-52</td>
+            <td>40-42</td>
+            <td>18/20</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>54-56</td>
+            <td>44-46</td>
+            <td>22/24</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>UK</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>81-84</td>
+            <td>61-64</td>
+            <td>2/4</td>
+            <td>32/34</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>86-89</td>
+            <td>66-69</td>
+            <td>6/8</td>
+            <td>36/38</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>91-94</td>
+            <td>71-74</td>
+            <td>10/12</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>97-102</td>
+            <td>77-81</td>
+            <td>14</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>107-112</td>
+            <td>85</td>
+            <td>16</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>117-122</td>
+            <td>94-98</td>
+            <td>18</td>
+            <td>44/46</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>127-132</td>
+            <td>102-107</td>
+            <td>20/22</td>
+            <td>48/50</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>137-142</td>
+            <td>112-117</td>
+            <td>24/26</td>
+            <td>52/54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-chart-note"><em>Measure around the fullest part of your bust and your natural waistline. Jackets should allow comfortable movement and layering.</em></p>
+  </div>
+
+{% elsif is_bag %}
+  <div class="dynamic-size-chart" data-product-type="bag">
+    <h3 class="size-chart-title">BAGS SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Length</th>
+            <th>Width</th>
+            <th>Height</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Small</strong></td>
+            <td>8-10</td>
+            <td>3-4</td>
+            <td>6-8</td>
+          </tr>
+          <tr>
+            <td><strong>Medium</strong></td>
+            <td>11-13</td>
+            <td>4-5</td>
+            <td>8-10</td>
+          </tr>
+          <tr>
+            <td><strong>Large</strong></td>
+            <td>14-16</td>
+            <td>5-6</td>
+            <td>10-12</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Length</th>
+            <th>Width</th>
+            <th>Height</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Small</strong></td>
+            <td>20-25</td>
+            <td>8-10</td>
+            <td>15-20</td>
+          </tr>
+          <tr>
+            <td><strong>Medium</strong></td>
+            <td>28-33</td>
+            <td>10-13</td>
+            <td>20-25</td>
+          </tr>
+          <tr>
+            <td><strong>Large</strong></td>
+            <td>36-41</td>
+            <td>13-15</td>
+            <td>25-30</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-chart-note"><em>Measurements are approximate and may vary by style. Length × Width × Height dimensions.</em></p>
+  </div>
+
+{% else %}
+  {% comment %} Generic size chart as fallback {% endcomment %}
+  <div class="dynamic-size-chart" data-product-type="generic">
+    <h3 class="size-chart-title">SIZE GUIDE</h3>
+    <div class="size-chart-unit-toggle">
+      <button class="unit-btn active" data-unit="inches">in.</button>
+      <button class="unit-btn" data-unit="cm">cm</button>
+    </div>
+    <div class="size-chart-table-wrapper">
+      <table class="size-chart-table" data-unit="inches">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>US/CAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>32-33</td>
+            <td>24-25</td>
+            <td>34-35</td>
+            <td>0/1</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>34-35</td>
+            <td>26-27</td>
+            <td>36-37</td>
+            <td>3/5</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>36-37</td>
+            <td>28-29</td>
+            <td>38-39</td>
+            <td>7/9</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>38-40</td>
+            <td>30.5-32</td>
+            <td>40-42</td>
+            <td>11/13</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>42-44</td>
+            <td>33 1/2</td>
+            <td>44 1/2</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>46-48</td>
+            <td>37-38.5</td>
+            <td>47-48.5</td>
+            <td>14/16</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>50-52</td>
+            <td>40-42</td>
+            <td>50-52</td>
+            <td>18/20</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>54-56</td>
+            <td>44-46</td>
+            <td>54-56</td>
+            <td>22/24</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="size-chart-table" data-unit="cm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>Hips</th>
+            <th>UK</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong></td>
+            <td>81-84</td>
+            <td>61-64</td>
+            <td>86-89</td>
+            <td>2/4</td>
+            <td>32/34</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>86-89</td>
+            <td>66-69</td>
+            <td>91-94</td>
+            <td>6/8</td>
+            <td>36/38</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>91-94</td>
+            <td>71-74</td>
+            <td>97-99</td>
+            <td>10/12</td>
+            <td>40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>97-102</td>
+            <td>77-81</td>
+            <td>102-107</td>
+            <td>14</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>107-112</td>
+            <td>85</td>
+            <td>113</td>
+            <td>16</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td><strong>1X</strong></td>
+            <td>117-122</td>
+            <td>94-98</td>
+            <td>119-123</td>
+            <td>18</td>
+            <td>44/46</td>
+          </tr>
+          <tr>
+            <td><strong>2X</strong></td>
+            <td>127-132</td>
+            <td>102-107</td>
+            <td>127-132</td>
+            <td>20/22</td>
+            <td>48/50</td>
+          </tr>
+          <tr>
+            <td><strong>3X</strong></td>
+            <td>137-142</td>
+            <td>112-117</td>
+            <td>137-142</td>
+            <td>24/26</td>
+            <td>52/54</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-chart-note"><em>Measure around the fullest part of your bust, natural waistline, and fullest part of your hips. For best fit, choose the size that matches your largest measurement.</em></p>
+  </div>
+{% endif %}
+
+<style>
+  .dynamic-size-chart {
+    padding: 20px;
+    max-width: 100%;
+  }
+  
+  .size-chart-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .size-chart-unit-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    justify-content: flex-start;
+  }
+  
+  .unit-btn {
+    padding: 6px 16px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #333;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+  }
+  
+  .unit-btn:hover {
+    background-color: #f5f5f5;
+  }
+  
+  .unit-btn.active {
+    background-color: #e0e0e0;
+    border-color: #999;
+    font-weight: 600;
+  }
+  
+  .size-chart-table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+  
+  .size-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 0 auto;
+  }
+  
+  .size-chart-table th {
+    background-color: #f5f5f5;
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #ddd;
+  }
+  
+  .size-chart-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid #ddd;
+  }
+  
+  .size-chart-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+  }
+  
+  .size-chart-table tbody tr:hover {
+    background-color: #f0f0f0;
+  }
+  
+  .size-chart-note {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    margin-top: 12px;
+    font-style: italic;
+  }
+  
+  .size-chart-measurement-guide {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+  }
+  
+  .size-chart-measurement-guide h4 {
+    color: #333;
+  }
+  
+  .size-chart-measurement-guide ol {
+    color: #555;
+  }
+  
+  .shoes-size-table {
+    font-size: 13px;
+  }
+  
+  .shoes-size-table th,
+  .shoes-size-table td {
+    padding: 10px 6px;
+  }
+  
+  @media (max-width: 749px) {
+    .dynamic-size-chart {
+      padding: 16px;
+    }
+    
+    .size-chart-title {
+      font-size: 16px;
+    }
+    
+    .size-chart-table {
+      font-size: 12px;
+    }
+    
+    .size-chart-table th,
+    .size-chart-table td {
+      padding: 8px 4px;
+    }
+    
+    .unit-btn {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sizeCharts = document.querySelectorAll('.dynamic-size-chart');
+    
+    sizeCharts.forEach(function(chart) {
+      const toggleButtons = chart.querySelectorAll('.unit-btn');
+      const tables = chart.querySelectorAll('.size-chart-table');
+      
+      toggleButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const unit = this.getAttribute('data-unit');
+          
+          // Update button states
+          toggleButtons.forEach(function(b) {
+            b.classList.remove('active');
+          });
+          this.classList.add('active');
+          
+          // Show/hide tables
+          tables.forEach(function(table) {
+            if (table.getAttribute('data-unit') === unit) {
+              table.style.display = 'table';
+            } else {
+              table.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  });
+</script>
+

@@ -1,0 +1,589 @@
+{% comment %}
+  Landing Offer 2 - rebuilt to match provided mock
+{% endcomment %}
+{%- # theme-check-disable UndefinedObject -%}
+<section class="landing2 landing2--{{ section.id }}">
+  <style>
+    .landing2--{{ section.id }} {
+      --bg: {{ section.settings.section_background | default: '#f7f2ed' }};
+      --text: {{ section.settings.text_color | default: '#2b2017' }};
+      --muted: {{ section.settings.muted_text_color | default: '#6b5b51' }};
+      --accent: {{ section.settings.accent_color | default: '#b89a83' }};
+      --btn-text: {{ section.settings.button_text_color | default: '#ffffff' }};
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .landing2--{{ section.id }} .band {
+      padding: 18px 14px;
+      text-align: center;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .landing2--{{ section.id }} .logo { font-family: "Playfair Display", serif; letter-spacing: 0.2em; font-size: 16px; }
+    .landing2--{{ section.id }} .band img {
+      max-height: 52px;
+      max-width: 200px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .landing2--{{ section.id }} .band { padding: 14px 12px; }
+      .landing2--{{ section.id }} .band img { max-height: 46px; max-width: 180px; }
+    }
+    .landing2--{{ section.id }} .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      background: #e8e2db;
+      color: var(--text);
+    }
+    .landing2--{{ section.id }} .hero__media {
+      position: absolute;
+      inset: 0;
+    }
+    .landing2--{{ section.id }} .hero__media img,
+    .landing2--{{ section.id }} .hero__media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .landing2--{{ section.id }} .hero__media--mobile { display: none; }
+    .landing2--{{ section.id }} .hero__overlay {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 112px 18px 90px;
+      text-align: center;
+    }
+    .landing2--{{ section.id }} .hero__heading { font-family: "Playfair Display", serif; font-size: clamp(34px, 6vw, 48px); line-height: 1.18; font-weight: 500; letter-spacing: 0.01em; margin: 8px auto 16px; color: var(--text); max-width: 520px; text-align: center; }
+    .landing2--{{ section.id }} .hero__heading br { display: block; }
+    .landing2--{{ section.id }} .hero__subheading { font-family: "Georgia", "Times New Roman", serif; font-size: 17px; line-height: 1.65; letter-spacing: 0.01em; margin: 0 auto 18px; color: var(--text); max-width: 520px; text-align: center; }
+    .landing2--{{ section.id }} .hero__subheading br { display: block; }
+    .landing2--{{ section.id }} .countdown-row {
+      display: inline-flex;
+      gap: 8px;
+      margin: 10px 0 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .landing2--{{ section.id }} .countdown-box {
+      min-width: 70px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(0,0,0,0.06);
+      text-align: center;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+    }
+    .landing2--{{ section.id }} .countdown-box .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+    .landing2--{{ section.id }} .form-wrap {
+      margin-top: 14px;
+      display: inline-block;
+      text-align: left;
+      max-width: 520px;
+      width: 100%;
+    }
+    .landing2--{{ section.id }} .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .landing2--{{ section.id }} .form-row input {
+      padding: 12px 14px;
+      border: 1px solid rgba(0,0,0,0.16);
+      border-radius: 4px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      background: #fdfbf8;
+      letter-spacing: 0.01em;
+    }
+    .landing2--{{ section.id }} .form-row input::placeholder { color: #9d8d82; }
+    .landing2--{{ section.id }} .btn {
+      background: var(--accent);
+      color: var(--btn-text);
+      border: none;
+      padding: 14px 26px;
+      border-radius: 4px;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      font-family: "Playfair Display", serif;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .landing2--{{ section.id }} .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+    .landing2--{{ section.id }} .form-wrap .btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .landing2--{{ section.id }} .privacy {
+      font-size: 13px;
+      color: #5f5249;
+      margin-top: 10px;
+      letter-spacing: 0.01em;
+    }
+    .landing2--{{ section.id }} .offer-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .landing2--{{ section.id }} .offer-modal.is-active { opacity: 1; pointer-events: auto; }
+    .landing2--{{ section.id }} .offer-modal__card {
+      background: #fff;
+      max-width: 420px;
+      width: 100%;
+      padding: 26px 22px;
+      border-radius: 12px;
+      box-shadow: 0 22px 56px rgba(0,0,0,0.22);
+      text-align: center;
+      position: relative;
+      color: var(--text);
+    }
+    .landing2--{{ section.id }} .offer-modal__close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .landing2--{{ section.id }} .offer-modal__kicker { font-size: 13px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .landing2--{{ section.id }} .offer-modal__title { font-family: "Playfair Display", serif; font-size: 24px; margin: 0 0 8px; }
+    .landing2--{{ section.id }} .offer-modal__body { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 0 12px; }
+    .landing2--{{ section.id }} .offer-modal__code {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      padding: 12px 16px;
+      border: 1px dashed var(--accent);
+      display: inline-block;
+      margin: 12px 0 8px;
+      border-radius: 6px;
+      background: #fdf6f0;
+      color: var(--text);
+    }
+    .landing2--{{ section.id }} .offer-modal__actions { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .landing2--{{ section.id }} .offer-modal__primary {
+      background: var(--accent);
+      color: var(--btn-text);
+      border: none;
+      padding: 12px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: "Playfair Display", serif;
+      letter-spacing: 0.04em;
+    }
+    .landing2--{{ section.id }} .offer-modal__secondary {
+      display: inline-block;
+      color: var(--text);
+      text-decoration: underline;
+      font-size: 14px;
+    }
+    .landing2--{{ section.id }} .testimonials {
+      background: #f7f2ed;
+      padding: 22px 18px 22px;
+      text-align: center;
+      color: var(--text);
+    }
+    .landing2--{{ section.id }} .stars { color: var(--accent); letter-spacing: 0.12em; margin-bottom: 8px; }
+    .landing2--{{ section.id }} .quotes {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+      min-height: 110px;
+    }
+    .landing2--{{ section.id }} .quote {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+      font-family: "Georgia", "Times New Roman", serif;
+      letter-spacing: 0.01em;
+      text-align: center;
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      padding: 0 18px;
+      transition: opacity 0.4s ease;
+    }
+    .landing2--{{ section.id }} .quote.is-active { opacity: 1; position: relative; }
+    .landing2--{{ section.id }} .quote .name { display: block; margin-top: 6px; letter-spacing: 0.14em; font-weight: 600; color: var(--text); font-family: "Playfair Display", serif; font-size: 13px; }
+    .landing2--{{ section.id }} .mid-cta {
+      padding: 48px 18px;
+      text-align: center;
+      color: var(--text);
+      background: #f9f5f0;
+    }
+    .landing2--{{ section.id }} .mid-cta h3 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 4vw, 34px);
+      margin: 0 0 12px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .landing2--{{ section.id }} .mid-cta p { margin: 0 0 18px; color: var(--muted); line-height: 1.7; letter-spacing: 0.01em; }
+    .landing2--{{ section.id }} .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding: 0 14px 36px;
+    }
+    .landing2--{{ section.id }} .gallery img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      min-height: 220px;
+    }
+    @media (max-width: 768px) {
+      .landing2--{{ section.id }} .hero__media--desktop { display: none; }
+      .landing2--{{ section.id }} .hero__media--mobile { display: block; }
+      .landing2--{{ section.id }} .hero__overlay { padding: 80px 12px 70px; }
+      .landing2--{{ section.id }} .hero { min-height: 520px; }
+      .landing2--{{ section.id }} .hero__media--mobile img,
+      .landing2--{{ section.id }} .hero__media--mobile video { object-fit: cover; aspect-ratio: 9/16; }
+      .landing2--{{ section.id }} .form-wrap { max-width: 100%; }
+      .landing2--{{ section.id }} .form-row { grid-template-columns: 1fr; gap: 8px; }
+      .landing2--{{ section.id }} .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 0 10px 24px;
+      }
+      .landing2--{{ section.id }} .gallery img {
+        object-fit: cover;
+        width: 100%;
+        height: 180px;
+        min-height: 0;
+        max-height: 220px;
+        background: #f7f2ed;
+      }
+    }
+  </style>
+
+  <div class="band">
+    {% if section.settings.logo_image != blank %}
+      {{ section.settings.logo_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: section.settings.logo_alt }}
+    {% else %}
+      <span class="logo">{{ section.settings.logo_text }}</span>
+    {% endif %}
+  </div>
+
+  <div class="hero">
+    <div class="hero__media hero__media--desktop">
+      {% if section.settings.hero_video_url != blank %}
+        <video src="{{ section.settings.hero_video_url }}" autoplay loop muted playsinline aria-label="{{ section.settings.hero_alt | escape }}"></video>
+      {% elsif section.settings.hero_image != blank %}
+        {{ section.settings.hero_image | image_url: width: 2400 | image_tag: loading: 'lazy', alt: section.settings.hero_alt }}
+      {% endif %}
+    </div>
+    <div class="hero__media hero__media--mobile">
+      {% if section.settings.hero_video_mobile_url != blank %}
+        <video src="{{ section.settings.hero_video_mobile_url }}" autoplay loop muted playsinline aria-label="{{ section.settings.hero_alt | escape }}"></video>
+      {% elsif section.settings.hero_image_mobile != blank %}
+        {{ section.settings.hero_image_mobile | image_url: width: 1400 | image_tag: loading: 'lazy', alt: section.settings.hero_alt }}
+      {% elsif section.settings.hero_image != blank %}
+        {{ section.settings.hero_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: section.settings.hero_alt }}
+      {% endif %}
+    </div>
+    <div class="hero__overlay" id="form-band-{{ section.id }}">
+      <div class="logo">{{ section.settings.logo_text }}</div>
+      <div class="hero__heading">{{ section.settings.hero_heading | newline_to_br }}</div>
+      <div class="hero__subheading">{{ section.settings.hero_subheading | newline_to_br }}</div>
+      <div class="privacy" style="margin-bottom:6px; color:#f8f5f1;">Offer ends in:</div>
+      <div class="countdown-row">
+        <div class="countdown-box"><span id="cd-days-{{ section.id }}">02</span><span class="label">Days</span></div>
+        <div class="countdown-box"><span id="cd-hours-{{ section.id }}">13</span><span class="label">Hours</span></div>
+        <div class="countdown-box"><span id="cd-mins-{{ section.id }}">05</span><span class="label">Mins</span></div>
+        <div class="countdown-box"><span id="cd-secs-{{ section.id }}">42</span><span class="label">Secs</span></div>
+      </div>
+      {% assign form_id_2 = 'landing-offer-2-form-' | append: section.id %}
+      {% form 'contact', id: form_id_2 %}
+        <input type="hidden" name="contact[tags]" value="landing-offer-2, prospect">
+        <div class="form-wrap">
+          <div class="form-row">
+            <input type="text" name="contact[first_name]" placeholder="{{ section.settings.first_name_placeholder }}" aria-label="{{ section.settings.first_name_placeholder }}">
+            <input type="email" name="contact[email]" placeholder="{{ section.settings.email_placeholder }}" aria-label="{{ section.settings.email_placeholder }}" required>
+          </div>
+          <button class="btn" type="submit">{{ section.settings.hero_cta_label }}</button>
+        </div>
+        {% if form.posted_successfully? %}
+          <div class="form-status" role="status" data-form-success="true">{{ section.settings.success_message }}</div>
+        {% elsif form.errors %}
+          <div class="form-status" role="alert">{{ form.errors | default_errors }}</div>
+        {% endif %}
+      {% endform %}
+      <div class="privacy">{{ section.settings.hero_privacy }}</div>
+    </div>
+  </div>
+
+  <div class="testimonials">
+    <div class="stars">★★★★★</div>
+    <div class="quotes" data-quotes>
+      {% assign has_blocks = false %}
+      {% for block in section.blocks %}
+        {% if block.type == 'testimonial' %}
+          {% assign has_blocks = true %}
+          <div class="quote{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+            "{{ block.settings.quote }}"
+            <span class="name">{{ block.settings.name }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+      {% unless has_blocks %}
+        <div class="quote is-active">"The compliments don't stop. The quality is unreal."<span class="name">NAOMI</span></div>
+        <div class="quote">"Every piece feels timeless. I've never felt more confident."<span class="name">ISABELLE</span></div>
+        <div class="quote">"Effortless elegance. I'm obsessed with every detail."<span class="name">CLAIRE</span></div>
+        <div class="quote">"The craftsmanship feels bespoke. Worth every cent."<span class="name">MAYA</span></div>
+        <div class="quote">"Quiet luxury, noticeable quality. I'm hooked."<span class="name">EMMA</span></div>
+      {% endunless %}
+    </div>
+  </div>
+
+  <div class="mid-cta">
+    <h3>{{ section.settings.mid_heading }}</h3>
+    <p>{{ section.settings.mid_body }}</p>
+    <button class="btn" type="button" data-scroll-target="#form-band-{{ section.id }}">{{ section.settings.mid_cta }}</button>
+  </div>
+
+  <div class="gallery">
+    {% if section.settings.gallery_image_1 != blank %}
+      {{ section.settings.gallery_image_1 | image_url: width: 1200 | image_tag: loading: 'lazy', alt: section.settings.gallery_image_1_alt }}
+    {% endif %}
+    {% if section.settings.gallery_image_2 != blank %}
+      {{ section.settings.gallery_image_2 | image_url: width: 1200 | image_tag: loading: 'lazy', alt: section.settings.gallery_image_2_alt }}
+    {% endif %}
+    {% if section.settings.gallery_image_3 != blank %}
+      {{ section.settings.gallery_image_3 | image_url: width: 1200 | image_tag: loading: 'lazy', alt: section.settings.gallery_image_3_alt }}
+    {% endif %}
+  </div>
+
+  <div class="offer-modal" id="offer-modal-{{ section.id }}" aria-hidden="true">
+    <div class="offer-modal__card">
+      <button class="offer-modal__close" type="button" data-close-modal>&times;</button>
+      <div class="offer-modal__kicker">{{ section.settings.modal_kicker }}</div>
+      <div class="offer-modal__title">{{ section.settings.modal_title }}</div>
+      <div class="offer-modal__body">{{ section.settings.modal_body }}</div>
+      <div class="offer-modal__code" data-offer-code>{{ section.settings.offer_code }}</div>
+      <div class="offer-modal__actions">
+        <button class="offer-modal__primary" type="button" data-copy-code>{{ section.settings.modal_primary_label }}</button>
+        <a class="offer-modal__secondary" href="{{ section.settings.secondary_cta_url }}" target="{{ section.settings.secondary_cta_target }}">{{ section.settings.modal_secondary_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    var timer;
+    function runSection() {
+      var sectionEl = document.querySelector('.landing2--{{ section.id }}');
+      if (!sectionEl) return;
+
+      var durHours = {{ section.settings.countdown_hours | default: 48 }};
+      var targetKey = 'landing2-countdown-{{ section.id }}';
+      var target;
+      try {
+        var stored = localStorage.getItem(targetKey);
+        if (stored) target = parseInt(stored, 10);
+      } catch(e) {}
+      if (!target || isNaN(target)) {
+        target = Date.now() + durHours * 3600 * 1000;
+        try { localStorage.setItem(targetKey, target); } catch(e) {}
+      }
+      function renderCountdown() {
+        var diff = target - Date.now();
+        if (diff <= 0) {
+          target = Date.now() + durHours * 3600 * 1000;
+          try { localStorage.setItem(targetKey, target); } catch(e) {}
+          diff = target - Date.now();
+        }
+        var total = Math.floor(diff / 1000);
+        var d = Math.floor(total / 86400);
+        var h = Math.floor((total % 86400) / 3600);
+        var m = Math.floor((total % 3600) / 60);
+        var s = total % 60;
+        var set = function(id,val){ var el=document.getElementById(id); if(el){ el.textContent = (val<10?'0':'')+val; } };
+        set('cd-days-{{ section.id }}', d);
+        set('cd-hours-{{ section.id }}', h);
+        set('cd-mins-{{ section.id }}', m);
+        set('cd-secs-{{ section.id }}', s);
+      }
+      renderCountdown();
+      if (timer) clearInterval(timer);
+      timer = setInterval(renderCountdown, 1000);
+
+      sectionEl.querySelectorAll('[data-scroll-target]').forEach(function(btn){
+        btn.addEventListener('click', function(e){
+          var sel = btn.getAttribute('data-scroll-target');
+          var t = sel ? document.querySelector(sel) : null;
+          if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+        });
+      });
+
+      // Testimonials slider (one at a time)
+      var quotes = sectionEl.querySelectorAll('[data-quotes] .quote');
+      if (quotes.length > 1) {
+        var idx = 0;
+        function show(i){
+          quotes.forEach(function(q, qi){ q.classList.toggle('is-active', qi === i); });
+        }
+        show(idx);
+        if (window.__landing2Timers === undefined) window.__landing2Timers = {};
+        var key = '{{ section.id }}-quotes';
+        if (window.__landing2Timers[key]) clearInterval(window.__landing2Timers[key]);
+        window.__landing2Timers[key] = setInterval(function(){
+          idx = (idx + 1) % quotes.length;
+          show(idx);
+        }, 3000);
+      }
+
+      // Modal handling
+      var modal = document.getElementById('offer-modal-{{ section.id }}');
+      var copyBtn = modal ? modal.querySelector('[data-copy-code]') : null;
+      var codeEl = modal ? modal.querySelector('[data-offer-code]') : null;
+      function openModal() {
+        if (!modal) return;
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      if (modal) {
+        modal.querySelectorAll('[data-close-modal]').forEach(function(btn){ btn.addEventListener('click', closeModal); });
+        modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+        if (copyBtn && codeEl) {
+          copyBtn.addEventListener('click', function(){
+            var txt = codeEl.textContent.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt);
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e) {} document.body.removeChild(ta);
+            }
+            closeModal();
+          });
+        }
+        var successEl = sectionEl.querySelector('[data-form-success="true"]');
+        if (successEl) openModal();
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runSection);
+    else runSection();
+    document.addEventListener('shopify:section:load', function(ev){
+      var el = document.getElementById('shopify-section-' + (ev.detail && ev.detail.sectionId));
+      if (el && el.querySelector('.landing2--{{ section.id }}')) runSection();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Landing offer 2",
+  "settings": [
+    { "type": "image_picker", "id": "logo_image", "label": "Logo image" },
+    { "type": "text", "id": "logo_alt", "label": "Logo alt", "default": "JUNS" },
+    { "type": "text", "id": "logo_text", "label": "Logo fallback text", "default": "JUNS" },
+
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image (desktop)" },
+    { "type": "image_picker", "id": "hero_image_mobile", "label": "Hero image (mobile)" },
+    { "type": "url", "id": "hero_video_url", "label": "Hero video URL (desktop)" },
+    { "type": "url", "id": "hero_video_mobile_url", "label": "Hero video URL (mobile)" },
+    { "type": "text", "id": "hero_alt", "label": "Hero alt", "default": "Model image" },
+    { "type": "textarea", "id": "hero_heading", "label": "Hero heading", "default": "Unlock 10% Off\nJUN'S Quiet Luxury" },
+    { "type": "textarea", "id": "hero_subheading", "label": "Hero subheading", "default": "Limited Time Offer - Join now for early\naccess to exclusive collections\nand 10% OFF your first order." },
+    { "type": "text", "id": "hero_cta_label", "label": "Hero CTA label", "default": "Get 10% Off" },
+    { "type": "text", "id": "hero_privacy", "label": "Hero privacy text", "default": "We respect your privacy. Unsubscribe anytime." },
+    { "type": "text", "id": "first_name_placeholder", "label": "First name placeholder", "default": "First Name" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Email" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for joining." },
+    { "type": "number", "id": "countdown_hours", "label": "Countdown duration (hours)", "default": 48 },
+
+    { "type": "text", "id": "urgency_heading", "label": "Urgency heading", "default": "Offer ends soon" },
+    { "type": "textarea", "id": "urgency_body", "label": "Urgency body", "default": "Join now for early access to limited collections and 10% OFF your first order." },
+    { "type": "image_picker", "id": "urgency_image", "label": "Urgency image (left)" },
+    { "type": "text", "id": "urgency_image_alt", "label": "Urgency image alt", "default": "Model image" },
+    { "type": "text", "id": "urgency_sale_text", "label": "Sale text", "default": "50% off all items storewide - today only." },
+
+    { "type": "text", "id": "mid_heading", "label": "Mid heading", "default": "Limited Drops. Never Restocked." },
+    { "type": "textarea", "id": "mid_body", "label": "Mid body", "default": "Once sold out, JUN'S collections are gone forever. Don't miss your chance." },
+    { "type": "text", "id": "mid_cta", "label": "Mid CTA label", "default": "Get 10% Off + Early Access" },
+
+    { "type": "image_picker", "id": "gallery_image_1", "label": "Gallery image 1" },
+    { "type": "text", "id": "gallery_image_1_alt", "label": "Gallery image 1 alt", "default": "Product image" },
+    { "type": "image_picker", "id": "gallery_image_2", "label": "Gallery image 2" },
+    { "type": "text", "id": "gallery_image_2_alt", "label": "Gallery image 2 alt", "default": "Product image" },
+    { "type": "image_picker", "id": "gallery_image_3", "label": "Gallery image 3" },
+    { "type": "text", "id": "gallery_image_3_alt", "label": "Gallery image 3 alt", "default": "Product image" },
+    { "type": "text", "id": "offer_code", "label": "Offer code", "default": "OFFER2026" },
+    { "type": "text", "id": "modal_kicker", "label": "Modal kicker", "default": "Your offer is ready" },
+    { "type": "text", "id": "modal_title", "label": "Modal title", "default": "Unlock 10% Off" },
+    { "type": "textarea", "id": "modal_body", "label": "Modal body", "default": "Use this code at checkout to enjoy 10% off your first order." },
+    { "type": "text", "id": "modal_primary_label", "label": "Modal primary button", "default": "Copy and close" },
+    { "type": "text", "id": "modal_secondary_label", "label": "Modal secondary link label", "default": "Shop the collection" },
+    { "type": "text", "id": "secondary_cta_url", "label": "Modal secondary link", "default": "https://www.juns.store" },
+    { "type": "select", "id": "secondary_cta_target", "label": "Modal secondary target", "default": "_self", "options": [ { "value": "_self", "label": "Same tab" }, { "value": "_blank", "label": "New tab" } ] },
+
+    { "type": "color", "id": "section_background", "label": "Section background", "default": "#f7f1eb" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#2d241d" },
+    { "type": "color", "id": "muted_text_color", "label": "Muted text color", "default": "#6f645c" },
+    { "type": "color", "id": "accent_color", "label": "Accent / button color", "default": "#b79a80" },
+    { "type": "color", "id": "button_text_color", "label": "Button text color", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The compliments don't stop. The quality is unreal." },
+        { "type": "text", "id": "name", "label": "Name", "default": "NAOMI" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing offer 2",
+      "blocks": [
+        { "type": "testimonial", "settings": { "quote": "The compliments don't stop. The quality is unreal.", "name": "NAOMI" } },
+        { "type": "testimonial", "settings": { "quote": "Every piece feels timeless. I've never felt more confident.", "name": "ISABELLE" } },
+        { "type": "testimonial", "settings": { "quote": "Effortless elegance. I'm obsessed with every detail.", "name": "CLAIRE" } },
+        { "type": "testimonial", "settings": { "quote": "The craftsmanship feels bespoke. Worth every cent.", "name": "MAYA" } },
+        { "type": "testimonial", "settings": { "quote": "Quiet luxury, noticeable quality. I'm hooked.", "name": "EMMA" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

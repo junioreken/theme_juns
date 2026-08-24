@@ -1,0 +1,924 @@
+{% comment %}
+  Landing Offer page section
+  - Hero with image/video and CTA modal
+  - Email capture uses Shopify contact form (contact[email]) and tags submissions
+  - Story block with image/video, testimonial, and secondary CTA
+{% endcomment %}
+{%- # theme-check-disable UndefinedObject -%}
+<section class="landing-offer landing-offer--{{ section.id }}">
+  <style>
+    .landing-offer--{{ section.id }} {
+      --offer-bg: {{ section.settings.section_background | default: '#f3ede6' }};
+      --offer-text: {{ section.settings.text_color | default: '#2d241d' }};
+      --offer-muted: {{ section.settings.muted_text_color | default: '#6f645c' }};
+      --offer-button: {{ section.settings.button_background | default: '#b79a80' }};
+      --offer-button-text: {{ section.settings.button_text_color | default: '#ffffff' }};
+      --offer-input-bg: {{ section.settings.input_background | default: '#f7f1eb' }};
+      --offer-input-border: {{ section.settings.input_border | default: '#c8b6a8' }};
+      color: var(--offer-text);
+      background: var(--offer-bg);
+      font-family: inherit;
+    }
+    /* Hide global header/footer only on this template */
+    body.landing-offer-hide-chrome #shopify-section-header,
+    body.landing-offer-hide-chrome #shopify-section-footer,
+    body.landing-offer-hide-chrome #shopify-section-header-group,
+    body.landing-offer-hide-chrome #shopify-section-footer-group,
+    body.landing-offer-hide-chrome #shopify-section-announcement-bar,
+    body.landing-offer-hide-chrome .shopify-section-header,
+    body.landing-offer-hide-chrome .shopify-section-announcement,
+    body.landing-offer-hide-chrome .announcement-bar {
+      display: none !important;
+    }
+    .landing-offer--{{ section.id }} .offer-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    .landing-offer--{{ section.id }} .offer-hero {
+      position: relative;
+      min-height: 640px;
+      background: #e4d9d0;
+      overflow: hidden;
+    }
+    .landing-offer--{{ section.id }} .offer-hero__media {
+      position: absolute;
+      inset: 0;
+    }
+    .landing-offer--{{ section.id }} .offer-hero__media img,
+    .landing-offer--{{ section.id }} .offer-hero__media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .landing-offer--{{ section.id }} .offer-hero__media--mobile {
+      display: none;
+    }
+    .landing-offer--{{ section.id }} .offer-brandbar {
+      background: #fff;
+      padding: 14px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .landing-offer--{{ section.id }} .offer-brandbar .offer-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 140px;
+      max-height: 56px;
+    }
+    .landing-offer--{{ section.id }} .offer-brandbar .offer-logo img {
+      width: 140px;
+      max-width: 100%;
+      max-height: 56px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .landing-offer--{{ section.id }} .offer-brandbar .offer-logo--text {
+      font-family: var(--font-heading-family, serif);
+      letter-spacing: 0.16em;
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .landing-offer--{{ section.id }} .offer-brandbar {
+        padding: 10px 10px;
+      }
+      .landing-offer--{{ section.id }} .offer-brandbar .offer-logo {
+        max-width: 120px;
+        max-height: 48px;
+      }
+      .landing-offer--{{ section.id }} .offer-brandbar .offer-logo img {
+        width: 120px;
+        max-width: 100%;
+        max-height: 48px;
+        height: auto;
+        object-fit: contain;
+      }
+      .landing-offer--{{ section.id }} .offer-brandbar .offer-logo--text {
+        font-size: 12px;
+      }
+    }
+    .landing-offer--{{ section.id }} .offer-hero__overlay {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 3% 0 auto;
+      padding: 86px 28px;
+      text-align: left;
+      color: var(--offer-text);
+      background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(241,233,225,0.94) 100%);
+      backdrop-filter: blur(1px);
+    }
+    .landing-offer--{{ section.id }} .offer-eyebrow {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: var(--offer-muted);
+    }
+    .landing-offer--{{ section.id }} .offer-title {
+      font-size: clamp(34px, 4.8vw, 46px);
+      line-height: 1.18;
+      margin: 8px 0 14px;
+      font-weight: 500;
+    }
+    .landing-offer--{{ section.id }} .offer-subtitle {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 20px;
+      max-width: 540px;
+      color: var(--offer-muted);
+    }
+    .landing-offer--{{ section.id }} .offer-btn {
+      background: var(--offer-button);
+      color: var(--offer-button-text);
+      border: none;
+      padding: 14px 28px;
+      min-width: 220px;
+      border-radius: 4px;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      font-family: "Playfair Display", var(--font-button-family, var(--font-heading-family, serif));
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
+    }
+    .landing-offer--{{ section.id }} .offer-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+    .landing-offer--{{ section.id }} .offer-lead {
+      text-align: center;
+      margin: 64px auto 40px;
+      max-width: 760px;
+    }
+    .landing-offer--{{ section.id }} .offer-lead h2 {
+      font-size: clamp(26px, 3vw, 34px);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .landing-offer--{{ section.id }} .offer-lead p {
+      margin: 0 auto 18px;
+      color: var(--offer-muted);
+      line-height: 1.6;
+    }
+    .landing-offer--{{ section.id }} .offer-form {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-bottom: 12px;
+    }
+    .landing-offer--{{ section.id }} .offer-form input[type="text"],
+    .landing-offer--{{ section.id }} .offer-form input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--offer-input-border);
+      background: var(--offer-input-bg);
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--offer-text);
+    }
+    .landing-offer--{{ section.id }} .offer-form input:focus {
+      outline: 2px solid rgba(0,0,0,0.08);
+    }
+    .landing-offer--{{ section.id }} .offer-privacy {
+      font-size: 13px;
+      color: var(--offer-muted);
+      margin: 6px 0 0;
+    }
+    .landing-offer--{{ section.id }} .form-status {
+      margin: 10px 0;
+      font-size: 14px;
+      color: var(--offer-text);
+    }
+    .landing-offer--{{ section.id }} .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 52px;
+      background: #f8f5f1;
+      border: 1px solid rgba(0,0,0,0.05);
+      padding: 24px 22px;
+    }
+    .landing-offer--{{ section.id }} .story__media {
+      position: relative;
+      overflow: hidden;
+      background: #e8e2db;
+    }
+    .landing-offer--{{ section.id }} .story__media img,
+    .landing-offer--{{ section.id }} .story__media video {
+      width: 100%;
+      height: auto;
+      max-height: 560px;
+      display: block;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .landing-offer--{{ section.id }} .story__text {
+      align-self: center;
+      text-align: center;
+      padding: 16px;
+    }
+    .landing-offer--{{ section.id }} .story__text h3 {
+      font-size: 30px;
+      margin: 0 0 14px;
+      font-weight: 500;
+    }
+    .landing-offer--{{ section.id }} .story__text p {
+      margin: 0 0 18px;
+      color: var(--offer-muted);
+      line-height: 1.75;
+    }
+    .landing-offer--{{ section.id }} .story__rating-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--offer-muted);
+      margin: 0 0 8px;
+    }
+    .landing-offer--{{ section.id }} .story__rating {
+      letter-spacing: 0.25em;
+      margin: 8px 0 16px;
+      color: #b08a63;
+      font-size: 16px;
+    }
+    .landing-offer--{{ section.id }} .story__slides {
+      position: relative;
+      min-height: 140px;
+    }
+    .landing-offer--{{ section.id }} .story__slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .landing-offer--{{ section.id }} .story__slide.is-active {
+      display: block;
+      opacity: 1;
+    }
+    .landing-offer--{{ section.id }} blockquote {
+      margin: 0 0 12px;
+      font-style: italic;
+      color: var(--offer-text);
+    }
+    .landing-offer--{{ section.id }} .story__cite {
+      font-size: 13px;
+      color: var(--offer-muted);
+    }
+    .landing-offer--{{ section.id }} .cta-stack {
+      text-align: center;
+      margin: 46px auto 0;
+    }
+    .landing-offer--{{ section.id }} .cta-secondary {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--offer-text);
+      text-decoration: underline;
+      font-size: 14px;
+    }
+    .landing-offer--{{ section.id }} .offer-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .landing-offer--{{ section.id }} .offer-modal.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .landing-offer--{{ section.id }} .offer-modal__card {
+      background: #fff;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      text-align: center;
+      position: relative;
+    }
+    .landing-offer--{{ section.id }} .offer-modal__close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--offer-muted);
+    }
+    .landing-offer--{{ section.id }} .offer-modal__code {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      padding: 12px 16px;
+      border: 1px dashed var(--offer-button);
+      display: inline-block;
+      margin: 12px 0 8px;
+      border-radius: 6px;
+      background: #fdf6f0;
+      color: var(--offer-text);
+    }
+    .landing-offer--{{ section.id }} .offer-modal__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .landing-offer--{{ section.id }} .offer-modal__primary {
+      background: var(--offer-button);
+      color: var(--offer-button-text);
+      border: none;
+      padding: 12px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .landing-offer--{{ section.id }} .offer-modal__secondary {
+      display: inline-block;
+      color: var(--offer-text);
+      text-decoration: underline;
+      font-size: 14px;
+    }
+    @media (max-width: 768px) {
+      .landing-offer--{{ section.id }} .story {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 18px 14px;
+      }
+      .landing-offer--{{ section.id }} .story__media {
+        order: -1;
+      }
+      .landing-offer--{{ section.id }} .story__media img,
+      .landing-offer--{{ section.id }} .story__media video {
+        max-height: 420px;
+      }
+      .landing-offer--{{ section.id }} .story__text {
+        padding: 8px 6px 4px;
+        text-align: center;
+      }
+      .landing-offer--{{ section.id }} .offer-hero {
+        min-height: 520px;
+      }
+      .landing-offer--{{ section.id }} .offer-hero__overlay {
+        padding: 58px 18px;
+        max-width: 90%;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .landing-offer--{{ section.id }} .offer-hero__media--desktop {
+        display: none;
+      }
+      .landing-offer--{{ section.id }} .offer-hero__media--mobile {
+        display: block;
+      }
+      .landing-offer--{{ section.id }} .story__media img,
+      .landing-offer--{{ section.id }} .story__media video {
+        min-height: 260px;
+      }
+    }
+  </style>
+
+  <div class="offer-brandbar">
+    <div class="offer-logo">
+      {% if section.settings.hero_logo_image != blank %}
+        {{ section.settings.hero_logo_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: section.settings.hero_logo_alt }}
+      {% else %}
+        <span class="offer-logo--text">{{ section.settings.hero_logo_text }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="offer-hero">
+    <div class="offer-hero__media offer-hero__media--desktop">
+      {% if section.settings.hero_video_url != blank %}
+        <video src="{{ section.settings.hero_video_url }}" autoplay loop muted playsinline aria-label="{{ section.settings.hero_alt | escape }}"></video>
+      {% elsif section.settings.hero_image != blank %}
+        {{ section.settings.hero_image | image_url: width: 2400 | image_tag: loading: 'lazy', alt: section.settings.hero_alt }}
+      {% endif %}
+    </div>
+    <div class="offer-hero__media offer-hero__media--mobile">
+      {% if section.settings.hero_video_mobile_url != blank %}
+        <video src="{{ section.settings.hero_video_mobile_url }}" autoplay loop muted playsinline aria-label="{{ section.settings.hero_alt | escape }}"></video>
+      {% elsif section.settings.hero_image_mobile != blank %}
+        {{ section.settings.hero_image_mobile | image_url: width: 1400 | image_tag: loading: 'lazy', alt: section.settings.hero_alt }}
+      {% elsif section.settings.hero_image != blank %}
+        {{ section.settings.hero_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: section.settings.hero_alt }}
+      {% endif %}
+    </div>
+    <div class="offer-hero__overlay">
+      {% if section.settings.hero_eyebrow != blank %}
+        <div class="offer-eyebrow">{{ section.settings.hero_eyebrow }}</div>
+      {% endif %}
+      <h1 class="offer-title">{{ section.settings.hero_heading }}</h1>
+      {% if section.settings.hero_subheading != blank %}
+        <p class="offer-subtitle">{{ section.settings.hero_subheading }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="offer-container">
+    <div class="offer-lead" id="offer-form-target-{{ section.id }}">
+      <h2>{{ section.settings.lead_heading }}</h2>
+      <p>{{ section.settings.lead_body }}</p>
+
+      {% assign landing_form_id = 'landing-offer-form-' | append: section.id %}
+      {% form 'contact', id: landing_form_id %}
+        {% if form.posted_successfully? %}
+          <div class="form-status" role="status">{{ section.settings.success_message | default: 'Thank you for joining. Your code is below.' }}</div>
+        {% elsif form.errors %}
+          <div class="form-status" role="alert">{{ form.errors | default_errors }}</div>
+        {% endif %}
+        <div class="offer-form">
+          <input type="text" name="contact[first_name]" placeholder="{{ section.settings.first_name_placeholder }}" aria-label="{{ section.settings.first_name_placeholder }}" value="{{ form.first_name | escape }}">
+          <input type="email" name="contact[email]" placeholder="{{ section.settings.email_placeholder }}" aria-label="{{ section.settings.email_placeholder }}" value="{{ form.email | escape }}" required>
+        </div>
+        <input type="hidden" name="contact[tags]" value="landing-offer, prospect">
+        <button class="offer-btn" type="submit">{{ section.settings.cta_label }}</button>
+        <div class="offer-form-status" data-form-success="{{ form.posted_successfully? }}" hidden></div>
+      {% endform %}
+      <p class="offer-privacy">{{ section.settings.privacy_text }}</p>
+    </div>
+
+    <div class="story">
+      <div class="story__media">
+        {% if section.settings.story_video_url != blank %}
+          <video src="{{ section.settings.story_video_url }}" autoplay loop muted playsinline aria-label="{{ section.settings.story_alt | escape }}"></video>
+        {% elsif section.settings.story_image != blank %}
+          {{ section.settings.story_image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: section.settings.story_alt }}
+        {% endif %}
+      </div>
+      <div class="story__text">
+        {% if section.settings.story_kicker != blank %}
+          <div class="offer-eyebrow">{{ section.settings.story_kicker }}</div>
+        {% endif %}
+        <h3>{{ section.settings.story_heading }}</h3>
+        <p>{{ section.settings.story_body }}</p>
+        {% if section.blocks.size == 0 %}
+          {% if section.settings.story_rating_label != blank %}
+            <div class="story__rating-label">{{ section.settings.story_rating_label }}</div>
+          {% endif %}
+          {% if section.settings.story_rating != blank %}
+            <div class="story__rating">{{ section.settings.story_rating }}</div>
+          {% endif %}
+        {% endif %}
+        <div class="story__slides">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              {% if block.type == 'testimonial' %}
+                <div class="story__slide {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}>
+                  {% if block.settings.testimonial_text != blank %}
+                    <blockquote>{{ block.settings.testimonial_text }}</blockquote>
+                  {% endif %}
+                  {% if block.settings.testimonial_cite != blank %}
+                    <div class="story__cite">{{ block.settings.testimonial_cite }}</div>
+                  {% endif %}
+                  {% if block.settings.testimonial_rating != blank %}
+                    <div class="story__rating">{{ block.settings.testimonial_rating }}</div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <div class="story__slide is-active">
+              <blockquote>The quality feels luxury. I've never received so many compliments.</blockquote>
+              <div class="story__cite">Anonymous Reviewer</div>
+              <div class="story__rating">★★★★★</div>
+            </div>
+            <div class="story__slide">
+              <blockquote>Elevated staples that look even better in person.</blockquote>
+              <div class="story__cite">Sofia M.</div>
+              <div class="story__rating">★★★★★</div>
+            </div>
+            <div class="story__slide">
+              <blockquote>Modern, intentional, and worth every penny.</blockquote>
+              <div class="story__cite">Dana K.</div>
+              <div class="story__rating">★★★★☆</div>
+            </div>
+            <div class="story__slide">
+              <blockquote>Quiet luxury done right. I get asked about it constantly.</blockquote>
+              <div class="story__cite">Lena V.</div>
+              <div class="story__rating">★★★★★</div>
+            </div>
+            <div class="story__slide">
+              <blockquote>Beautiful fabrics and timeless silhouettes.</blockquote>
+              <div class="story__cite">Priya S.</div>
+              <div class="story__rating">★★★★☆</div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-stack">
+      <button class="offer-btn" type="button" data-scroll-target="#offer-form-target-{{ section.id }}">
+        {{ section.settings.cta_label }}
+      </button>
+      <a class="cta-secondary" href="{{ section.settings.secondary_cta_url }}" target="{{ section.settings.secondary_cta_target }}">{{ section.settings.secondary_cta_label }}</a>
+      <p class="offer-privacy">{{ section.settings.privacy_text }}</p>
+    </div>
+  </div>
+
+  <div class="offer-modal" id="offer-modal-{{ section.id }}" aria-hidden="true">
+    <div class="offer-modal__card" role="dialog" aria-modal="true" aria-label="{{ section.settings.modal_title }}">
+      <button class="offer-modal__close" type="button" data-close-modal>&times;</button>
+      <div class="offer-eyebrow">{{ section.settings.modal_kicker }}</div>
+      <h3 class="offer-title" style="margin: 6px 0 6px;">{{ section.settings.modal_title }}</h3>
+      <p class="offer-subtitle">{{ section.settings.modal_body }}</p>
+      <div class="offer-modal__code">{{ section.settings.offer_code }}</div>
+      <div class="offer-modal__actions">
+        <button class="offer-modal__primary" type="button" data-close-modal>{{ section.settings.modal_primary_label }}</button>
+        <a class="offer-modal__secondary" href="{{ section.settings.secondary_cta_url }}" target="{{ section.settings.secondary_cta_target }}">{{ section.settings.modal_secondary_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    // Add a body class so we can hide header/footer/announcement for this landing page only
+    if (document && document.body) {
+      document.body.classList.add('landing-offer-hide-chrome');
+    }
+
+    var sectionId = "{{ section.id }}";
+    var sectionEl = document.querySelector('.landing-offer--{{ section.id }}');
+    if (!sectionEl) return;
+
+    var triggers = sectionEl.querySelectorAll('[data-offer-modal="{{ section.id }}"]');
+    var modal = document.getElementById("offer-modal-{{ section.id }}");
+    var modalPrimary = modal ? modal.querySelector('.offer-modal__primary') : null;
+    if (!modal) return;
+
+    var open = function() {
+      modal.classList.add('is-active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+    var close = function() {
+      modal.classList.remove('is-active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    triggers.forEach(function(btn) {
+      btn.addEventListener('click', open);
+    });
+    modal.addEventListener('click', function(evt) {
+      if (evt.target === modal || evt.target.hasAttribute('data-close-modal')) {
+        close();
+      }
+    });
+    document.addEventListener('keydown', function(evt) {
+      if (evt.key === 'Escape' && modal.classList.contains('is-active')) {
+        close();
+      }
+    });
+
+    if (modalPrimary) {
+      modalPrimary.addEventListener('click', function() {
+        var code = "{{ section.settings.offer_code }}";
+        if (navigator.clipboard && code) {
+          navigator.clipboard.writeText(code).catch(function() {});
+        }
+        close();
+      });
+    }
+
+    // If the form succeeded, show the modal automatically.
+    var formStatus = sectionEl.querySelector('.offer-form-status');
+    if (formStatus && formStatus.getAttribute('data-form-success') === 'true') {
+      open();
+    }
+
+    // Simple testimonial auto-rotate
+    var slides = sectionEl.querySelectorAll('.story__slide');
+    if (slides.length > 1) {
+      var current = 0;
+      var rotate = function() {
+        slides[current].classList.remove('is-active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-active');
+      };
+      setInterval(rotate, 3000);
+    }
+
+    // Smooth scroll to form
+    var scrollTriggers = sectionEl.querySelectorAll('[data-scroll-target]');
+    scrollTriggers.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        var targetSel = btn.getAttribute('data-scroll-target');
+        if (!targetSel) return;
+        var targetEl = document.querySelector(targetSel);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Landing offer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Hero eyebrow",
+      "default": "JUNS"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "Unlock 10% Off Your First JUN'S Order"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subheading",
+      "label": "Hero subheading",
+      "default": "Join the JUN'S Inner Circle for exclusive access to limited collections, private releases, and curated styling inspiration."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image (desktop fallback)"
+    },
+    {
+      "type": "url",
+      "id": "hero_video_url",
+      "label": "Hero video URL (desktop, MP4 or hosted link)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Hero image (mobile)"
+    },
+    {
+      "type": "url",
+      "id": "hero_video_mobile_url",
+      "label": "Hero video URL (mobile, MP4 or hosted link)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_logo_image",
+      "label": "Hero logo image"
+    },
+    {
+      "type": "text",
+      "id": "hero_logo_alt",
+      "label": "Hero logo alt text",
+      "default": "JUNS"
+    },
+    {
+      "type": "text",
+      "id": "hero_logo_text",
+      "label": "Hero logo fallback text",
+      "default": "JUNS"
+    },
+    {
+      "type": "text",
+      "id": "hero_alt",
+      "label": "Hero media alt text",
+      "default": "Model wearing JUNS coat"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary CTA label",
+      "default": "Unlock My 10% Access"
+    },
+    {
+      "type": "text",
+      "id": "lead_heading",
+      "label": "Lead heading",
+      "default": "Unlock 10% Off Your First JUN'S Order"
+    },
+    {
+      "type": "textarea",
+      "id": "lead_body",
+      "label": "Lead body",
+      "default": "Join the JUN'S Inner Circle for exclusive access to limited collections, private releases, and curated styling inspiration."
+    },
+    {
+      "type": "text",
+      "id": "first_name_placeholder",
+      "label": "First name placeholder",
+      "default": "First Name"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thank you for joining. Your code is below."
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Privacy copy",
+      "default": "We respect your privacy. No spam. Ever."
+    },
+    {
+      "type": "text",
+      "id": "story_kicker",
+      "label": "Story kicker",
+      "default": "More Than Fashion. A Statement."
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Story heading",
+      "default": "More Than Fashion. A Statement."
+    },
+    {
+      "type": "textarea",
+      "id": "story_body",
+      "label": "Story body",
+      "default": "JUN'S is built for the woman who values quiet power and intentional style. Each piece blends modern details and curated styling without saying a word."
+    },
+    {
+      "type": "text",
+      "id": "story_rating",
+      "label": "Rating text",
+      "default": "★★★★★"
+    },
+    {
+      "type": "text",
+      "id": "story_rating_label",
+      "label": "Rating label",
+      "default": "This year’s most praised."
+    },
+    {
+      "type": "textarea",
+      "id": "testimonial_text",
+      "label": "Testimonial text",
+      "default": "The quality feels luxury. I've never received so many compliments."
+    },
+    {
+      "type": "text",
+      "id": "testimonial_cite",
+      "label": "Testimonial cite",
+      "default": "Anonymous Reviewer"
+    },
+    {
+      "type": "header",
+      "content": "Story testimonials"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story image"
+    },
+    {
+      "type": "url",
+      "id": "story_video_url",
+      "label": "Story video URL (MP4 or hosted link)"
+    },
+    {
+      "type": "text",
+      "id": "story_alt",
+      "label": "Story media alt text",
+      "default": "Model wearing black coat"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA label",
+      "default": "Enter our site"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_url",
+      "label": "Secondary CTA link",
+      "default": "https://www.juns.store"
+    },
+    {
+      "type": "select",
+      "id": "secondary_cta_target",
+      "label": "Secondary CTA target",
+      "default": "_self",
+      "options": [
+        { "value": "_self", "label": "Same tab" },
+        { "value": "_blank", "label": "New tab" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "offer_code",
+      "label": "Offer code",
+      "default": "OFFER2026"
+    },
+    {
+      "type": "text",
+      "id": "modal_kicker",
+      "label": "Modal kicker",
+      "default": "Your Offer Is Ready"
+    },
+    {
+      "type": "text",
+      "id": "modal_title",
+      "label": "Modal title",
+      "default": "Unlock 10% Off"
+    },
+    {
+      "type": "textarea",
+      "id": "modal_body",
+      "label": "Modal body",
+      "default": "Use this code at checkout to enjoy 10% off your first order."
+    },
+    {
+      "type": "text",
+      "id": "modal_primary_label",
+      "label": "Modal primary button label",
+      "default": "Copy and Close"
+    },
+    {
+      "type": "text",
+      "id": "modal_secondary_label",
+      "label": "Modal secondary link label",
+      "default": "Shop the Collection"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Section background",
+      "default": "#f7f1eb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#2d241d"
+    },
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Muted text color",
+      "default": "#6f645c"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#b79a80"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_background",
+      "label": "Input background",
+      "default": "#f7f1eb"
+    },
+    {
+      "type": "color",
+      "id": "input_border",
+      "label": "Input border",
+      "default": "#c8b6a8"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "testimonial_text", "label": "Quote", "default": "The quality feels luxury. I've never received so many compliments." },
+        { "type": "text", "id": "testimonial_cite", "label": "Author", "default": "Anonymous Reviewer" },
+        { "type": "text", "id": "testimonial_rating", "label": "Rating text", "default": "★★★★★" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing offer",
+      "blocks": [
+        { "type": "testimonial", "settings": { "testimonial_text": "The quality feels luxury. I've never received so many compliments.", "testimonial_cite": "Anonymous Reviewer", "testimonial_rating": "★★★★★" } },
+        { "type": "testimonial", "settings": { "testimonial_text": "Elevated staples that look even better in person.", "testimonial_cite": "Sofia M.", "testimonial_rating": "★★★★★" } },
+        { "type": "testimonial", "settings": { "testimonial_text": "Modern, intentional, and worth every penny.", "testimonial_cite": "Dana K.", "testimonial_rating": "★★★★☆" } },
+        { "type": "testimonial", "settings": { "testimonial_text": "Quiet luxury done right. I get asked about it constantly.", "testimonial_cite": "Lena V.", "testimonial_rating": "★★★★★" } },
+        { "type": "testimonial", "settings": { "testimonial_text": "Beautiful fabrics and timeless silhouettes.", "testimonial_cite": "Priya S.", "testimonial_rating": "★★★★☆" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -15,6 +15,11 @@
       "customer_service_desc": "Available anytime ",
       "payment_3x_title": "PAYMENT IN 3X",
       "payment_3x_desc": "Split your payment in 3x with no fees for orders over $40"
+    },
+    "header": {
+      "menu_groups": "Shop by group",
+      "help": "Help",
+      "contact": "Contact"
     }
   },
   "lumintheme": {

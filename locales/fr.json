@@ -619,6 +619,11 @@
       "free_returns_desc": "Retours gratuits pendant 30 jours sur toutes les commandes expédiées au Canada",
       "customer_service_title": "SERVICE CLIENT 24h/24 et 7j/7",
       "payment_3x_title": "PAIEMENT EN 3X"
+    },
+    "header": {
+      "menu_groups": "Acheter par groupe",
+      "help": "Aide",
+      "contact": "Contact"
     }
   },
   "video_banner": {

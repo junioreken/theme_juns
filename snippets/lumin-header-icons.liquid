@@ -3,13 +3,13 @@
     {% if settings.enable_wishlist %}
       <a 
         href="#lumin-wishlist-drawer" 
-        class="header__icon header__icon--wishlist link focus-inset" 
+        class="header__icon header__icon--wishlist juns-favorite-btn link focus-inset" 
         id="wishlist-icon-bubble" 
         role="button" 
         style="position: relative;"
         aria-haspopup="dialog">
         <span class="svg-wrapper">
-          {% render 'lumin-svg-icons', icon: 'heart', size: 24, stroke_width: var(--icon-stroke-width), class: 'icon' %}
+          {% render 'lumin-svg-icons', icon: 'heart', size: 16, stroke_width: var(--icon-stroke-width), class: 'icon' %}
         </span>
         <span class="visually-hidden">
           {{ 'lumintheme.wishlist.title' | t }}

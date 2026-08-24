@@ -1,0 +1,72 @@
+{% doc %}
+  Renders optional campaign media for a JUN'S navigation group.
+  Matches existing menu_image blocks by title when dedicated media is not passed.
+
+  @param {object} section - Header section
+  @param {string} group_title - Navigation group title used to match campaign blocks
+  @param {object} [campaign_image] - Optional campaign image
+  @param {object} [campaign_video] - Optional campaign video
+  @param {string} [campaign_url] - Optional campaign destination
+  @param {string} [campaign_label] - Optional campaign label
+{% enddoc %}
+
+{%- liquid
+  assign campaign_image = campaign_image
+  assign campaign_video = campaign_video
+  assign campaign_url = campaign_url
+  assign campaign_label = campaign_label
+  assign group_key = group_title | downcase | strip
+  if group_key == 'women' or group_key == 'woman'
+    assign group_key = 'woman'
+  elsif group_key == 'men' or group_key == 'man'
+    assign group_key = 'man'
+  endif
+
+  if campaign_image == blank and campaign_video == blank
+    for block in section.blocks
+      if block.type == 'menu_image'
+        assign block_key = block.settings.menu_name | downcase | strip
+        if block_key == 'women' or block_key == 'woman'
+          assign block_key = 'woman'
+        elsif block_key == 'men' or block_key == 'man'
+          assign block_key = 'man'
+        endif
+        if block_key == group_key
+          if campaign_video == blank
+            assign campaign_video = block.settings.custom_video
+          endif
+          if campaign_image == blank
+            assign campaign_image = block.settings.custom_image
+          endif
+          if campaign_url == blank
+            assign campaign_url = block.settings.custom_image_link
+          endif
+          if campaign_label == blank
+            assign campaign_label = block.settings.custom_title | strip_html
+          endif
+        endif
+      endif
+    endfor
+  endif
+-%}
+
+{%- if campaign_image != blank or campaign_video != blank -%}
+  <div class="juns-nav__campaign">
+    {%- if campaign_url != blank -%}
+      <a class="juns-nav__campaign-link" href="{{ campaign_url }}">
+    {%- endif -%}
+      <div class="juns-nav__campaign-media">
+        {%- if campaign_video != blank -%}
+          {{ campaign_video | video_tag: image_size: '800x', autoplay: true, loop: true, muted: true, controls: false, class: 'juns-media-editorial' }}
+        {%- else -%}
+          {{ campaign_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'juns-media-editorial', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 22vw, 42vw' }}
+        {%- endif -%}
+      </div>
+      {%- if campaign_label != blank -%}
+        <p class="juns-nav__campaign-label juns-text-ui">{{ campaign_label | escape }}</p>
+      {%- endif -%}
+    {%- if campaign_url != blank -%}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

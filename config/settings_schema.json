@@ -433,6 +433,82 @@
     ]
   },
   {
+    "name": "JUN'S Visual System",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Global color and product-image tokens. Header, menu, homepage, and matching-set layouts are configured in later phases."
+      },
+      {
+        "type": "header",
+        "content": "Color"
+      },
+      {
+        "type": "color",
+        "id": "juns_color_bg",
+        "label": "Background",
+        "default": "#FAFAF8"
+      },
+      {
+        "type": "color",
+        "id": "juns_color_bg_subtle",
+        "label": "Secondary background",
+        "default": "#F4F2EE"
+      },
+      {
+        "type": "color",
+        "id": "juns_color_text",
+        "label": "Text",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "juns_color_text_muted",
+        "label": "Secondary text",
+        "default": "#6B6B6B"
+      },
+      {
+        "type": "color",
+        "id": "juns_color_border",
+        "label": "Border",
+        "default": "#E8E6E1"
+      },
+      {
+        "type": "color",
+        "id": "juns_color_sale",
+        "label": "Sale",
+        "default": "#8A3B32"
+      },
+      {
+        "type": "header",
+        "content": "Product imagery"
+      },
+      {
+        "type": "checkbox",
+        "id": "juns_use_portrait_ratio",
+        "label": "Use 2:3 product image ratio",
+        "default": true,
+        "info": "Applies the JUN'S catalog crop to product cards."
+      },
+      {
+        "type": "select",
+        "id": "juns_product_image_position",
+        "label": "Product image focus",
+        "options": [
+          {
+            "value": "center top",
+            "label": "Top center"
+          },
+          {
+            "value": "center center",
+            "label": "Center"
+          }
+        ],
+        "default": "center top"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.typography.name",
     "settings": [
       {

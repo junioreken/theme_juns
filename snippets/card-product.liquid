@@ -69,7 +69,9 @@
 {%- if card_product and card_product != empty -%}
   {%- liquid
     assign ratio = 1
-    if card_product.featured_media and media_aspect_ratio == 'portrait'
+    if settings.juns_use_portrait_ratio and card_product.featured_media and horizontal_class != true
+      assign ratio = 2.0 | divided_by: 3.0
+    elsif card_product.featured_media and media_aspect_ratio == 'portrait'
       assign ratio = 0.8
     elsif card_product.featured_media and media_aspect_ratio == 'adapt'
       assign ratio = card_product.featured_media.aspect_ratio
@@ -873,7 +875,9 @@
   {%- liquid
     assign ratio = 1
     assign placeholder = true
-    if media_aspect_ratio == 'portrait'
+    if settings.juns_use_portrait_ratio
+      assign ratio = 2.0 | divided_by: 3.0
+    elsif media_aspect_ratio == 'portrait'
       assign ratio = 0.8
     endif
   -%}

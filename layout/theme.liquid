@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="js" lang="{{ request.locale.iso_code }}">
+<html class="js{% if settings.juns_use_portrait_ratio %} juns-product-ratio-23{% endif %}" lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -362,6 +362,14 @@
         --fancy-padding-bottom: {{ settings.padding-fancy }}px;
         --fancy-border-radius: {{ settings.border-fancy }}px;
         --fancy-padding-bottom: {{ settings.padding-fancy }}px;
+
+        --juns-color-bg: {{ settings.juns_color_bg.red }}, {{ settings.juns_color_bg.green }}, {{ settings.juns_color_bg.blue }};
+        --juns-color-bg-subtle: {{ settings.juns_color_bg_subtle.red }}, {{ settings.juns_color_bg_subtle.green }}, {{ settings.juns_color_bg_subtle.blue }};
+        --juns-color-text: {{ settings.juns_color_text.red }}, {{ settings.juns_color_text.green }}, {{ settings.juns_color_text.blue }};
+        --juns-color-text-muted: {{ settings.juns_color_text_muted.red }}, {{ settings.juns_color_text_muted.green }}, {{ settings.juns_color_text_muted.blue }};
+        --juns-color-border: {{ settings.juns_color_border.red }}, {{ settings.juns_color_border.green }}, {{ settings.juns_color_border.blue }};
+        --juns-color-sale: {{ settings.juns_color_sale.red }}, {{ settings.juns_color_sale.green }}, {{ settings.juns_color_sale.blue }};
+        --juns-product-image-position: {{ settings.juns_product_image_position }};
       }
 
       *,
@@ -399,6 +407,7 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'lumin-theme.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'juns-design-system.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
 
     {%- if settings.cart_type == 'drawer' or settings.enable_recently_viewed -%}

@@ -973,7 +973,7 @@
           }
         ],
         "default": "bottom",
-        "label": "t:settings_schema.lumintheme.sticky_cart.settings.text.label_mobile_sticky_position",
+        "label": "t:settings_schema.lumintheme.sticky_cart.settings.text.label_mobile_sticky_position"
       },
       {
         "type": "select",

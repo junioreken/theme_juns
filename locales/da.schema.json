@@ -427,7 +427,7 @@
             "label_6": "Tags skriftafstand",
             "label_7": "Skriftvægt",
             "info": "Juster farver, hastighed eller skriftstil af scrollende produkttags over produktkort. Brug [denne](https://help.lumintheme.com/lumin-theme-documentation/how-to-setup-product-cards-scrolling-tags-and-custom-badges) vejledning til at tilføje produkttags"
-          },
+          }
         },
     "product_grouping_picker": {
 "name": "Søskendeproduktvælger",
@@ -986,7 +986,7 @@
             "label": "Kollektion",
             "info": "Synlig, når indkøbskurvskuffen er tom."
           }
-        },
+        }
 
       }
     },
@@ -1528,7 +1528,7 @@
             "label": "Lille"
           },
           "options__2": {
-            "label": "Medium",
+            "label": "Medium"
           },
           "options__3": {
             "label": "Stor"
@@ -1544,7 +1544,7 @@
             "label": "Lille"
           },
           "options__2": {
-            "label": "Medium",
+            "label": "Medium"
           },
           "options__3": {
             "label": "Stor"

@@ -426,7 +426,7 @@
             "label_6": "Tekstin kirjainväli",
             "label_7": "Fonttikoko",
             "info": "Säädä värit, nopeutta tai fonttikokoa vieritysväreillä tuotekortin yläpuolella. Käytä [tätä](https://help.lumintheme.com/lumin-theme-documentation/how-to-setup-product-cards-scrolling-tags-and-custom-badges) opasta lisäämään vieritysvärejä tuotekortteihin"
-          },
+          }
         },
 
        "product_grouping_picker": {
@@ -996,7 +996,7 @@
             "label": "Kokoelma",
             "info": "Näkyy, kun veto-ostoskori on tyhjä."
           }
-        },
+        }
 
       }
     },

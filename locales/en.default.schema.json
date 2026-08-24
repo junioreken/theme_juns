@@ -426,7 +426,7 @@
             "label_6": "Tags Font Spacing",
             "label_7": "Font Weight",
             "info": "Adjust colors, speed or font style of scrolling product tags above product cards. Use [this](https://help.lumintheme.com/lumin-theme-documentation/how-to-setup-product-cards-scrolling-tags-and-custom-badges) guide to add product tags "
-          },
+          }
         },
     "global": {
       "settings": {
@@ -1065,7 +1065,7 @@
             "label": "Collection",
             "info": "Visible when cart drawer is empty."
           }
-        },
+        }
 
       }
     },

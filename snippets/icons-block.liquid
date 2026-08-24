@@ -150,10 +150,7 @@
                               (max-width: 480px) calc(100vw / {{ block.settings.icon_width }}), calc({{ section.settings.text_width | default: 50 }}vw / {{ block.settings.icon_width }})
                             {%- endcapture -%}
           {%- if block.settings[icon] == blank -%}
-            {%-
-              render 'icon-accordion', icon: block.settings.[icon_old], | image_url: width: block.settings[icon].width
-              | image_tag: widths: widths, sizes: sizes
-            -%}
+            {%- render 'icon-accordion', icon: block.settings[icon_old] -%}
           {% else %}
             {{
               block.settings[icon]

@@ -27,7 +27,7 @@
     style="--pill-color:{{ block.settings.pill_color.red }}, {{ block.settings.pill_color.green }}, {{ block.settings.pill_color.blue }};display:block;"
   ></span>
   {% elsif block.settings.fomo_icon_style == 'image' %}
-  <img src="{{ block.settings.fomo_icon | img_url: 'master' }}" alt="FOMO Icon" class="fomo-icon">
+  <img src="{{ block.settings.fomo_icon | img_url: 'master' }}" alt="FOMO Icon" class="fomo-icon" width="{{ block.settings.fomo_icon.width }}" height="{{ block.settings.fomo_icon.height }}">
   {% endif %}
   <span class="message-buys{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}">
     {{

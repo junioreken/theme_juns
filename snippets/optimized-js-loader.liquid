@@ -14,9 +14,9 @@
   {%- assign file = file | strip -%}
   {%- if file != blank -%}
     {%- if priority == 'high' -%}
-      <script src="{{ file | asset_url }}"{% if async %} async{% endif %}{% if defer %} defer{% endif %}></script>
+      <script src="{{ file | asset_url }}" defer{% if async %} async{% endif %}></script>
     {%- else -%}
-      <script src="{{ file | asset_url }}"{% if async %} async{% endif %}{% if defer %} defer{% endif %}></script>
+      <script src="{{ file | asset_url }}" defer{% if async %} async{% endif %}></script>
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}

@@ -10,6 +10,8 @@
     <img 
       src="{{ block.settings.image | img_url: 'master' }}" 
       alt="Scrolling Image" 
+      width="{{ block.settings.image.width }}"
+      height="{{ block.settings.image.height }}"
       style="width: {{ block.settings.image_width }}px; height: auto; border-radius: {{ block.settings.image_radius }}px;"
     />
   </div>

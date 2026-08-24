@@ -64,13 +64,13 @@
         {% endif %}
       >
         {%- if section.settings.video != null -%}
-          
+
             {%- assign widths = '165, 360, 535, 750, 1070, 1500' -%}
             {%- capture sizes -%}
               (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
               (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)
             {%- endcapture -%}
-         
+
           {{
             section.settings.video
             | video_tag:
@@ -80,7 +80,7 @@
               loop: true,
               controls: false,
               muted: true,
-              playsinline: true, 
+              playsinline: true,
               autoplay: true,
               sizes: sizes,
               widths: widths,
@@ -125,37 +125,36 @@
                   align-items: center;
               }
               .qa-feature-{{ block.id }} h4 {
-                    font-size: {{block.settings.heading_size_alt}}px; 
+                    font-size: {{block.settings.heading_size_alt}}px;
                     margin: 0px;
                 }
               .qa-feature-{{ block.id }} p {
-                    margin: 0px;    
+                    margin: 0px;
                 }
               .qa-feature-{{ block.id }} img {
                     width: {{block.settings.icon_size}}px !important;
                     height: auto;
-                    margin-right: 20px;    
+                    margin-right: 20px;
                 }
                         .qa-feature-{{ block.id }} svg {
                     width: {{block.settings.icon_size}}px !important;
                     height: auto;
-                    margin-right: 20px; 
+                    margin-right: 20px;
                 }
             </style>
             <div class="qa-feature-{{ block.id }}" {{ block.shopify_attributes }}>
-        	{%- if block.settings.icon != blank -%}
-        	<img src="{{ block.settings.icon | img_url: '100x' }}">
-        	{%- else -%}
-              <?xml version="1.0" encoding="UTF-8"?>
-              <svg width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          {%- if block.settings.icon != blank -%}
+          <img src="{{ block.settings.icon | img_url: '100x' }}" width="{{ block.settings.icon.width }}" height="{{ block.settings.icon.height }}">
+          {%- else -%}
+                            <svg width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="m12 22.75c-5.93 0-10.75-4.82-10.75-10.75s4.82-10.75 10.75-10.75 10.75 4.82 10.75 10.75-4.82 10.75-10.75 10.75zm0-20c-5.1 0-9.25 4.15-9.25 9.25s4.15 9.25 9.25 9.25 9.25-4.15 9.25-9.25-4.15-9.25-9.25-9.25z"/>
               <path d="m10.58 15.58c-0.2 0-0.39-0.08-0.53-0.22l-2.83-2.83c-0.29-0.29-0.29-0.77 0-1.06s0.77-0.29 1.06 0l2.3 2.3 5.14-5.14c0.29-0.29 0.77-0.29 1.06 0s0.29 0.77 0 1.06l-5.67 5.67c-0.14 0.14-0.33 0.22-0.53 0.22z"/>
               </svg>
             {%- endif -%}
-          	<div style="width: calc(100% - {{block.settings.icon_size}}px + 20px);">
-          		<h4> {{ block.settings.heading | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }} </h4>
-          		{{ block.settings.text | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
-          	</div>
+            <div style="width: calc(100% - {{block.settings.icon_size}}px + 20px);">
+             <h4> {{ block.settings.heading | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }} </h4>
+             {{ block.settings.text | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
+            </div>
            </div>
             {%- when 'text' -%}
               <div class="image-with-text__text rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
@@ -205,33 +204,33 @@
                   align-items: center;
               }
               .qa-feature-{{ block.id }} h4 {
-                    font-size: {{block.settings.heading_size_alt}}px;    
+                    font-size: {{block.settings.heading_size_alt}}px;
                 }
               .qa-feature-{{ block.id }} h4, p {
-                    margin: 0px;    
+                    margin: 0px;
                 }
               .qa-feature-{{ block.id }} img {
                     width: {{block.settings.icon_size}}px !important;
                     height: auto;
-                    margin-right: 20px;    
+                    margin-right: 20px;
                 }
                         .qa-feature-{{ block.id }} svg {
                     width: {{block.settings.icon_size}}px !important;
                     height: auto;
-                    margin-right: 20px; 
+                    margin-right: 20px;
                 }
             </style>
             <div class="qa-feature-{{ block.id }}">
-        	<form name="form01">
+          <form name="form01">
                 <input name="range" type="range" value="{{ block.settings.circle_value_1 }}" min="0" max="100" class="hidden"/>
             </form>
               <svg width="200" xmlns="http//www.w3.org/2000/svg" viewBox="0 0 50 50"><circle id="c1" cx="25" cy="25" r="20" transform="rotate(-90 25 25)" pathLength="100" style="stroke-dasharray: {{ block.settings.circle_value_1 }} 100;"/></circle>
                 <text id="t1" x="25" y="25">{{ block.settings.circle_value_1 }}%</text>
               </svg>
-          	<div style="width: calc(100% - {{block.settings.icon_size}}px + 20px);">
-          		<h4> {{ block.settings.heading | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }} </h4>
-          		{{ block.settings.text | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
-          	</div>
+            <div style="width: calc(100% - {{block.settings.icon_size}}px + 20px);">
+             <h4> {{ block.settings.heading | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }} </h4>
+             {{ block.settings.text | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
+            </div>
            </div>
           {%- endcase -%}
         {%- endfor -%}
@@ -240,7 +239,7 @@
   </div>
 </div>
 </div>
-                
+
 {% schema %}
 {
   "name": "Video with Text",
@@ -400,7 +399,7 @@
       "label": "t:sections.all.colors.label",
       "default": "background-1"
     },
-    
+
     {
       "type": "header",
       "content": "Mobile layout"
@@ -520,7 +519,7 @@
           "max":        100,
           "step":       2,
           "unit":       "px",
-    
+
           "default": 50
           },
         {
@@ -573,16 +572,12 @@
           {
         "type": "color",
         "id": "percent_bg",
-        "label": {
-          "en": "Circle Background"
-        },
+        "label": "Circle Background",
         "default": "#191919"
       },
         {   "type": "color",
         "id": "percent_border",
-        "label": {
-          "en": "Circle Border"
-        },
+        "label": "Circle Border",
         "default": "#f2f2f2"
       },
       {

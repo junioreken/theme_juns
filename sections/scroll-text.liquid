@@ -406,8 +406,11 @@
                   
                   {% if block.settings.text != blank %}
                     {% render 'icon-accordion', icon: block.settings.icon %}
-                    <{% if block.settings.url != blank %}a href="{{ block.settings.url }}"{% else %}p{% endif %} class="scrolling-text-{{ block.id }}"
-                       {{ block.shopify_attributes }}>
+                    {% if block.settings.url != blank %}
+                      <a href="{{ block.settings.url }}" class="scrolling-text-{{ block.id }}" {{ block.shopify_attributes }}>
+                    {% else %}
+                      <p class="scrolling-text-{{ block.id }}" {{ block.shopify_attributes }}>
+                    {% endif %}
                       {% if block.settings.outline_all %}
                       <span class="scrolling-outlinel">{{ block.settings.text }}</span>
                       {% else %}
@@ -426,7 +429,11 @@
                         {{ block.settings.text | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>'  }}
                         {% endif %}
                       {% endif %}
-                    </{% if block.settings.url != blank %}a{% else %}p{% endif %}>
+                    {% if block.settings.url != blank %}
+                      </a>
+                    {% else %}
+                      </p>
+                    {% endif %}
                   {% endif %}
                       
                 {% elsif block.type == "button" %}
@@ -448,7 +455,7 @@
 
                   <div class="scrolling-image-{{ block.id }}"  {{ block.shopify_attributes }}>
                     {% if block.settings.image != blank %}
-                      <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt }}">
+                      <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
                     {% else %}
                       {{ 'lifestyle-2' | placeholder_svg_tag }}
                     {% endif %}
@@ -510,7 +517,11 @@
                 {% if block.type == "text" %}
                   
                   {% if block.settings.text != blank %}
-                    <{% if block.settings.url != blank %}a href="{{ block.settings.url }}"{% else %}p{% endif %} class="scrolling-text-{{ block.id }}">
+                    {% if block.settings.url != blank %}
+                      <a href="{{ block.settings.url }}" class="scrolling-text-{{ block.id }}">
+                    {% else %}
+                      <p class="scrolling-text-{{ block.id }}">
+                    {% endif %}
                       {% if block.settings.outline_all %}
                       <span class="scrolling-outlinel">{{ block.settings.text }}</span>
                       {% else %}
@@ -529,7 +540,11 @@
                         {{ block.settings.text | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>'  }}
                         {% endif %}
                       {% endif %}
-                    </{% if block.settings.url != blank %}a{% else %}p{% endif %}>
+                    {% if block.settings.url != blank %}
+                      </a>
+                    {% else %}
+                      </p>
+                    {% endif %}
                   {% endif %}
                       
                 {% elsif block.type == "button" %}
@@ -551,7 +566,7 @@
 
                   <div class="scrolling-image-{{ block.id }}">
                     {% if block.settings.image != blank %}
-                      <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt }}">
+                      <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
                     {% else %}
                       {{ 'image' | placeholder_svg_tag }}
                     {% endif %}

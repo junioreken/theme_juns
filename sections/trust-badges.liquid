@@ -157,11 +157,15 @@
     <div class="section-{{ section.id }}-settings ">
       <div class="wrapper-box">
           {%- for block in section.blocks -%}
-              <{% if block.settings.feature_url != blank %}a href="{{ block.settings.feature_url }}"{% else %}div{% endif %} class="box">
+              {% if block.settings.feature_url != blank %}
+                <a href="{{ block.settings.feature_url }}" class="box">
+              {% else %}
+                <div class="box">
+              {% endif %}
                   {% unless block.settings.hide_image %}
                   <div class="box__image">
                       {%- if block.settings.feature_image != blank -%}
-                        <img src="{{ block.settings.feature_image | image_url }}" alt="feature-item-{{ forloop.index }}" {% if lazy %}loading="lazy"{% endif %}>
+                        <img src="{{ block.settings.feature_image | image_url }}" alt="feature-item-{{ forloop.index }}" width="{{ block.settings.feature_image.width }}" height="{{ block.settings.feature_image.height }}" {% if lazy %}loading="lazy"{% endif %}>
                       {%- else -%}
                        {% case forloop.index %}
                         {% when 1 %}
@@ -182,7 +186,11 @@
                       <div class="box__title">{{ block.settings.feature_title }}</div>
                       <div class="box__description">{{ block.settings.feature_text }}</div>
                   </div>
-              </{% if block.settings.feature_url != blank %}a{% else %}div{% endif %}>
+              {% if block.settings.feature_url != blank %}
+                </a>
+              {% else %}
+                </div>
+              {% endif %}
           {%- endfor -%}
       </div>
   </div>

@@ -124,10 +124,11 @@ display: none;
       <div class="featured-product product product--{{ section.settings.media_size }}{% if section.settings.gallery_layout == 'vertical_right' or section.settings.gallery_layout == 'vertical_left' %} product--thumbnail{% else %} product--{{ section.settings.gallery_layout }}{% endif %} grid grid--1-col gradient color-{{ section.settings.color_scheme }} product--{{ section.settings.media_position }}{% if section.settings.secondary_background == false %} isolate{% endif %} {%- unless placeholder -%} product--{{ section.settings.gallery_layout }}{%- endunless -%} {% if product.media.size > 0 or section.settings.product == blank %} grid--2-col-tablet{% else %} product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {%- unless placeholder -%}
+            {% assign data_section_settings = section.settings | json %}
             {% if section.settings.gallery_layout == 'vertical_right' or section.settings.gallery_layout == 'vertical_left' %}
-              {% render 'product-media-gallery-vertical', product: product, variant_images: variant_images, has_filtering: has_filtering, product_specific_filtering: product_specific_filtering, section: section, data-section-settings: section.settings | json %}
+              {% render 'product-media-gallery-vertical', product: product, variant_images: variant_images, has_filtering: has_filtering, product_specific_filtering: product_specific_filtering, section: section, data-section-settings: data_section_settings %}
             {% else %}
-              {% render 'product-media-gallery', product: product, variant_images: variant_images, has_filtering: has_filtering, product_specific_filtering: product_specific_filtering, section: section, data-section-settings: section.settings | json %}
+              {% render 'product-media-gallery', product: product, variant_images: variant_images, has_filtering: has_filtering, product_specific_filtering: product_specific_filtering, section: section, data-section-settings: data_section_settings %}
             {% endif %}
           {%- else -%}
             <div class="product__media-item placeholder-svg">

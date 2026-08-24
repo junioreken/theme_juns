@@ -222,7 +222,7 @@
     {% assign preload_images_array = preload_images | split: ',' %}
     <div style="display:none;">
       {% for preload_image in preload_images_array %}
-        <img src="{{ preload_image }}" alt="">
+        <img src="{{ preload_image }}" alt="" width="1" height="1">
       {% endfor %}
     </div>
 

@@ -1123,7 +1123,11 @@ Website: https://www.lumintheme.com
                                       </p>                     
                                     </div>   
                                     {% if button != blank %}
-                                    <{% if product.url != blank %}a href={{ product.url }}{% else %}div{% endif %} class="luminlook-product-button-{{ section.id }}">
+                                    {% if product.url != blank %}
+                                      <a href="{{ product.url }}" class="luminlook-product-button-{{ section.id }}">
+                                    {% else %}
+                                      <div class="luminlook-product-button-{{ section.id }}">
+                                    {% endif %}
                                       <p class="luminlook-product-button-inner-{{ section.id }}">
                                         {{ button }}
                                         {% if button_style == "non_outline_arrow" or button_style == "outline_arrow" %}
@@ -1134,7 +1138,11 @@ Website: https://www.lumintheme.com
                                             </svg>
                                           {% endif %}
                                         </p>
-                                      </{% if product.url != blank %}a{% else %}div{% endif %}>
+                                      {% if product.url != blank %}
+                                      </a>
+                                    {% else %}
+                                      </div>
+                                    {% endif %}
                                     {% endif %}
                                   </div>
                                 </div>

@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "theme:check": "NODE_OPTIONS=--max-old-space-size=8192 shopify theme check --path .",
+    "theme:check:locales": "NODE_OPTIONS=--max-old-space-size=8192 shopify theme check --path locales"
+  },
+  "devDependencies": {
+    "@shopify/cli": "latest"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

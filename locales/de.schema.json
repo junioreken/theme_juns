@@ -11,424 +11,423 @@
   "settings_schema": {
     "lumintheme": {
       "buy_buttons": {
-          "skip_cart": {
-            "label": "Warenkorb überspringen",
-            "info": "Der Warenkorb wird übersprungen und der Benutzer wird zur Kasse weitergeleitet." 
-          },
+        "skip_cart": {
+          "label": "Warenkorb überspringen",
+          "info": "Der Warenkorb wird übersprungen und der Benutzer wird zur Kasse weitergeleitet."
+        },
+        "paragraph": {
+          "content": "Möchten Sie den Button-Text ändern? [Verwenden Sie diese Anleitung](https://help.lumintheme.com/lumin-theme-documentation/faq/how-to-change-any-text-in-luminthme)"
+        }
+      },
+      "advanced_settings": {
+        "name": "Erweiterte Einstellungen",
+        "label": "Erweiterte Einstellungen",
+        "label_1": "Kollektionen ausblenden",
+        "label_2": "Eigenes Farbschema",
+        "label_3": "Farbschema",
+        "label_4": "Icons",
+        "label_5": "Warenkorb Icon",
+        "label_6": "Eigenes Warenkorb Icon Größe",
+        "label_7": "Warenkorb Icon",
+        "label_8": "Icon Stift",
+        "label_9": "Eigenes Warenkorb Icon",
+        "label_10": "Eigenes Warenkorb Icon Größe",
+        "label_12": "Lumin Erweiterungen Einstellungen",
+        "label_13": "Innenabstand",
+        "label_14": "Kürzlich angesehen aktivieren",
+        "label_15": "Wunschliste aktivieren",
+        "label_16": "Wunschliste Icon Position auf Produktkarte",
+        "label_17": "Wunschliste Buttons - Farbschema",
+        "label_18": "Kürzlich angesehen Buttons - Farbschema",
+        "label_19": "Im Systemstatusleiste auf Mobil anzeigen",
+        "info": "Geben Sie die Handle der Kollektionen durch Kommas getrennt ein, z.B. 'collection-handle-1,collection-handle-2', um sie aus der Kollektionsliste und aus den Suchergebnissen zu entfernen.",
+        "info_2": "Wenn aktiviert, wird das Farbschema auf das benutzerdefinierte Farbschema gesetzt. Hinweis: Dieser Farbcode überschreibt den Systemstatusleisten-Hintergrund auf Mobil."
+      },
+      "fancy_text": {
+        "name": "Fancy Text",
+        "settings": {
           "paragraph": {
-            "content": "Möchten Sie den Button-Text ändern? [Verwenden Sie diese Anleitung](https://help.lumintheme.com/lumin-theme-documentation/faq/how-to-change-any-text-in-luminthme)"
+            "content": "[Verwenden Sie dieses Tutorial, um einzustellen](https://help.lumintheme.com/lumin-theme-documentation/fancy-text-settings)"
+          },
+          "paragraph_2": {
+            "content": "Verwenden Sie eckige Klammern [[]] um den Text, der 'Fancy Text 1' aussehen soll, !- -! um den Text, der 'Fancy Text 2' aussehen soll & normale Klammern (()) um den Text, der 'Fancy Text 3' aussehen soll."
+          },
+          "paragraph_3": {
+            "content": "Beispielsweise [[Text]] ändert die Farbe gemäß 'Fancy Text 1' und ((Text)) ändert die Farbe gemäß 'Fancy Text 2'"
+          },
+          "paragraph_4": {
+            "content": "Sie können den Text in den meisten Themenabschnitten ändern."
+          },
+          "header": {
+            "content": "Fancy Text 1"
+          },
+          "header_2": {
+            "content": "Fancy Text 2"
+          },
+          "header_3": {
+            "content": "Fancy Text 3",
+            "info": "Verwenden Sie normale Klammern (()) um den Text, der 'Fancy Text 3' aussehen soll"
+          },
+          "text": {
+            "label": "Text",
+            "default": "#000000"
+          },
+          "background": {
+            "label": "Hintergrund",
+            "default": "#FFFBB7"
+          },
+          "base_text_size": {
+            "label": "Basis-Textgröße",
+            "default": "100%",
+            "info": "Setzen Sie eine benutzerdefinierte Basisgröße für hervorgehobenen Text. Die Basisgröße wird durch die Textgrößeneinstellung der Abschnitt beeinflusst."
+          },
+          "padding_left_right": {
+            "label": "Padding links rechts",
+            "default": "0"
+          },
+          "padding_top_bottom": {
+            "label": "Padding oben unten",
+            "default": "0"
+          },
+          "border_radius": {
+            "label": "Randradius",
+            "default": "0"
+          },
+          "gradient_text": {
+            "label": "Farbverlaufstext",
+            "default": "linear-gradient(108deg,#0894FF,#C959DD 34%,#FF2E54 68%,#FF9004)",
+            "info": "Verwenden Sie eckige Klammern [[]] um den Text, der diesen Farbverlauf haben soll"
+          },
+          "gradient_text_2": {
+            "label": "Farbverlaufstext 2",
+            "default": "linear-gradient(108deg,#0894FF,#C959DD 34%,#FF2E54 68%,#FF9004)",
+            "info": "Verwenden Sie !- -! um den Text, der diesen Farbverlauf haben soll"
+          },
+          "gradient_text_3": {
+            "label": "Farbverlaufstext 3",
+            "default": "linear-gradient(108deg,#0894FF,#C959DD 34%,#FF2E54 68%,#FF9004)",
+            "info": "Verwenden Sie normale Klammern (()) um den Text, der diesen Farbverlauf haben soll"
           }
-        },
-        "advanced_settings": {
-          "name": "Erweiterte Einstellungen",
-          "label": "Erweiterte Einstellungen",
-          "label_1": "Kollektionen ausblenden",
-          "label_2": "Eigenes Farbschema",
-          "label_3": "Farbschema",
-          "label_4": "Icons",
-          "label_5": "Warenkorb Icon",
-          "label_6": "Eigenes Warenkorb Icon Größe",
-          "label_7": "Warenkorb Icon",
-          "label_8": "Icon Stift",
-          "label_9": "Eigenes Warenkorb Icon",
-          "label_10": "Eigenes Warenkorb Icon Größe",
-          "label_12": "Lumin Erweiterungen Einstellungen",
-          "label_13": "Innenabstand",
-          "label_14": "Kürzlich angesehen aktivieren",
-          "label_15": "Wunschliste aktivieren",
-          "label_16": "Wunschliste Icon Position auf Produktkarte",
-          "label_17": "Wunschliste Buttons - Farbschema",
-          "label_18": "Kürzlich angesehen Buttons - Farbschema",
-          "label_19": "Im Systemstatusleiste auf Mobil anzeigen",
-         "info": "Geben Sie die Handle der Kollektionen durch Kommas getrennt ein, z.B. 'collection-handle-1,collection-handle-2', um sie aus der Kollektionsliste und aus den Suchergebnissen zu entfernen.",
-         "info_2": "Wenn aktiviert, wird das Farbschema auf das benutzerdefinierte Farbschema gesetzt. Hinweis: Dieser Farbcode überschreibt den Systemstatusleisten-Hintergrund auf Mobil."
-         },
-         "fancy_text": { 
-          "name": "Fancy Text",
-          "settings": {
-            "paragraph": {
-              "content": "[Verwenden Sie dieses Tutorial, um einzustellen](https://help.lumintheme.com/lumin-theme-documentation/fancy-text-settings)"
-            },
-            "paragraph_2": {
-              "content": "Verwenden Sie eckige Klammern [[]] um den Text, der 'Fancy Text 1' aussehen soll, !- -! um den Text, der 'Fancy Text 2' aussehen soll & normale Klammern (()) um den Text, der 'Fancy Text 3' aussehen soll."
-            },
-            "paragraph_3": {
-              "content": "Beispielsweise [[Text]] ändert die Farbe gemäß 'Fancy Text 1' und ((Text)) ändert die Farbe gemäß 'Fancy Text 2'"
-            },
-            "paragraph_4": {  
-              "content": "Sie können den Text in den meisten Themenabschnitten ändern."
-            },
-            "header": {
-              "content": "Fancy Text 1"
-            },
-            "header_2": { 
-              "content": "Fancy Text 2"
-            },
-            "header_3": {
-              "content": "Fancy Text 3",
-              "info": "Verwenden Sie normale Klammern (()) um den Text, der 'Fancy Text 3' aussehen soll"
-            },
-            "text": {
-              "label": "Text",
-              "default": "#000000"
-            },
-            "background": {
-              "label": "Hintergrund",
-              "default": "#FFFBB7"
-            },
-            "base_text_size": { 
-              "label": "Basis-Textgröße",
-              "default": "100%",
-              "info": "Setzen Sie eine benutzerdefinierte Basisgröße für hervorgehobenen Text. Die Basisgröße wird durch die Textgrößeneinstellung der Abschnitt beeinflusst."
-            },
-            "padding_left_right": {
-              "label": "Padding links rechts",
-              "default": "0"
-            },
-            "padding_top_bottom": {
-              "label": "Padding oben unten",
-              "default": "0"
-            },
-            "border_radius": {
-              "label": "Randradius",
-              "default": "0"
-            },
-            "gradient_text": { 
-              "label": "Farbverlaufstext",
-              "default": "linear-gradient(108deg,#0894FF,#C959DD 34%,#FF2E54 68%,#FF9004)",
-              "info": "Verwenden Sie eckige Klammern [[]] um den Text, der diesen Farbverlauf haben soll"
-            },
-            "gradient_text_2": {
-              "label": "Farbverlaufstext 2", 
-              "default": "linear-gradient(108deg,#0894FF,#C959DD 34%,#FF2E54 68%,#FF9004)",
-              "info": "Verwenden Sie !- -! um den Text, der diesen Farbverlauf haben soll"
-            },
-            "gradient_text_3": {
-              "label": "Farbverlaufstext 3",
-              "default": "linear-gradient(108deg,#0894FF,#C959DD 34%,#FF2E54 68%,#FF9004)",
-              "info": "Verwenden Sie normale Klammern (()) um den Text, der diesen Farbverlauf haben soll"
-            }
+        }
+      },
+      "custom_drawer_menu": {
+        "name": "Eigenes Drawer-Menü",
+        "settings": {
+          "enable_custom_drawer_menu": {
+            "label": "Eigenes Drawer-Menü aktivieren",
+            "info": "Wenn aktiviert, wird das eigene Drawer-Menü anstelle des Standard-Drawer-Menüs verwendet."
+          },
+          "drawer_menu": {
+            "label": "Drawer-Menü",
+            "info": "Dieses Menü wird für das Drawer-Menü verwendet. Standardmäßig wird das Header-Menü verwendet, wenn es leer bleibt."
+          },
+          "drawer_menu_images_toggle": {
+            "label": "Typ der Bild-Kollektion für das Drawer-Menü",
+            "info": "Wenn aktiviert, wird das Bild der Kollektion für das Drawer-Menü verwendet. Standardmäßig wird das Bild in der Auswahl verwendet, wenn es leer bleibt."
+          },
+          "header": {
+            "content": "Stil des Menütitels"
+          },
+          "grid_radius": {
+            "label": "Bildradius",
+            "info": "Setzt den Radius des Bildes im Drawer-Menü."
+          },
+          "drawer_menu_title_size": {
+            "label": "Schriftgröße des Titels",
+            "info": "Setzt die Schriftgröße des Titels im Drawer-Menü."
+          },
+          "drawer_menu_title_bg": {
+            "label": "Hintergrundfarbe des Titels",
+            "info": "Setzt die Hintergrundfarbe des Titels im Drawer-Menü."
+          },
+          "drawer_menu_title_color": {
+            "label": "Textfarbe des Titels",
+            "info": "Setzt die Textfarbe des Titels im Drawer-Menü."
           }
-         },
-         "custom_drawer_menu": {
-          "name": "Eigenes Drawer-Menü",
-          "settings": {
-            "enable_custom_drawer_menu": {
-              "label": "Eigenes Drawer-Menü aktivieren",
-              "info": "Wenn aktiviert, wird das eigene Drawer-Menü anstelle des Standard-Drawer-Menüs verwendet."
-            },
-            "drawer_menu": {
-              "label": "Drawer-Menü",
-              "info": "Dieses Menü wird für das Drawer-Menü verwendet. Standardmäßig wird das Header-Menü verwendet, wenn es leer bleibt."
-            },
-            "drawer_menu_images_toggle": {  
-              "label": "Typ der Bild-Kollektion für das Drawer-Menü",
-              "info": "Wenn aktiviert, wird das Bild der Kollektion für das Drawer-Menü verwendet. Standardmäßig wird das Bild in der Auswahl verwendet, wenn es leer bleibt."
-            },
-            "header": {
-              "content": "Stil des Menütitels"
-            },
-            "grid_radius": {
-              "label": "Bildradius",
-              "info": "Setzt den Radius des Bildes im Drawer-Menü."
-            },
-            "drawer_menu_title_size": {
-              "label": "Schriftgröße des Titels",
-              "info": "Setzt die Schriftgröße des Titels im Drawer-Menü."
-            },
-            "drawer_menu_title_bg": {
-              "label": "Hintergrundfarbe des Titels",
-              "info": "Setzt die Hintergrundfarbe des Titels im Drawer-Menü."
-            },
-            "drawer_menu_title_color": {  
-              "label": "Textfarbe des Titels",
-              "info": "Setzt die Textfarbe des Titels im Drawer-Menü."
-            }
+        }
+      },
+      "typography-alt": {
+        "settings": {
+          "text": {
+            "label_letter_spacing": "Zeilenabstand",
+            "label_line_height": "Zeilenhöhe",
+            "label_color_opacity": "Farbtransparenz",
+            "label_button_fonts": "Schaltflächen-Schriftarten",
+            "label_size": "Schriftgröße",
+            "label_size_mobile": "Schriftgröße für Mobil",
+            "label_weight": "Schriftstärke",
+            "label_style": "Schriftstil",
+            "label_header_menu_font": "Schriftart für Header-Menü",
+            "label_collapsible_font": "Schriftart für Collapsible",
+            "label_transformation": "Texttransformation",
+            "label_transformation_none": "Keine",
+            "label_transformation_uppercase": "Großbuchstaben",
+            "label_transformation_lowercase": "Kleinbuchstaben",
+            "label_font_weight_normal": "Standard",
+            "label_font_weight_bold": "Fett"
           }
-         },
-         "typography-alt": {
-          "settings": {
-            "text": {
-              "label_letter_spacing": "Zeilenabstand",
-              "label_line_height": "Zeilenhöhe",
-              "label_color_opacity": "Farbtransparenz",
-              "label_button_fonts": "Schaltflächen-Schriftarten", 
-              "label_size": "Schriftgröße",
-              "label_size_mobile": "Schriftgröße für Mobil",
-              "label_weight": "Schriftstärke",
-              "label_style": "Schriftstil",
-              "label_header_menu_font": "Schriftart für Header-Menü",
-              "label_collapsible_font": "Schriftart für Collapsible",
-              "label_transformation": "Texttransformation",
-              "label_transformation_none": "Keine",
-              "label_transformation_uppercase": "Großbuchstaben",
-              "label_transformation_lowercase": "Kleinbuchstaben",
-              "label_font_weight_normal": "Standard",
-              "label_font_weight_bold": "Fett"
-            }
-          }
-        },
-        "sticky_cart": {
-         "settings": {
-           "text": {
-             "name": "Sticky Warenkorb",
-             "label_paragraph": "[Verwenden Sie diese Anleitung zum Einrichten](https://help.lumintheme.com/lumin-theme-documentation/sticky-add-to-cart)",
-             "label_atc_enable": "Aktivieren \"Sticky zum Warenkorb hinzufügen Schaltfläche\"",
-             "label_atc_slide_out": "Warenkorb ins Bild schieben lassen",
-             "label_atc_slide_out_info": "Wenn aktiviert, wird der Sticky-Warenkorb aus dem Bild geschoben, wenn der Benutzer nach unten scrollt.",
-             "label_desktop_settings": "Desktop-Einstellungen",
-             "label_show_atc_desktop_full": "Vollbreite auf Desktop anzeigen",
-             "label_show_atc_desktop_full_info": "Wenn aktiviert, wird der Sticky-Warenkorb auf dem Desktop in voller Breite angezeigt.",
-             "label_show_vendor": "Verkäufer anzeigen",
-             "label_desktop_sticky_position": "Desktop Sticky-Position",
-             "label_top": "Oben",
-             "label_bottom": "Unten",
-             "label_left": "Links",
-             "label_right": "Rechts",
-             "label_desktop_sticky_top_offset": "Desktop oberer Abstand",
-             "label_sticky_atc_desktop_img_width": "Desktop Bildbreite (px)",
-             "label_sticky_atc_desktop_image_radius": "Desktop Bildeckenradius",
-             "label_mobile_sticky_top_offset": "Mobiele bovenmarge",
-             "label_sticky_atc_mobile_img_width": "Mobiele afbeeldingsbreedte (px)",
-             "label_sticky_atc_mobile_image_radius": "Mobiele afbeeldingshoekradius",
-             "label_mobile_settings": "Mobiele Instellingen",
-             "label_show_atc_btn": "Zum Warenkorb hinzufügen Schaltfläche anzeigen",
-             "label_show_atc_btn_info": "Wenn aktiviert, wird nur die zum Warenkorb hinzufügen Schaltfläche auf dem Handy angezeigt.",
-             "label_atc_mb_style": "Mobiler Warenkorb-Stil",
-             "label_atc_mb_style_1": "Stijl 1",
-             "label_atc_mb_style_2": "Stijl 2",
-             "label_show_atc_mb_full": "Vollbreite auf Handy anzeigen",
-             "label_show_atc_mb_full_info": "Wenn aktiviert, wird der Sticky-Warenkorb auf dem Handy in voller Breite angezeigt.",
-             "label_show_title_atc_mb": "Titel auf Handy anzeigen",
-             "label_show_title_atc_mb_info": "Wenn aktiviert, wird der Titel auf dem Handy angezeigt.",
-             "label_mobile_sticky_position": "Mobile Sticky-Position",
-             "label_mobile_sticky_position_top": "Oben",
-             "label_mobile_sticky_position_bottom": "Unten",
-             "label_atc_box": "Container-Einstellungen",
-             "label_atc_box_bg": "Container-Hintergrundfarbe",
-             "label_atc_box_gradient": "Container-Hintergrundverlauf",
-             "label_atc_box_border": "Container-Randfarbe",
-             "label_atc_box_text": "Tekstkleur",
-             "label_atc_price_font_color": "Normale prijskleur",
-             "label_atc_price_sale_color": "Aanbiedingsprijskleur",
-             "label_atc_button_background_color": "Schaltfläche-Hintergrundfarbe",
-             "label_atc_button_text_color": "Schaltfläche-Textfarbe",
-             "label_atc_button_border_color": "Schaltfläche-Randfarbe",
-             "label_atc_button_border_width": "Schaltfläche-Randbreite (px)",
-             "atc_button_border_radius": "Schaltfläche-Randradius",
-             "atc_button_border_radius_mb": "Schaltfläche-Randradius auf Handy",
-             "atc_button_text_size": "Schaltfläche-Textgröße",
-             "sticky_atc_box_radius": "Container-Eckenradius",
-             "sticky_atc_box_radius_mb": "Container-Eckenradius auf Handy",
-             "sticky_atc_title_font_style": "Produkttitel-Schriftart-Stil",
-             "sticky_atc_title_font_size": "Produkttitel-Schriftgröße",
-             "label_atc_button_text": "Text zum Warenkorb hinzufügen Schaltfläche",
-             "sticky_atc_title_font_length": "Produkttitel-Länge (in Wörtern)",
-             "sticky_atc_title_font_length_mb": "Produkttitel-Länge Handy (in Wörtern)",
-             "sticky_atc_variant_font_size": "Variante-Schriftart-Stil",
-             "sticky_atc_price_font_size": "Prijs lettergrootte",
-             "sticky_atc_price_font_style": "Preis-Schriftart-Stil",
-             "label_atc_button_text_info": "Leer lassen, um Standard-Text zum Warenkorb hinzufügen anzuzeigen.",
-             "font_style": {
+        }
+      },
+      "sticky_cart": {
+        "settings": {
+          "text": {
+            "name": "Sticky Warenkorb",
+            "label_paragraph": "[Verwenden Sie diese Anleitung zum Einrichten](https://help.lumintheme.com/lumin-theme-documentation/sticky-add-to-cart)",
+            "label_atc_enable": "Aktivieren \"Sticky zum Warenkorb hinzufügen Schaltfläche\"",
+            "label_atc_slide_out": "Warenkorb ins Bild schieben lassen",
+            "label_atc_slide_out_info": "Wenn aktiviert, wird der Sticky-Warenkorb aus dem Bild geschoben, wenn der Benutzer nach unten scrollt.",
+            "label_desktop_settings": "Desktop-Einstellungen",
+            "label_show_atc_desktop_full": "Vollbreite auf Desktop anzeigen",
+            "label_show_atc_desktop_full_info": "Wenn aktiviert, wird der Sticky-Warenkorb auf dem Desktop in voller Breite angezeigt.",
+            "label_show_vendor": "Verkäufer anzeigen",
+            "label_desktop_sticky_position": "Desktop Sticky-Position",
+            "label_top": "Oben",
+            "label_bottom": "Unten",
+            "label_left": "Links",
+            "label_right": "Rechts",
+            "label_desktop_sticky_top_offset": "Desktop oberer Abstand",
+            "label_sticky_atc_desktop_img_width": "Desktop Bildbreite (px)",
+            "label_sticky_atc_desktop_image_radius": "Desktop Bildeckenradius",
+            "label_mobile_sticky_top_offset": "Mobiele bovenmarge",
+            "label_sticky_atc_mobile_img_width": "Mobiele afbeeldingsbreedte (px)",
+            "label_sticky_atc_mobile_image_radius": "Mobiele afbeeldingshoekradius",
+            "label_mobile_settings": "Mobiele Instellingen",
+            "label_show_atc_btn": "Zum Warenkorb hinzufügen Schaltfläche anzeigen",
+            "label_show_atc_btn_info": "Wenn aktiviert, wird nur die zum Warenkorb hinzufügen Schaltfläche auf dem Handy angezeigt.",
+            "label_atc_mb_style": "Mobiler Warenkorb-Stil",
+            "label_atc_mb_style_1": "Stijl 1",
+            "label_atc_mb_style_2": "Stijl 2",
+            "label_show_atc_mb_full": "Vollbreite auf Handy anzeigen",
+            "label_show_atc_mb_full_info": "Wenn aktiviert, wird der Sticky-Warenkorb auf dem Handy in voller Breite angezeigt.",
+            "label_show_title_atc_mb": "Titel auf Handy anzeigen",
+            "label_show_title_atc_mb_info": "Wenn aktiviert, wird der Titel auf dem Handy angezeigt.",
+            "label_mobile_sticky_position": "Mobile Sticky-Position",
+            "label_mobile_sticky_position_top": "Oben",
+            "label_mobile_sticky_position_bottom": "Unten",
+            "label_atc_box": "Container-Einstellungen",
+            "label_atc_box_bg": "Container-Hintergrundfarbe",
+            "label_atc_box_gradient": "Container-Hintergrundverlauf",
+            "label_atc_box_border": "Container-Randfarbe",
+            "label_atc_box_text": "Tekstkleur",
+            "label_atc_price_font_color": "Normale prijskleur",
+            "label_atc_price_sale_color": "Aanbiedingsprijskleur",
+            "label_atc_button_background_color": "Schaltfläche-Hintergrundfarbe",
+            "label_atc_button_text_color": "Schaltfläche-Textfarbe",
+            "label_atc_button_border_color": "Schaltfläche-Randfarbe",
+            "label_atc_button_border_width": "Schaltfläche-Randbreite (px)",
+            "atc_button_border_radius": "Schaltfläche-Randradius",
+            "atc_button_border_radius_mb": "Schaltfläche-Randradius auf Handy",
+            "atc_button_text_size": "Schaltfläche-Textgröße",
+            "sticky_atc_box_radius": "Container-Eckenradius",
+            "sticky_atc_box_radius_mb": "Container-Eckenradius auf Handy",
+            "sticky_atc_title_font_style": "Produkttitel-Schriftart-Stil",
+            "sticky_atc_title_font_size": "Produkttitel-Schriftgröße",
+            "label_atc_button_text": "Text zum Warenkorb hinzufügen Schaltfläche",
+            "sticky_atc_title_font_length": "Produkttitel-Länge (in Wörtern)",
+            "sticky_atc_title_font_length_mb": "Produkttitel-Länge Handy (in Wörtern)",
+            "sticky_atc_variant_font_size": "Variante-Schriftart-Stil",
+            "sticky_atc_price_font_size": "Prijs lettergrootte",
+            "sticky_atc_price_font_style": "Preis-Schriftart-Stil",
+            "label_atc_button_text_info": "Leer lassen, um Standard-Text zum Warenkorb hinzufügen anzuzeigen.",
+            "font_style": {
               "regular": "Normaal",
               "bold": "Vet",
               "italic": "Cursief",
               "bold_italic": "Vet cursief"
-             }
-           }
-         }
-       },
-       "product_card_alt": {
-         "title": "Produktkarten-Schriftarten",
-         "product_card_font": "Titel-Schriftart",
-         "product_card_font_size": "Produktkarten-Schriftgröße",
-         "product_card_font_size_mb": "Produktkarten-Schriftgröße auf Mobil",
-         "swatches_card": "Produktkarten-Swatch",
-         "swatches_show": "Swatch anzeigen",
-         "swatches_size": "Swatch-Größe",
-         "product_card_price": "Produktkarten-Preis",
-         "card_price_size": "Preis-Schriftgröße",
-         "card_price_color": "Preis-Farbe",
-         "card_sale_color": "Aktionspreis-Farbe",
-         "hide_from_price": "Preis-Text zwischen Preis verstecken"
-       },
-       "badges_lumintheme": {
-       "title": "Badges",
-       "hide_badge": {
-        "label": "Badge ausblenden",
-        "label_2": "Benutzerdefinierter Badge ausblenden"
-      },
-      "badge_size": {
-        "label": "Badge Schriftgröße"
-      },
-      "sale_message": {
-        "label": "Verkaufsmeldung",
-        "info": "Verwenden Sie [$] um den Verkauf \"Betrag\" anzuzeigen & [%] um den Verkauf \"Prozentsatz\" anzuzeigen. Lassen Sie es leer, um das Standard anzuzeigen."
-      },
-       "badge_icon": "Badge-Symbol",
-       "badge_icon_tag": "Tag",
-       "badge_icon_stars": "Sterne",
-       "badge_icon_none": "Keine",
-
-       "custom_badge_color_scheme": {
-        "label": "Benutzerdefinierter Badge-Farbschema",
-        "label-2": "Benutzerdefinierter Badge-Farbschema 2",
-        "label-3": "Benutzerdefinierter Badge-Farbschema 3"
-      },
-      "badge_text_style": {
-        "label": "Badge-Text-Stil",
-        "label_2": "Benutzerdefinierter Badge-Fettschrift",
-        "label_3": "Benutzerdefinierter Badge ausblenden"
-      },
-      "badge_spacing": {
-        "label": "Badge-Zeilenabstand"
-      },
-      "custom_badge_description": {
-        "label": "[Erstellen Sie das Metafeld](https:\/\/shopify.com\/admin\/metafields\/product\/create) mit dem Typ \"Einzeiliger Text\" und dem Metafeld, das den Wert enthält. Beispiel: custom.badge_1 für Badge 1, custom.badge_2 für Badge 2, custom.badge_3 für Badge 3. Wenn Sie ein Symbol zum Badge hinzufügen möchten, können Sie das Symbol als Metafeld mit dem Typ \"Bild\" und dem Metafeld, das den Wert enthält, hinzufügen. Beispiel: custom.badge_icon_1 für Badge-Symbol 1, custom.badge_icon_2 für Badge-Symbol 2, custom.badge_icon_3 für Badge-Symbol 3. [Mehr erfahren](https://help.lumintheme.com/lumin-theme-documentation/custom-badges-on-product-cards)"
-      }
-     },
-     "cart_drawer": {
-      "settings": {
-        "header": {
-          "content": "Allgemeine Einstellungen"
-        },
-        "paragraph": {
-          "content": "Diese Einstellungen funktionieren sowohl auf dem Wagen-Drawer als auch auf der Wagen-Seite",
-          "content_2": "Verwenden Sie [diese Anleitung](https://help.lumintheme.com/lumin-theme-documentation/cart-drawer-settings), um den Wagen-Drawer einzurichten"
-        },
-        "text": {
-        "hide_single_item_price": "Einzelpreis ausblenden",
-        "cart_note_left_padding": "Notiz-Links-Padding",
-        "cart_note_border_radius": "Notiz-Randradius",
-        "bold_price": "Fettpreis",
-        "bold_price_info": "Wenn aktiviert, wird der Preis fett angezeigt.",
-        "drawer_total_price_color": "Vergleichspreis",
-        "show_save_price": "Gesparten Preis anzeigen",
-        "save_price_text": "Gesparten Preis Text",
-        "save_price_text_info": "Verwenden Sie [x] um den dynamischen Einsparbetrag einzufügen.",
-        "drawer_save_price_color": "Gesparten Text",
-        "edit_mode": "Bearbeitungsmodus aktivieren",
-        "edit_mode_info": "Diese Option hält den Drawer standardmäßig geöffnet, um eine schnellere Anpassung zu ermöglichen. Denken Sie daran, dies nach der Bearbeitung.",
-        "drawer_box": "Drawer als Container anzeigen",
-        "drawer_box_radius": "Drawer-Container-Radius",
-        "drawer_size": "Drawer-Größe auf Desktop",
-        "drawer_size_large": "Groß",
-        "drawer_size_medium": "Mittel",
-        "drawer_size_small": "Klein",
-        "drawer_header": "Drawer-Kopfzeile",
-        "hide_cart_heading": "Kopfzeile ausblenden",
-        "cart_title": "Drawer-Kopfzeile",
-        "cart_title_info": "Verwenden Sie [x] um die dynamische Anzahl der Warenkorb-Artikel einzufügen. Lassen Sie es leer, um das Standard anzuzeigen.",
-        "cart_title_size": "Drawer-Kopfzeile-Größe",
-        "cart_head_text_align": "Kopfzeilentextausrichtung",
-        "cart_head_text_align_left": "Links",
-        "cart_head_text_align_center": "Zentriert",
-        "cart_head_text_align_right": "Rechts",
-        "header_1_content": "Drawer-Benutzerdefinierte Nachricht",
-        "show_promo_message": "Benutzerdefinierte Nachricht anzeigen",
-        "promo_message": "Benutzerdefinierte Nachricht",
-        "cart_head_text_style": "Nachrichtentextstil",
-        "cart_head_text_style_body": "Körper",
-        "cart_head_text_style_subtitle": "Untertitel",
-        "cart_head_text_style_uppercase": "Großbuchstaben",
-        "cart_text_align_2": "Nachrichtentextausrichtung",
-        "cart_text_align_2_left": "Links",
-        "cart_text_align_2_center": "Zentriert",
-        "cart_text_align_2_right": "Rechts",
-        "cart_message_below": "Nachricht unterhalb der Kopfzeile anzeigen",
-        "cart_head_text_size": "Nachrichtentextgröße",
-        "header_2": "Themeneinstellungen",
-        "paragraph_2": "Bearbeiten Sie den Warenkorb-Fortschrittsbalken in Themeneinstellungen > Warenkorb-Fortschrittsbalken oder [hier](/editor?context=theme&category=Cart Progress Bar).",
-        "paragraph_3": "Bearbeiten Sie die Upsell-Produkte in Themeneinstellungen > Warenkorb-Upsell oder [hier](/editor?context=theme&category=Cart Upsell).",
-        "paragraph_4": "Bearbeiten Sie die Checkbox-Upsell-Produkte in Themeneinstellungen > Warenkorb-Checkbox-Upsell oder [hier](/editor?context=theme&category=Cart Checkbox Upsell).",
-        "header_3": "Warenkorb-Fußzeile",
-        "tax_drawer_size": "Steuer- und Versandgröße",
-        "show_line_separator": "Zeilentrennzeichen anzeigen",
-        "hide_tax_drawer": "Steuer- und Versandinformationen ausblenden",
-        "hide_total_drawer": "Untergesamtpreis ausblenden",
-        "total_price_bold": "Fettpreistext über Checkout",
-        "show_extra_line": "Extrazeile über Checkout anzeigen",
-        "extra_title": "Versand",
-        "extra_text": "Gratis",
-        "show_total_save_price": "Gesparten Gesamtbetrag anzeigen",
-        "total_save_price_text": "Gesparten Gesamtbetragstext",
-        "total_save_price_font_size": "Gesparten Gesamtbetragstextgröße",
-        "drawer_savings": "Gesparten Farbe",
-        "header_4": "Fußzeile Gesparten Text",
-        "header_5": "Checkout-Knopf",
-        "show_cart_button": "Warenkorb-Ansicht-Knopf anzeigen",
-        "view_cart_text": "Warenkorb-Ansicht-Knopftest",
-        "view_cart_text_default": "Warenkorb anzeigen",
-        "show_checkout_price": "Preis im Checkout-Knopf anzeigen",
-        "checkout_icon": "Checkout-Symbol",
-        "header_6": "Zahlungssymbole",
-        "show_payment_icons": "Zahlungssymbole anzeigen",
-        "original": "Original",
-        "custom": "Benutzerdefiniert",
-        "icon_style": "Symbolstil",
-        "payment_icons": "Zahlungsmethoden",
-        "payment_icons_info": "Fügen Sie die Zahlungsmethoden-Schlüssel durch Kommas (,) getrennt hinzu. (z.B. visa,master,paypal,apple_pay). Sie können alle Zahlungsmethoden [hier](https://lumintheme.com/pages/payment-method-list) finden.",
-        "payment_content_alignment": "Symbolausrichtung",
-        "payment_content_alignment_left": "Links",
-        "payment_content_alignment_center": "Zentriert",
-        "payment_content_alignment_right": "Rechts",
-        "header_7": "Drawer-Bild",
-        "show_drawer_image": "Drawer-Bild anzeigen",
-        "image_drawer": "Drawer-Bild",
-        "image_size": "Bildgröße",
-        "img_position": "Bildposition",
-        "img_position_left": "Links",
-        "img_position_center": "Zentriert",
-        "img_position_right": "Rechts",
-        "padding_top_image": "Bildoben-Padding",
-        "padding_bottom_image": "Bildunten-Padding",
-        "image_border_radius": "Bildrandradius"
-      },
-      "colors": {
-        "label": "Farben",
-        "cart_footer_color_scheme": "Warenkorb-Fußzeile-Farbschema",
-        "cart_message_bg": "Warenkorb-Nachricht-Hintergrundfarbe",
-        "cart_message_text": "Warenkorb-Nachricht-Textfarbe",
-        "drawer_close_bg": "Schließen-Knopf-Hintergrund",
-        "drawer_close": "Schließen-Knopf",
-        "drawer_note_background": "Notiz-Hintergrund",
-        "drawer_note_border": "Notiz-Rand",
-        "drawer_note_text": "Notiz-Text"
-      }
-    }
-  },
-          "wishlist": {
-            "title": "Wunschliste",
-            "empty": "Ihre Wunschliste ist leer",
-            "add": "Zur Wunschliste hinzufügen",
-            "remove": "Von der Wunschliste entfernen"
-          },
-          "recently_viewed": {
-            "title": "Kürzlich angesehen",
-            "empty": "Keine kürzlich angesehenen Produkte",
-            "remove_all": "Alle entfernen"
-          },
-          "footer": {
-            "big_image": {
-              "image_drawer": {
-                "label": "Bild",
-                "label_2": "Bildgröße",
-                "label_3": "Bildeckeradius"
-              }
             }
-          },      
-          "scroll_tags": {
-            "label": "Scroll-Tags",
-            "label_2": "Scroll Tags Geschwindigkeit",
-            "label_3": "Scroll Tags Farbschema",
-            "label_4": "Textstil",
-            "label_5": "Tag Schriftgröße",
-            "label_6": "Tags Schriftabstand",
-            "label_7": "Schriftstärke",
-            "info": "Anpassen Sie Farben, Geschwindigkeit oder Schriftstil der Scroll-Tags über Produktkarten. Verwenden Sie [diese Anleitung](https://help.lumintheme.com/lumin-theme-documentation/how-to-setup-product-cards-scrolling-tags-and-custom-badges), um Produkt-Tags hinzuzufügen"
           }
+        }
+      },
+      "product_card_alt": {
+        "title": "Produktkarten-Schriftarten",
+        "product_card_font": "Titel-Schriftart",
+        "product_card_font_size": "Produktkarten-Schriftgröße",
+        "product_card_font_size_mb": "Produktkarten-Schriftgröße auf Mobil",
+        "swatches_card": "Produktkarten-Swatch",
+        "swatches_show": "Swatch anzeigen",
+        "swatches_size": "Swatch-Größe",
+        "product_card_price": "Produktkarten-Preis",
+        "card_price_size": "Preis-Schriftgröße",
+        "card_price_color": "Preis-Farbe",
+        "card_sale_color": "Aktionspreis-Farbe",
+        "hide_from_price": "Preis-Text zwischen Preis verstecken"
+      },
+      "badges_lumintheme": {
+        "title": "Badges",
+        "hide_badge": {
+          "label": "Badge ausblenden",
+          "label_2": "Benutzerdefinierter Badge ausblenden"
         },
-    "lumin-freeshipping-bar": { 
+        "badge_size": {
+          "label": "Badge Schriftgröße"
+        },
+        "sale_message": {
+          "label": "Verkaufsmeldung",
+          "info": "Verwenden Sie [$] um den Verkauf \"Betrag\" anzuzeigen & [%] um den Verkauf \"Prozentsatz\" anzuzeigen. Lassen Sie es leer, um das Standard anzuzeigen."
+        },
+        "badge_icon": "Badge-Symbol",
+        "badge_icon_tag": "Tag",
+        "badge_icon_stars": "Sterne",
+        "badge_icon_none": "Keine",
+        "custom_badge_color_scheme": {
+          "label": "Benutzerdefinierter Badge-Farbschema",
+          "label-2": "Benutzerdefinierter Badge-Farbschema 2",
+          "label-3": "Benutzerdefinierter Badge-Farbschema 3"
+        },
+        "badge_text_style": {
+          "label": "Badge-Text-Stil",
+          "label_2": "Benutzerdefinierter Badge-Fettschrift",
+          "label_3": "Benutzerdefinierter Badge ausblenden"
+        },
+        "badge_spacing": {
+          "label": "Badge-Zeilenabstand"
+        },
+        "custom_badge_description": {
+          "label": "[Erstellen Sie das Metafeld](https://shopify.com/admin/metafields/product/create) mit dem Typ \"Einzeiliger Text\" und dem Metafeld, das den Wert enthält. Beispiel: custom.badge_1 für Badge 1, custom.badge_2 für Badge 2, custom.badge_3 für Badge 3. Wenn Sie ein Symbol zum Badge hinzufügen möchten, können Sie das Symbol als Metafeld mit dem Typ \"Bild\" und dem Metafeld, das den Wert enthält, hinzufügen. Beispiel: custom.badge_icon_1 für Badge-Symbol 1, custom.badge_icon_2 für Badge-Symbol 2, custom.badge_icon_3 für Badge-Symbol 3. [Mehr erfahren](https://help.lumintheme.com/lumin-theme-documentation/custom-badges-on-product-cards)"
+        }
+      },
+      "cart_drawer": {
+        "settings": {
+          "header": {
+            "content": "Allgemeine Einstellungen"
+          },
+          "paragraph": {
+            "content": "Diese Einstellungen funktionieren sowohl auf dem Wagen-Drawer als auch auf der Wagen-Seite",
+            "content_2": "Verwenden Sie [diese Anleitung](https://help.lumintheme.com/lumin-theme-documentation/cart-drawer-settings), um den Wagen-Drawer einzurichten"
+          },
+          "text": {
+            "hide_single_item_price": "Einzelpreis ausblenden",
+            "cart_note_left_padding": "Notiz-Links-Padding",
+            "cart_note_border_radius": "Notiz-Randradius",
+            "bold_price": "Fettpreis",
+            "bold_price_info": "Wenn aktiviert, wird der Preis fett angezeigt.",
+            "drawer_total_price_color": "Vergleichspreis",
+            "show_save_price": "Gesparten Preis anzeigen",
+            "save_price_text": "Gesparten Preis Text",
+            "save_price_text_info": "Verwenden Sie [x] um den dynamischen Einsparbetrag einzufügen.",
+            "drawer_save_price_color": "Gesparten Text",
+            "edit_mode": "Bearbeitungsmodus aktivieren",
+            "edit_mode_info": "Diese Option hält den Drawer standardmäßig geöffnet, um eine schnellere Anpassung zu ermöglichen. Denken Sie daran, dies nach der Bearbeitung.",
+            "drawer_box": "Drawer als Container anzeigen",
+            "drawer_box_radius": "Drawer-Container-Radius",
+            "drawer_size": "Drawer-Größe auf Desktop",
+            "drawer_size_large": "Groß",
+            "drawer_size_medium": "Mittel",
+            "drawer_size_small": "Klein",
+            "drawer_header": "Drawer-Kopfzeile",
+            "hide_cart_heading": "Kopfzeile ausblenden",
+            "cart_title": "Drawer-Kopfzeile",
+            "cart_title_info": "Verwenden Sie [x] um die dynamische Anzahl der Warenkorb-Artikel einzufügen. Lassen Sie es leer, um das Standard anzuzeigen.",
+            "cart_title_size": "Drawer-Kopfzeile-Größe",
+            "cart_head_text_align": "Kopfzeilentextausrichtung",
+            "cart_head_text_align_left": "Links",
+            "cart_head_text_align_center": "Zentriert",
+            "cart_head_text_align_right": "Rechts",
+            "header_1_content": "Drawer-Benutzerdefinierte Nachricht",
+            "show_promo_message": "Benutzerdefinierte Nachricht anzeigen",
+            "promo_message": "Benutzerdefinierte Nachricht",
+            "cart_head_text_style": "Nachrichtentextstil",
+            "cart_head_text_style_body": "Körper",
+            "cart_head_text_style_subtitle": "Untertitel",
+            "cart_head_text_style_uppercase": "Großbuchstaben",
+            "cart_text_align_2": "Nachrichtentextausrichtung",
+            "cart_text_align_2_left": "Links",
+            "cart_text_align_2_center": "Zentriert",
+            "cart_text_align_2_right": "Rechts",
+            "cart_message_below": "Nachricht unterhalb der Kopfzeile anzeigen",
+            "cart_head_text_size": "Nachrichtentextgröße",
+            "header_2": "Themeneinstellungen",
+            "paragraph_2": "Bearbeiten Sie den Warenkorb-Fortschrittsbalken in Themeneinstellungen > Warenkorb-Fortschrittsbalken oder [hier](/editor?context=theme&category=Cart Progress Bar).",
+            "paragraph_3": "Bearbeiten Sie die Upsell-Produkte in Themeneinstellungen > Warenkorb-Upsell oder [hier](/editor?context=theme&category=Cart Upsell).",
+            "paragraph_4": "Bearbeiten Sie die Checkbox-Upsell-Produkte in Themeneinstellungen > Warenkorb-Checkbox-Upsell oder [hier](/editor?context=theme&category=Cart Checkbox Upsell).",
+            "header_3": "Warenkorb-Fußzeile",
+            "tax_drawer_size": "Steuer- und Versandgröße",
+            "show_line_separator": "Zeilentrennzeichen anzeigen",
+            "hide_tax_drawer": "Steuer- und Versandinformationen ausblenden",
+            "hide_total_drawer": "Untergesamtpreis ausblenden",
+            "total_price_bold": "Fettpreistext über Checkout",
+            "show_extra_line": "Extrazeile über Checkout anzeigen",
+            "extra_title": "Versand",
+            "extra_text": "Gratis",
+            "show_total_save_price": "Gesparten Gesamtbetrag anzeigen",
+            "total_save_price_text": "Gesparten Gesamtbetragstext",
+            "total_save_price_font_size": "Gesparten Gesamtbetragstextgröße",
+            "drawer_savings": "Gesparten Farbe",
+            "header_4": "Fußzeile Gesparten Text",
+            "header_5": "Checkout-Knopf",
+            "show_cart_button": "Warenkorb-Ansicht-Knopf anzeigen",
+            "view_cart_text": "Warenkorb-Ansicht-Knopftest",
+            "view_cart_text_default": "Warenkorb anzeigen",
+            "show_checkout_price": "Preis im Checkout-Knopf anzeigen",
+            "checkout_icon": "Checkout-Symbol",
+            "header_6": "Zahlungssymbole",
+            "show_payment_icons": "Zahlungssymbole anzeigen",
+            "original": "Original",
+            "custom": "Benutzerdefiniert",
+            "icon_style": "Symbolstil",
+            "payment_icons": "Zahlungsmethoden",
+            "payment_icons_info": "Fügen Sie die Zahlungsmethoden-Schlüssel durch Kommas (,) getrennt hinzu. (z.B. visa,master,paypal,apple_pay). Sie können alle Zahlungsmethoden [hier](https://lumintheme.com/pages/payment-method-list) finden.",
+            "payment_content_alignment": "Symbolausrichtung",
+            "payment_content_alignment_left": "Links",
+            "payment_content_alignment_center": "Zentriert",
+            "payment_content_alignment_right": "Rechts",
+            "header_7": "Drawer-Bild",
+            "show_drawer_image": "Drawer-Bild anzeigen",
+            "image_drawer": "Drawer-Bild",
+            "image_size": "Bildgröße",
+            "img_position": "Bildposition",
+            "img_position_left": "Links",
+            "img_position_center": "Zentriert",
+            "img_position_right": "Rechts",
+            "padding_top_image": "Bildoben-Padding",
+            "padding_bottom_image": "Bildunten-Padding",
+            "image_border_radius": "Bildrandradius"
+          },
+          "colors": {
+            "label": "Farben",
+            "cart_footer_color_scheme": "Warenkorb-Fußzeile-Farbschema",
+            "cart_message_bg": "Warenkorb-Nachricht-Hintergrundfarbe",
+            "cart_message_text": "Warenkorb-Nachricht-Textfarbe",
+            "drawer_close_bg": "Schließen-Knopf-Hintergrund",
+            "drawer_close": "Schließen-Knopf",
+            "drawer_note_background": "Notiz-Hintergrund",
+            "drawer_note_border": "Notiz-Rand",
+            "drawer_note_text": "Notiz-Text"
+          }
+        }
+      },
+      "wishlist": {
+        "title": "Wunschliste",
+        "empty": "Ihre Wunschliste ist leer",
+        "add": "Zur Wunschliste hinzufügen",
+        "remove": "Von der Wunschliste entfernen"
+      },
+      "recently_viewed": {
+        "title": "Kürzlich angesehen",
+        "empty": "Keine kürzlich angesehenen Produkte",
+        "remove_all": "Alle entfernen"
+      },
+      "footer": {
+        "big_image": {
+          "image_drawer": {
+            "label": "Bild",
+            "label_2": "Bildgröße",
+            "label_3": "Bildeckeradius"
+          }
+        }
+      },
+      "scroll_tags": {
+        "label": "Scroll-Tags",
+        "label_2": "Scroll Tags Geschwindigkeit",
+        "label_3": "Scroll Tags Farbschema",
+        "label_4": "Textstil",
+        "label_5": "Tag Schriftgröße",
+        "label_6": "Tags Schriftabstand",
+        "label_7": "Schriftstärke",
+        "info": "Anpassen Sie Farben, Geschwindigkeit oder Schriftstil der Scroll-Tags über Produktkarten. Verwenden Sie [diese Anleitung](https://help.lumintheme.com/lumin-theme-documentation/how-to-setup-product-cards-scrolling-tags-and-custom-badges), um Produkt-Tags hinzuzufügen"
+      }
+    },
+    "lumin-freeshipping-bar": {
       "name": "Warenkorb-Fortschrittsbalken",
       "settings": {
         "checkbox": {
@@ -502,7 +501,6 @@
           "enable_bar_animation": "Fortschrittsbalken-Animation aktivieren",
           "enable_icon_animation": "Fortschrittsbalken-Symbol-Animation aktivieren"
         },
-
         "colors": {
           "label__1": "Container-Farbe",
           "label__2": "Balken-Hintergrundfarbe",
@@ -583,73 +581,73 @@
       }
     },
     "cart_checkbox_upsell": {
-     "name": "Warenkorb Upsell Checkbox",
-     "settings": {
-       "text": {
-         "checkbox": "Warenkorb Upsell Checkbox aktivieren",
-         "chekbox_2": "Upsell ist im Warenkorb standardmäßig",
-         "product": "Warenkorb Upsell Produkt",
-         "product_info": "Hinweis: Standardmäßig auf die erste Variante des ausgewählten Produkts",
-         "image": "Upsell Bild",
-         "image_size": "Upsell Bildgröße",
-         "cart_upsell_text": "Warenkorb Upsell Text",
-         "cart_upsell_text_default": "Gift Wrap hinzufügen",
-         "cart_upsell_font_size": "Warenkorb Upsell Schriftgröße",
-         "cart_upsell_font_weight": "Warenkorb Upsell Schriftstärke",
-         "cart_upsell_subtext": "Warenkorb Upsell Untertext",
-         "cart_upsell_subtext_default": "Fügen Sie ein besonderes Touch zu jedem Auftrag mit unserem Premium Gift Wrap hinzu.",
-         "cart_upsell_subtext_size": "Warenkorb Upsell Untertextgröße",
-         "cart_upsell_sub_weight": "Warenkorb Upsell Untertextstärke",
-         "cart_upsell_toggle_color": "Warenkorb Upsell Toggle Farbe",
-         "gift_price_color": "Preisfarbe",
-         "container_settings": "Container Einstellungen",
-         "gift_bg_color": "Hintergrundfarbe",
-         "gift_border_color": "Randfarbe",
-         "gift_wrap_padding": "Container-Padding"
-       }
-     }
-   },
-   "cart_discount_settings": {
-     "name": "Warenkorb Rabattcode",
-     "settings": {
-       "text": {
-         "label": "Allgemeine Einstellungen",
-         "enable_cart_discounts": "Warenkorb Rabatte aktivieren",
-         "cart_discount_apply_btn_text": "Rabattcode-Schaltflächentext",
-         "cart_discount_input_placeholder": "Rabattcode-Eingabefeldplatzhalter",
-         "enable_cart_discount_message": "Rabattnachricht anzeigen",
-         "cart_discount_message": "Rabattnachricht",
-         "cart_discount_message_info": "Eingabefeldstil",
-         "cart_discount_input_text_color": "Rabattcode-Eingabefeldtextfarbe",
-         "cart_discount_input_placeholder_color": "Rabattcode-Eingabefeldplatzhalterfarbe",
-         "cart_discount_input_bg_color": "Rabattcode-Eingabefeldbackgroundfarbe",
-         "cart_discount_input_border_color": "Rabattcode-Eingabefeldrandfarbe",
-         "cart_discount_input_font_size": "Eingabefeldgröße",
-         "cart_discount_input_padding_vertical": "Eingabefeldvertikaler Abstand",
-         "cart_discount_button_styling": "Rabattcode-Schaltflächestil",
-         "cart_discount_button_bg_color": "Rabattcode-Schaltflächebackgroundfarbe",
-         "cart_discount_button_text_color": "Rabattcode-Schaltflächetextfarbe",
-         "cart_discount_button_font_size": "Rabattcode-Schaltflächegröße",
-         "pill_header": "Rabattpillenstil",
-         "discount_pill_font_size": "Rabattpillengröße",
-         "discount_pill_bg_color": "Rabattpillenbackgroundfarbe",
-         "discount_pill_text_color": "Rabattpillentextfarbe",
-         "discount_note_styling": "Rabattnotenstil",
-         "cart_discount_note_text_color": "Rabattnotentextfarbe",
-         "cart_discount_note_font_size": "Rabattnotengröße",
-         "error_message_appearance": "Fehlermeldungstil",
-         "cart_discount_error_text_color": "Fehlermeldungstextfarbe",
-         "cart_discount_error_font_size": "Fehlermeldungstextgröße",
-         "error_messages": "Fehlermeldungen (Text)",
-         "cart_discount_error_no_code": "Fehler: Kein Code eingegeben",
-         "cart_discount_error_already_applied": "Fehler: Code bereits angewendet",
-         "cart_discount_error_invalid": "Fehler: Ungültig oder nicht anwendbar",
-         "cart_discount_error_no_code_info": "Nachricht, die angezeigt wird, wenn kein Code eingegeben wird",
-         "cart_discount_error_already_applied_info": "Nachricht, die angezeigt wird, wenn der Code bereits angewendet wurde",
-         "cart_discount_error_invalid_info": "Nachricht, die angezeigt wird, wenn der Code ungültig oder nicht anwendbar ist"
-       }
-     }
-   },
+      "name": "Warenkorb Upsell Checkbox",
+      "settings": {
+        "text": {
+          "checkbox": "Warenkorb Upsell Checkbox aktivieren",
+          "chekbox_2": "Upsell ist im Warenkorb standardmäßig",
+          "product": "Warenkorb Upsell Produkt",
+          "product_info": "Hinweis: Standardmäßig auf die erste Variante des ausgewählten Produkts",
+          "image": "Upsell Bild",
+          "image_size": "Upsell Bildgröße",
+          "cart_upsell_text": "Warenkorb Upsell Text",
+          "cart_upsell_text_default": "Gift Wrap hinzufügen",
+          "cart_upsell_font_size": "Warenkorb Upsell Schriftgröße",
+          "cart_upsell_font_weight": "Warenkorb Upsell Schriftstärke",
+          "cart_upsell_subtext": "Warenkorb Upsell Untertext",
+          "cart_upsell_subtext_default": "Fügen Sie ein besonderes Touch zu jedem Auftrag mit unserem Premium Gift Wrap hinzu.",
+          "cart_upsell_subtext_size": "Warenkorb Upsell Untertextgröße",
+          "cart_upsell_sub_weight": "Warenkorb Upsell Untertextstärke",
+          "cart_upsell_toggle_color": "Warenkorb Upsell Toggle Farbe",
+          "gift_price_color": "Preisfarbe",
+          "container_settings": "Container Einstellungen",
+          "gift_bg_color": "Hintergrundfarbe",
+          "gift_border_color": "Randfarbe",
+          "gift_wrap_padding": "Container-Padding"
+        }
+      }
+    },
+    "cart_discount_settings": {
+      "name": "Warenkorb Rabattcode",
+      "settings": {
+        "text": {
+          "label": "Allgemeine Einstellungen",
+          "enable_cart_discounts": "Warenkorb Rabatte aktivieren",
+          "cart_discount_apply_btn_text": "Rabattcode-Schaltflächentext",
+          "cart_discount_input_placeholder": "Rabattcode-Eingabefeldplatzhalter",
+          "enable_cart_discount_message": "Rabattnachricht anzeigen",
+          "cart_discount_message": "Rabattnachricht",
+          "cart_discount_message_info": "Eingabefeldstil",
+          "cart_discount_input_text_color": "Rabattcode-Eingabefeldtextfarbe",
+          "cart_discount_input_placeholder_color": "Rabattcode-Eingabefeldplatzhalterfarbe",
+          "cart_discount_input_bg_color": "Rabattcode-Eingabefeldbackgroundfarbe",
+          "cart_discount_input_border_color": "Rabattcode-Eingabefeldrandfarbe",
+          "cart_discount_input_font_size": "Eingabefeldgröße",
+          "cart_discount_input_padding_vertical": "Eingabefeldvertikaler Abstand",
+          "cart_discount_button_styling": "Rabattcode-Schaltflächestil",
+          "cart_discount_button_bg_color": "Rabattcode-Schaltflächebackgroundfarbe",
+          "cart_discount_button_text_color": "Rabattcode-Schaltflächetextfarbe",
+          "cart_discount_button_font_size": "Rabattcode-Schaltflächegröße",
+          "pill_header": "Rabattpillenstil",
+          "discount_pill_font_size": "Rabattpillengröße",
+          "discount_pill_bg_color": "Rabattpillenbackgroundfarbe",
+          "discount_pill_text_color": "Rabattpillentextfarbe",
+          "discount_note_styling": "Rabattnotenstil",
+          "cart_discount_note_text_color": "Rabattnotentextfarbe",
+          "cart_discount_note_font_size": "Rabattnotengröße",
+          "error_message_appearance": "Fehlermeldungstil",
+          "cart_discount_error_text_color": "Fehlermeldungstextfarbe",
+          "cart_discount_error_font_size": "Fehlermeldungstextgröße",
+          "error_messages": "Fehlermeldungen (Text)",
+          "cart_discount_error_no_code": "Fehler: Kein Code eingegeben",
+          "cart_discount_error_already_applied": "Fehler: Code bereits angewendet",
+          "cart_discount_error_invalid": "Fehler: Ungültig oder nicht anwendbar",
+          "cart_discount_error_no_code_info": "Nachricht, die angezeigt wird, wenn kein Code eingegeben wird",
+          "cart_discount_error_already_applied_info": "Nachricht, die angezeigt wird, wenn der Code bereits angewendet wurde",
+          "cart_discount_error_invalid_info": "Nachricht, die angezeigt wird, wenn der Code ungültig oder nicht anwendbar ist"
+        }
+      }
+    },
     "color_swatch": {
       "name": "Farbe — Bild-Swatch",
       "settings": {
@@ -877,62 +875,62 @@
       }
     },
     "product_grouping_picker": {
-   "name": "Siblings Picker",
-   "settings": {
-     "paragraph": {
-       "content": "The Product Grouping Picker allows you to combine separate products together as variants [Learn More](https://help.lumintheme.com/lumin-theme-documentation/combine-separate-products-together-as-variant-options)."
-       },
-     "text": {
-       "label": "Product siblings collection name",
-       "label_1": "Product Siblings Label",
-       "label_2": "Custom Product Names (Comma-Separated)",
-       "label_3": "Swatch (custom)",
-       "label_4": "Circle",
-       "label_5": "Square",
-       "label_6": "Portrait",
-       "label_7": "Swatch Size",
-       "label_8": "Label style",
-       "label_9": "Label font",
-       "label_10": "Swatch Height",
-       "label_11": "Swatch Radius",
-       "label_normal": "Normal",
-       "label_bold": "Bold",
-       "info": "The collection should contain all products you want to show as variant swatches.",
-       "info_2": "Please enter multiple options separated with commas. Example: Black,Green,Grey,White",
-       "info_3": "Variant picker style must be Pills to use the custom swatches",
-       "info_4": "Work when swatch style is portrait",
-       "placeholder": "Red:#ff0000\nGreen:#00ff00\nBlue:#0000ff",
-       "default": "Black:#000000\nWhite:#f5f5f5\nBlue:#005eff\nRed:#c9002c\nPink:#ffd5e6\nBrown:#a2896b\nOlive:#808000\nPurple:#dac6ef\nGrey:#e2e2e7\nBeige:#d8c7af",
-       "info__2": "One rule per line. Example: Blue:#005eff"
-     }
-   }
- },
- "badges": {
-   "name": "Badge",
-   "settings": {
-     "position": {
-       "options__1": {
-         "label": "Linksonder"
-       },
-       "options__2": {
-         "label": "Rechtsonder"
-       },
-       "options__3": {
-         "label": "Linksboven"
-       },
-       "options__4": {
-         "label": "Rechtsboven"
-       },
-       "label": "Position auf Karten"
-     },
-     "sale_badge_color_scheme": {
-       "label": "Farbschema für Ausverkauf-Badge"
-     },
-     "sold_out_badge_color_scheme": {
-       "label": "Farbschema für Ausverkauft-Badge"
-     }
-   }
- },
+      "name": "Siblings Picker",
+      "settings": {
+        "paragraph": {
+          "content": "The Product Grouping Picker allows you to combine separate products together as variants [Learn More](https://help.lumintheme.com/lumin-theme-documentation/combine-separate-products-together-as-variant-options)."
+        },
+        "text": {
+          "label": "Product siblings collection name",
+          "label_1": "Product Siblings Label",
+          "label_2": "Custom Product Names (Comma-Separated)",
+          "label_3": "Swatch (custom)",
+          "label_4": "Circle",
+          "label_5": "Square",
+          "label_6": "Portrait",
+          "label_7": "Swatch Size",
+          "label_8": "Label style",
+          "label_9": "Label font",
+          "label_10": "Swatch Height",
+          "label_11": "Swatch Radius",
+          "label_normal": "Normal",
+          "label_bold": "Bold",
+          "info": "The collection should contain all products you want to show as variant swatches.",
+          "info_2": "Please enter multiple options separated with commas. Example: Black,Green,Grey,White",
+          "info_3": "Variant picker style must be Pills to use the custom swatches",
+          "info_4": "Work when swatch style is portrait",
+          "placeholder": "Red:#ff0000\nGreen:#00ff00\nBlue:#0000ff",
+          "default": "Black:#000000\nWhite:#f5f5f5\nBlue:#005eff\nRed:#c9002c\nPink:#ffd5e6\nBrown:#a2896b\nOlive:#808000\nPurple:#dac6ef\nGrey:#e2e2e7\nBeige:#d8c7af",
+          "info__2": "One rule per line. Example: Blue:#005eff"
+        }
+      }
+    },
+    "badges": {
+      "name": "Badge",
+      "settings": {
+        "position": {
+          "options__1": {
+            "label": "Linksonder"
+          },
+          "options__2": {
+            "label": "Rechtsonder"
+          },
+          "options__3": {
+            "label": "Linksboven"
+          },
+          "options__4": {
+            "label": "Rechtsboven"
+          },
+          "label": "Position auf Karten"
+        },
+        "sale_badge_color_scheme": {
+          "label": "Farbschema für Ausverkauf-Badge"
+        },
+        "sold_out_badge_color_scheme": {
+          "label": "Farbschema für Ausverkauft-Badge"
+        }
+      }
+    },
     "buttons": {
       "name": "Schaltflächen"
     },
@@ -984,10 +982,9 @@
             "info": "Sichtbar, wenn der Warenkorbeinschub leer ist."
           }
         }
-
       }
     },
-    "cards": { 
+    "cards": {
       "name": "Produktkarten",
       "settings": {
         "style": {
@@ -1103,138 +1100,138 @@
         "blocks": {
           "menu_image": {
             "name": "Mega Menu",
-              "menu_name": "Menü-Link-Name",
-              "menu_name_info": "Geben Sie den exakten Namen des Menü-Links ein, für den Sie Bilder hinzufügen möchten",
-              "menu_width": "Menü-Breite",
-              "menu_width_info": "Stellen Sie die Breite des Menüs im Mega-Menü ein",
-              "menu_width_small": "S",
-              "menu_width_medium": "M",
-              "menu_width_large": "L", 
-              "menu_width_full": "Volledig",
-              "heading": "Überschrift-Schriftart für Menü-Links verwenden",
-              "menu_link_size": "Menü-Überschrift-Größe",
-              "heading_bold": "Fettgedruckte Überschrift",
-              "menu_child_link_size": "Menü-Unterlink-Größe",
-              "menu_child_link_bold": "Fettgedruckter Unterlink",
-              "menu_link_color": "Menü-Titel",
-              "menu_child_link_color": "Menü-Link",
-              "image_in_mega_menu": "Hervorgehobenes Bild",
-              "show_image_in_mega_menu": "Hervorgehobenes Bild auf Desktop anzeigen",
-              "show_image_in_mega_menu_info": "Zeigen Sie das mit dem Menü-Link verknüpfte hervorgehobene Bild im Mega-Menü an, wie Produkte, Kollektionen, Seiten, etc.",
-              "show_image_in_mega_menu_mobile": "Hervorgehobenes Bild auf Handy anzeigen",
-              "show_image_in_mega_menu_mobile_info": "Zeigen Sie das mit dem Menü-Link verknüpfte hervorgehobene Bild im Mega-Menü an, wie Produkte, Kollektionen, Seiten, etc.",
-              "featured_image_width": "Hervorgehobenes Bild Breite",
-              "featured_image_width_info": "Stellen Sie die Breite des hervorgehobenen Bildes im Mega-Menü ein",
-              "featured_image_border_radius": "Hervorgehobenes Bild Randradius",
-              "featured_image_border_radius_info": "Stellen Sie den Randradius des hervorgehobenen Bildes im Mega-Menü ein",
-              "header_image": "Promotion #1",
-              "custom_image": "Bild",
-              "custom_image_info": "Laden Sie ein benutzerdefiniertes Bild für dieses Menü-Element hoch",
-              "custom_title": "Benutzerdefinierter Titel",
-              "custom_title_default": "Benutzerdefinierter Titel",
-              "custom_text_overlay": "Text über Bild platzieren",
-              "custom_title_size": "Benutzerdefinierte Titel-Größe",
-              "custom_text": "Benutzerdefinierter Text",
-              "custom_text_default": "Fügen Sie hier Ihren benutzerdefinierten Text hinzu",
-              "custom_text_size": "Benutzerdefinierte Text-Größe",
-              "custom_image_link": "Benutzerdefinierter Bild-Link",
-              "custom_image_link_info": "Optional: Stellen Sie eine benutzerdefinierte URL für das Promotionsbild ein",
-              "header_image_2": "Promotie #2",
-              "header_image_3": "Promotie #3",
-              "header_image_4": "Promotie #4",
-              "header_image_5": "Promotie #5",
-              "show_in_mega_menu": "Im Mega-Menü anzeigen",
-              "color_settings": "Promotie Instellingen",
-              "show_promotion_arrow": "Toon Promotie Pijl",
-              "show_promotion_arrow_mobile": "Promotionspfeil auf Handy anzeigen",
-              "title_color": "Titel Kleur",
-              "text_color": "Tekst Kleur",
-              "custom-style": "Menu Stijl",
-              "custom-style_1": "Standaard",
-              "custom-style_2": "Kaart",
-              "background_color": "Achtergrondkleur",
-              "background_color_info": "Nur auf Kartenstil anwendbar",
-              "border_radius": "Randradius",
-              "badge_settings": "Badge Instellingen",
-              "badge_text": "Badge Tekst",
-              "badge_text_info": "Fügen Sie Text hinzu, um als Badge in der oberen linken Ecke des Bildes angezeigt zu werden",
-              "badge_background_color": "Badge Achtergrond",
-              "badge_text_color": "Badge Tekst Kleur"
-            }
-          }
-      },
-    "announcement-bar-scrolling": {
-      "settings": {
-        "name": "Ticker",
-        "background_color": "Hintergrundfarbe",
-        "background_gradient": "Abschnittshintergrundgradient",
-        "show_line_separator": "Zeilentrennzeichen anzeigen",
-        "scroll_speed": "Scrollgeschwindigkeit",
-        "scroll_speed_info": "Die Geschwindigkeit, mit der der Ticker scrollt. Je höher die Zahl, desto langsamer der Scroll-Effekt.",
-        "scroll_direction": "Scrollrichtung",
-        "scroll_direction_value_1": "Von links nach rechts",
-        "scroll_direction_value_2": "Von rechts nach links",
-        "mobile_height": "Mobiles Höhe",
-        "desktop_height": "Desktop-Höhe"
-      },
-      "blocks": {
-        "announcement": {
-          "name": "Ankündigung",
-          "settings": {
-            "text": "Tekst",
-            "link": "Link",
-            "font_family": "Schriftart",
-            "font_family_value_1": "Body-Schriftart",
-            "font_family_value_2": "Überschrift-Schriftart",
-            "text_size": "Textgröße",
-            "text_size_mobile": "Textgröße - mobile",
-            "text_color": "Textfarbe",
-            "use_gradient": "Gradient-Text verwenden",
-            "gradient_color_1": "Gradient-Farbe 1",
-            "gradient_color_2": "Gradient-Farbe 2",
-            "gradient_angle": "Gradient-Winkel",
-            "margin": "Links/Rechts-Abstand",
-            "letter_spacing": "Zeilenabstand",
-            "letter_spacing_mobile": "Zeilenabstand - mobile",
-            "icon": "Symbol auswählen",
-            "custom_image": "Benutzerdefiniertes Bild",
-            "custom_image_height": "Benutzerdefinierte Bildhöhe"
-          }
-        },
-        "image_announcement": {
-          "name": "Bildankündigung",
-          "settings": {
-            "image": "Bild",
-            "link": "Link",
-            "image_height": "Bildhöhe",
-            "margin": "Links/Rechts-Abstand",
-            "image_border_radius": "Eckradius"
-          }
-        },
-        "button": {
-          "name": "Schaltfläche",
-          "settings": {
-            "text": "Schaltflächentext",
-            "link": "Schaltflächenlink",
-            "show_arrow": "Pfeil anzeigen",
-            "text_size": "Textgröße",
-            "text_color": "Textfarbe",
-            "background_color": "Hintergrundfarbe",
-            "hover_text_color": "Hover Textfarbe",
-            "hover_background_color": "Hover Hintergrundfarbe",
-            "border_radius": "Eckradius",
-            "padding_vertical": "Oben/Unten-Padding",
-            "padding_horizontal": "Links/Rechts-Padding",
-            "margin": "Links/Rechts-Abstand"
+            "menu_name": "Menü-Link-Name",
+            "menu_name_info": "Geben Sie den exakten Namen des Menü-Links ein, für den Sie Bilder hinzufügen möchten",
+            "menu_width": "Menü-Breite",
+            "menu_width_info": "Stellen Sie die Breite des Menüs im Mega-Menü ein",
+            "menu_width_small": "S",
+            "menu_width_medium": "M",
+            "menu_width_large": "L",
+            "menu_width_full": "Volledig",
+            "heading": "Überschrift-Schriftart für Menü-Links verwenden",
+            "menu_link_size": "Menü-Überschrift-Größe",
+            "heading_bold": "Fettgedruckte Überschrift",
+            "menu_child_link_size": "Menü-Unterlink-Größe",
+            "menu_child_link_bold": "Fettgedruckter Unterlink",
+            "menu_link_color": "Menü-Titel",
+            "menu_child_link_color": "Menü-Link",
+            "image_in_mega_menu": "Hervorgehobenes Bild",
+            "show_image_in_mega_menu": "Hervorgehobenes Bild auf Desktop anzeigen",
+            "show_image_in_mega_menu_info": "Zeigen Sie das mit dem Menü-Link verknüpfte hervorgehobene Bild im Mega-Menü an, wie Produkte, Kollektionen, Seiten, etc.",
+            "show_image_in_mega_menu_mobile": "Hervorgehobenes Bild auf Handy anzeigen",
+            "show_image_in_mega_menu_mobile_info": "Zeigen Sie das mit dem Menü-Link verknüpfte hervorgehobene Bild im Mega-Menü an, wie Produkte, Kollektionen, Seiten, etc.",
+            "featured_image_width": "Hervorgehobenes Bild Breite",
+            "featured_image_width_info": "Stellen Sie die Breite des hervorgehobenen Bildes im Mega-Menü ein",
+            "featured_image_border_radius": "Hervorgehobenes Bild Randradius",
+            "featured_image_border_radius_info": "Stellen Sie den Randradius des hervorgehobenen Bildes im Mega-Menü ein",
+            "header_image": "Promotion #1",
+            "custom_image": "Bild",
+            "custom_image_info": "Laden Sie ein benutzerdefiniertes Bild für dieses Menü-Element hoch",
+            "custom_title": "Benutzerdefinierter Titel",
+            "custom_title_default": "Benutzerdefinierter Titel",
+            "custom_text_overlay": "Text über Bild platzieren",
+            "custom_title_size": "Benutzerdefinierte Titel-Größe",
+            "custom_text": "Benutzerdefinierter Text",
+            "custom_text_default": "Fügen Sie hier Ihren benutzerdefinierten Text hinzu",
+            "custom_text_size": "Benutzerdefinierte Text-Größe",
+            "custom_image_link": "Benutzerdefinierter Bild-Link",
+            "custom_image_link_info": "Optional: Stellen Sie eine benutzerdefinierte URL für das Promotionsbild ein",
+            "header_image_2": "Promotie #2",
+            "header_image_3": "Promotie #3",
+            "header_image_4": "Promotie #4",
+            "header_image_5": "Promotie #5",
+            "show_in_mega_menu": "Im Mega-Menü anzeigen",
+            "color_settings": "Promotie Instellingen",
+            "show_promotion_arrow": "Toon Promotie Pijl",
+            "show_promotion_arrow_mobile": "Promotionspfeil auf Handy anzeigen",
+            "title_color": "Titel Kleur",
+            "text_color": "Tekst Kleur",
+            "custom-style": "Menu Stijl",
+            "custom-style_1": "Standaard",
+            "custom-style_2": "Kaart",
+            "background_color": "Achtergrondkleur",
+            "background_color_info": "Nur auf Kartenstil anwendbar",
+            "border_radius": "Randradius",
+            "badge_settings": "Badge Instellingen",
+            "badge_text": "Badge Tekst",
+            "badge_text_info": "Fügen Sie Text hinzu, um als Badge in der oberen linken Ecke des Bildes angezeigt zu werden",
+            "badge_background_color": "Badge Achtergrond",
+            "badge_text_color": "Badge Tekst Kleur"
           }
         }
-      }
-    },
-    "announcement-bar": {
-      "settings": {
+      },
+      "announcement-bar-scrolling": {
+        "settings": {
+          "name": "Ticker",
+          "background_color": "Hintergrundfarbe",
+          "background_gradient": "Abschnittshintergrundgradient",
+          "show_line_separator": "Zeilentrennzeichen anzeigen",
+          "scroll_speed": "Scrollgeschwindigkeit",
+          "scroll_speed_info": "Die Geschwindigkeit, mit der der Ticker scrollt. Je höher die Zahl, desto langsamer der Scroll-Effekt.",
+          "scroll_direction": "Scrollrichtung",
+          "scroll_direction_value_1": "Von links nach rechts",
+          "scroll_direction_value_2": "Von rechts nach links",
+          "mobile_height": "Mobiles Höhe",
+          "desktop_height": "Desktop-Höhe"
+        },
         "blocks": {
           "announcement": {
             "name": "Ankündigung",
+            "settings": {
+              "text": "Tekst",
+              "link": "Link",
+              "font_family": "Schriftart",
+              "font_family_value_1": "Body-Schriftart",
+              "font_family_value_2": "Überschrift-Schriftart",
+              "text_size": "Textgröße",
+              "text_size_mobile": "Textgröße - mobile",
+              "text_color": "Textfarbe",
+              "use_gradient": "Gradient-Text verwenden",
+              "gradient_color_1": "Gradient-Farbe 1",
+              "gradient_color_2": "Gradient-Farbe 2",
+              "gradient_angle": "Gradient-Winkel",
+              "margin": "Links/Rechts-Abstand",
+              "letter_spacing": "Zeilenabstand",
+              "letter_spacing_mobile": "Zeilenabstand - mobile",
+              "icon": "Symbol auswählen",
+              "custom_image": "Benutzerdefiniertes Bild",
+              "custom_image_height": "Benutzerdefinierte Bildhöhe"
+            }
+          },
+          "image_announcement": {
+            "name": "Bildankündigung",
+            "settings": {
+              "image": "Bild",
+              "link": "Link",
+              "image_height": "Bildhöhe",
+              "margin": "Links/Rechts-Abstand",
+              "image_border_radius": "Eckradius"
+            }
+          },
+          "button": {
+            "name": "Schaltfläche",
+            "settings": {
+              "text": "Schaltflächentext",
+              "link": "Schaltflächenlink",
+              "show_arrow": "Pfeil anzeigen",
+              "text_size": "Textgröße",
+              "text_color": "Textfarbe",
+              "background_color": "Hintergrundfarbe",
+              "hover_text_color": "Hover Textfarbe",
+              "hover_background_color": "Hover Hintergrundfarbe",
+              "border_radius": "Eckradius",
+              "padding_vertical": "Oben/Unten-Padding",
+              "padding_horizontal": "Links/Rechts-Padding",
+              "margin": "Links/Rechts-Abstand"
+            }
+          }
+        }
+      },
+      "announcement-bar": {
+        "settings": {
+          "blocks": {
+            "announcement": {
+              "name": "Ankündigung",
               "text": "Text",
               "text_default": "LuminTheme",
               "link": "Link",
@@ -1244,27 +1241,27 @@
               "text_size": "Textgröße",
               "checkbox": "Benutzerdefinierte Farbe verwenden",
               "text_color": "Textfarbe"
-          },
-          "image_announcement": {
-            "name": "Bildankündigung",
+            },
+            "image_announcement": {
+              "name": "Bildankündigung",
               "image": "Bild",
               "link": "Link",
               "image_height": "Bildhöhe"
             },
             "button": {
               "name": "Schaltfläche",
-                "text": "Schaltflächentext",
-                "link": "Schaltflächenlink",
-                "text_color": "Textfarbe",
-                "background_color": "Hintergrundfarbe",
-                "padding_vertical": "Oben/Unten-Padding",
-                "padding_horizontal": "Links/Rechts-Padding",
-                "margin": "Links/Rechts-Abstand"
+              "text": "Schaltflächentext",
+              "link": "Schaltflächenlink",
+              "text_color": "Textfarbe",
+              "background_color": "Hintergrundfarbe",
+              "padding_vertical": "Oben/Unten-Padding",
+              "padding_horizontal": "Links/Rechts-Padding",
+              "margin": "Links/Rechts-Abstand"
             }
           }
         }
       }
-  },
+    },
     "all": {
       "padding": {
         "section_padding_heading": "Abschnitts-Padding",
@@ -1355,7 +1352,7 @@
           "name": "Überschrift"
         },
         "subheading": {
-          "name": "Unterüberschrift" 
+          "name": "Unterüberschrift"
         },
         "text": {
           "name": "Textinhalt"
@@ -1854,10 +1851,6 @@
         "show_vendor": {
           "label": "Anbieter anzeigen"
         },
-        "show_rating": {
-          "label": "Produktbewertung anzeigen",
-          "info": "Um eine Bewertung anzuzeigen, musst du eine Produktbewertungs-App hinzufügen. [Mehr Informationen](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#featured-collection-show-product-rating)"
-        },
         "enable_quick_buy": {
           "label": "Schaltfläche zum schnellen Hinzufügen aktivieren",
           "info": "Optimal bei Warenkörben des Typs Pop-up oder Einschub."
@@ -1966,7 +1959,7 @@
           }
         }
       },
-      "settings": { 
+      "settings": {
         "newsletter_enable": {
           "label": "E-Mail-Anmeldung anzeigen"
         },
@@ -2636,10 +2629,6 @@
           "label": "Filtern aktivieren",
           "info": "Passe Filter mit der Search & Discovery-App an. [Mehr Informationen](https://help.shopify.com/manual/online-store/search-and-discovery/filters)"
         },
-        "show_rating": {
-          "label": "Produktbewertung anzeigen",
-          "info": "Um eine Bewertung anzuzeigen, musst du eine Produktbewertungs-App hinzufügen. [Mehr Informationen](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-grid-section-settings)"
-        },
         "columns_desktop": {
           "label": "Anzahl der Spalten auf dem Desktop"
         },
@@ -2806,7 +2795,7 @@
               },
               "options__2": {
                 "label": "Quadrat"
-              },  
+              },
               "options__3": {
                 "label": "Keine"
               },
@@ -3304,10 +3293,10 @@
           "content": "Container-Überschrift",
           "info": "nur anzeigen, wenn Container aktiviert ist"
         },
-                "container_text": {
+        "container_text": {
           "label": "Container-Überschrift"
         },
-          "enable_sticky_info": {
+        "enable_sticky_info": {
           "label": "Fixierte Inhalte für Desktop aktivieren"
         },
         "hide_variants": {
@@ -3427,10 +3416,6 @@
         },
         "article_show_author": {
           "label": "Autor anzeigen"
-        },
-        "show_rating": {
-          "label": "Produktbewertung anzeigen",
-          "info": "Um eine Bewertung anzuzeigen, musst du eine Produktbewertungs-App hinzufügen. [Mehr Informationen](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#search-results-section-settings)"
         },
         "columns_desktop": {
           "label": "Anzahl der Spalten auf dem Desktop"
@@ -4497,10 +4482,6 @@
         "show_vendor": {
           "label": "Anbieter anzeigen"
         },
-        "show_rating": {
-          "label": "Produktbewertung anzeigen",
-          "info": "Um eine Bewertung anzuzeigen, musst du eine Produktbewertungs-App hinzufügen. [Mehr Informationen](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-recommendations-section-settings)"
-        },
         "header_mobile": {
           "content": "Mobiles Layout"
         },
@@ -4673,191 +4654,6 @@
       "presets": {
         "name": "Schnelle Bestellliste"
       }
-    },
-
-  "lumin-review": {
-    "note": "Diese Bewertungsschnittstelle kann Bewertungen von Ihren Kunden sammeln, aber Bewertungen müssen manuell aus der E-Mail hinzugefügt werden. Wenn Sie Bewertungen von anderen Websites importieren oder erweiterte Verwaltungsfunktionen benötigen, empfehlen wir, eine Bewertungs-App aus dem Shopify App Store zu installieren.",
-    "edit_mode": "Bearbeitungsmodus",
-    "edit_mode_info": "Speichern Sie nach dem Ändern dieser Einstellung, um den Effekt zu sehen.",
-    "top_header": "Oberer Header",
-    "header_text": "was unsere Kunden über uns sagen",
-    "show_header_contents": "Header-Inhalte anzeigen",
-    "rating_text": "Bewertungstext",
-    "rating_text_info": "Entfernen zum Ausblenden",
-    "star_rating": "Sternbewertung",
-    "star_size": "Stern-Größe",
-    "review_count": "Anzahl der Bewertungen",
-    "review_count_info": "Entfernen zum Ausblenden",
-    "section_settings": "Abschnittseinstellungen",
-    "show_customer_images": "Kundenbilder/Initialen anzeigen",
-    "show_country_flags": "Länderflaggen anzeigen",
-    "customer_image_size": "Kundenbild-Größe",
-    "customer_image_radius": "Kundenbild-Radius",
-    "customer_initials_bg": "Kunden-Initialen Hintergrund",
-    "customer_initials_color": "Kunden-Initialen Farbe",
-    "review_column_mobile": "Bewertungsspalte Mobile",
-    "review_column_tab": "Bewertungsspalte Tablet",
-    "review_column_desk": "Bewertungsspalte Desktop",
-    "load_more": "Mehr laden",
-    "load_more_info": "Diese Einstellung funktioniert im Webbrowser. Nicht im Shopify Theme Editor.",
-    "button_text": "Button-Text",
-    "sizes": "Größen",
-    "review_image_size": "Bewertungsbild-Größe",
-    "image_radius": "Bild-Radius",
-    "customer_name_size": "Kundenname-Größe",
-    "date_size": "Datum-Größe",
-    "review_heading_size": "Bewertungsüberschrift-Größe",
-    "review_text_size": "Bewertungstext-Größe",
-    "stars": "Sterne",
-    "star_style": "Stern-Stil",
-    "star_style_stars": "Sterne",
-    "star_style_colors": "Farben",
-    "star_style_crisp": "Klar",
-    "star_corner_radius": "Stern-Eckenradius",
-    "star_color": "Stern-Farbe",
-    "disable_star_color": "Stern-Farbe deaktivieren",
-    "colors": "Farben",
-    "show_border": "Rahmen anzeigen",
-    "border": "Rahmen",
-    "corner_radius": "Eckenradius",
-    "verify_text_color": "Verifizierungstext",
-    "verify_badge_color": "Verifizierungsbadge",
-    "verify_text": "Verifizierungstext",
-    "verify_text_info": "Entfernen zum Ausblenden",
-    "review_background": "Bewertungshintergrund",
-    "accent_color": "Akzentfarbe",
-    "review_padding": "Bewertungspolsterung",
-    "review_padding_mobile": "Bewertungspolsterung Mobile",
-    "review_footer": "Bewertungsfuß",
-    "show_review_footer": "Bewertungsfuß anzeigen",
-    "show_product": "Produkt anzeigen",
-    "like_dislike_text": "Gefällt mir/Gefällt mir nicht Text",
-    "like_dislike_text_info": "Leer lassen zum Ausblenden",
-    "add_review_functionality": "Bewertungsfunktionalität hinzufügen",
-    "show_add_review_button": "Bewertung hinzufügen Button anzeigen",
-    "review_cta_heading": "Dieses Produkt bewerten",
-    "review_cta_subtext": "Teilen Sie Ihre Gedanken mit anderen Kunden",
-    "add_review_button_text": "Ihre Bewertung hinzufügen",
-    "review_cta_heading_color": "Bewertung CTA Überschrift-Farbe",
-    "review_cta_subtext_color": "Bewertung CTA Untertext-Farbe",
-    "review_cta_button_bg": "Bewertung CTA Button Hintergrund",
-    "add_review_button_text_color": "Bewertung hinzufügen Button Text-Farbe",
-    "modal_settings": "Modal-Einstellungen",
-    "modal_title": "Ihre Bewertung schreiben",
-    "name_field_label": "Name Feld-Label",
-    "rating_field_label": "Bewertung Feld-Label",
-    "title_field_label": "Titel Feld-Label",
-    "review_field_label": "Bewertung Feld-Label",
-    "email_field_label": "E-Mail Feld-Label",
-    "date_format_settings": "Datumsformat-Einstellungen",
-    "date_display_format": "Datumsanzeigeformat",
-    "date_format_detailed": "Detailliert (Monat Tag, Jahr um Stunde:Minute)",
-    "date_format_simple": "Einfach (Monat Tag, Jahr)",
-    "date_format_short": "Kurz (MM/TT/JJJJ)",
-    "date_format_info": "Wählen Sie, wie Daten in Bewertungs-E-Mails angezeigt werden",
-    "cancel_button_text": "Abbrechen Button-Text",
-    "submit_button_text": "Absenden Button-Text",
-    "success_message_settings": "Erfolgsmeldung-Einstellungen",
-    "success_message_title": "Vielen Dank für Ihre Bewertung!",
-    "success_message_body": "Ihre Bewertung wurde erfolgreich eingereicht und wird an unser Team weitergeleitet.",
-    "success_message_body_info": "Sie können HTML-Tags wie <strong>, <em>, <br> für die Formatierung verwenden",
-    "success_message_duration": "Nachrichtenanzeigedauer (Sekunden)",
-    "success_message_duration_info": "Wie lange die Erfolgsmeldung sichtbar bleibt",
-    "success_message_bg": "Erfolgsmeldung Hintergrundfarbe",
-    "success_message_text": "Erfolgsmeldung Textfarbe",
-    "success_message_position": "Erfolgsmeldung Position",
-    "success_message_position_top_right": "Oben rechts",
-    "success_message_position_top_left": "Oben links",
-    "success_message_position_bottom_right": "Unten rechts",
-    "success_message_position_bottom_left": "Unten links",
-    "success_message_position_center": "Zentriert",
-    "success_message_position_info": "Wo die Erfolgsmeldung auf dem Bildschirm erscheint",
-    "success_message_font_size": "Erfolgsmeldung Schriftgröße",
-    "success_message_show_icon": "Erfolgs-Icon anzeigen",
-    "success_message_show_icon_info": "Ein Häkchen-Icon in der Erfolgsmeldung anzeigen",
-    "email_settings": "E-Mail-Einstellungen",
-    "email_subject_line": "E-Mail-Betreffzeile",
-    "email_method": "E-Mail-Methode",
-    "email_method_shopify_contact": "Shopify Kontaktformular (Echtes Formular - Am zuverlässigsten)",
-    "email_method_info": "Wählen Sie, wie Bewertungen an Ihre E-Mail gesendet werden",
-    "margin_bottom": "Unterer Rand",
-    "review_popup_modal": "Bewertungspopup-Modal",
-    "enable_review_popup": "Bewertungspopup aktivieren",
-    "enable_review_popup_info": "Detailliertes Bewertungspopup anzeigen, wenn auf Bewertungsblöcke geklickt wird",
-    "popup_helpful_text": "Hilfreicher Text",
-    "popup_helpful_text_info": "Text, der über hilfreichen Buttons im Popup angezeigt wird",
-    "show_popup_helpful_buttons": "Hilfreiche Buttons anzeigen",
-    "show_popup_helpful_buttons_info": "Gefällt mir/Gefällt mir nicht Buttons im Popup anzeigen",
-    "show_popup_product_info": "Produktinformationen anzeigen",
-    "show_popup_product_info_info": "Produktdetails im Popup-Fuß anzeigen",
-    "popup_image_quality": "Popup-Bildqualität",
-    "popup_image_quality_high": "Hohe Qualität (600px)",
-    "popup_image_quality_very_high": "Sehr hohe Qualität (800px) - Empfohlen",
-    "popup_image_quality_ultra_high": "Ultra-hohe Qualität (1000px)",
-    "popup_image_quality_maximum": "Maximale Qualität (1200px)",
-    "popup_image_quality_info": "Bildqualität für Bewertungsbilder im Popup-Modal",
-    "popup_customer_image_size": "Popup-Kundenbild-Größe",
-    "popup_customer_image_size_info": "Größe des Kunden-Avatars im Popup-Modal",
-    "enable_image_enlarge": "Bildvergrößerung aktivieren",
-    "enable_image_enlarge_info": "Benutzern erlauben, auf Bilder zu klicken, um sie in voller Größe zu betrachten",
-    "thumbnail_gallery": "Thumbnail-Galerie",
-    "thumbnail_gallery_settings": "Thumbnail-Galerie-Einstellungen",
-    "thumbnail_alignment": "Thumbnail-Ausrichtung",
-    "thumbnail_alignment_left": "Links",
-    "thumbnail_alignment_center": "Zentriert",
-    "thumbnail_alignment_right": "Rechts",
-    "gallery_title": "Galerie-Titel",
-    "gallery_title_info": "Leer lassen zum Ausblenden des Titels",
-    "gallery_background": "Galerie-Hintergrund",
-    "title_color": "Titel-Farbe",
-    "accent_color_info": "Wird für Hover-Effekte und Rahmen verwendet",
-    "thumbnail_border_thickness": "Thumbnail-Rahmenstärke",
-    "thumbnail_border_radius": "Thumbnail-Rahmenradius",
-    "thumbnail_image_size": "Thumbnail-Bildgröße",
-    "rating_summary": "Bewertungszusammenfassung",
-    "rating_summary_content": "Bewertungszusammenfassung Inhalt",
-    "overall_rating_score": "Gesamtbewertungspunktzahl",
-    "total_reviews_text": "Gesamtbewertungen Text",
-    "five_star_rating_bar": "5-Sterne-Bewertungsbalken",
-    "five_star_bar_width": "5-Sterne-Balkenbreite",
-    "five_star_count": "5-Sterne-Anzahl",
-    "four_star_rating_bar": "4-Sterne-Bewertungsbalken",
-    "four_star_bar_width": "4-Sterne-Balkenbreite",
-    "four_star_count": "4-Sterne-Anzahl",
-    "three_star_rating_bar": "3-Sterne-Bewertungsbalken",
-    "three_star_bar_width": "3-Sterne-Balkenbreite",
-    "three_star_count": "3-Sterne-Anzahl",
-    "two_star_rating_bar": "2-Sterne-Bewertungsbalken",
-    "two_star_bar_width": "2-Sterne-Balkenbreite",
-    "two_star_count": "2-Sterne-Anzahl",
-    "one_star_rating_bar": "1-Sterne-Bewertungsbalken",
-    "one_star_bar_width": "1-Sterne-Balkenbreite",
-    "one_star_count": "1-Sterne-Anzahl",
-    "rating_summary_colors": "Bewertungszusammenfassung Farben",
-    "background_color": "Hintergrundfarbe",
-    "score_color": "Punktzahl-Farbe",
-    "text_color": "Textfarbe",
-    "progress_bar_background": "Fortschrittsbalken-Hintergrund",
-    "progress_bar_fill": "Fortschrittsbalken-Füllung",
-    "filter_icon_border": "Filter-Icon-Rahmen",
-    "review": "Bewertung",
-    "product_selection": "Produktauswahl",
-    "product": "Produkt",
-    "product_info": "Leer lassen, um das aktuelle Produkt zu verwenden",
-    "review_content": "Bewertungsinhalt",
-    "image": "Bild",
-    "name": "Name",
-    "customer_image": "Kundenbild",
-    "customer_image_info": "Leer lassen, um Initialen anzuzeigen",
-    "country_code": "Ländercode",
-    "country_code_info": "Geben Sie den 2-Buchstaben-Ländercode ein (z.B. US, CA, GB für UK, DE, FR, AU). Hinweis: Verwenden Sie 'GB' für Vereinigtes Königreich, nicht 'UK'.",
-    "show_country_flag": "Länderflagge anzeigen",
-    "date": "Datum",
-    "review_title": "Bewertungstitel",
-    "review_text": "Bewertungstext",
-    "likes": "Gefällt mir",
-    "dislikes": "Gefällt mir nicht",
-    "font_size": "Schriftgröße"
     }
   }
 }

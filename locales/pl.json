@@ -75,8 +75,6 @@
       "external": "Otwiera zewnętrzną stronę internetową."
     },
     "skip_to_product_info": "Pomiń, aby przejść do informacji o produkcie",
-    "total_reviews": "suma recenzji",
-    "star_reviews_info": "{{ rating_value }} z {{ rating_max }} gwiazdek",
     "collapsible_content_title": "Zwijana treść",
     "complementary_products": "Produkty uzupełniające"
   },

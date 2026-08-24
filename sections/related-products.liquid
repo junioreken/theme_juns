@@ -48,7 +48,6 @@
               image_shape: section.settings.image_shape,
               show_secondary_image: section.settings.show_secondary_image,
               show_vendor: section.settings.show_vendor,
-              show_rating: section.settings.show_rating,
               skip_styles: skip_card_product_styles,
               no_crop_image: section.settings.image_no_crop,
               show_scroll_tags: section.settings.show_scroll_tags
@@ -178,13 +177,6 @@
     },
     {
       "type": "checkbox",
-      "id": "show_rating",
-      "default": false,
-      "label": "t:sections.related-products.settings.show_rating.label",
-      "info": "t:sections.related-products.settings.show_rating.info"
-    },
-    {
-      "type": "checkbox",
       "id": "show_scroll_tags",
       "label": "t:sections.main-collection-product-grid.settings.show_scroll_tags.label",
       "default": false,
@@ -236,4 +228,5 @@
     }
   ]
 }
+
 {% endschema %}

@@ -176,7 +176,6 @@
                     image_shape: section.settings.image_shape,
                     show_secondary_image: section.settings.show_secondary_image,
                     show_vendor: section.settings.show_vendor,
-                    show_rating: section.settings.show_rating,
                     lazy_load: lazy_load,
                     skip_styles: skip_card_product_styles,
                     quick_add: section.settings.quick_add,
@@ -305,7 +304,7 @@
       "id": "image_no_crop",
       "default": false,
       "label": "Show images without crop",
-      "visible_if": "{{section.settings.image_ratio != 'adapt'}}" 
+      "visible_if": "{{section.settings.image_ratio != 'adapt'}}"
     },
     {
       "type": "checkbox",
@@ -318,13 +317,6 @@
       "id": "show_vendor",
       "default": false,
       "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_rating",
-      "default": false,
-      "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
-      "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
     },
     {
       "type": "checkbox",
@@ -462,4 +454,5 @@
     }
   ]
 }
+
 {% endschema %}

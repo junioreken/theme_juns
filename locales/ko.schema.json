@@ -72,7 +72,6 @@
           "content": "서식 옵션",
           "content__2": "색상"
         },
-
         "colors": {
           "label__1": "컨테이너 색상",
           "label__2": "바 배경색",
@@ -380,7 +379,6 @@
             "info": "카트 서랍이 비어 있으면 표시됩니다."
           }
         }
-
       }
     },
     "cards": {
@@ -864,10 +862,6 @@
         },
         "show_vendor": {
           "label": "공급업체 표시"
-        },
-        "show_rating": {
-          "label": "제품 평점 표시",
-          "info": "평점을 표시하려면 제품 평점 앱을 추가하십시오. [자세히 알아보기](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#featured-collection-show-product-rating)"
         },
         "enable_quick_buy": {
           "label": "빠른 추가 버튼 활성화",
@@ -1641,10 +1635,6 @@
         "header__3": {
           "content": "제품 카드"
         },
-        "show_rating": {
-          "label": "제품 평점 표시",
-          "info": "평점을 표시하려면 제품 평점 앱을 추가하십시오. [자세히 알아보기](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-grid-section-settings)"
-        },
         "columns_desktop": {
           "label": "데스크톱의 열 수"
         },
@@ -2286,10 +2276,6 @@
         },
         "article_show_author": {
           "label": "작성자 표시"
-        },
-        "show_rating": {
-          "label": "제품 평점 표시",
-          "info": "평점을 표시하려면 제품 평점 앱을 추가하십시오. [자세히 알아보기](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#search-results-section-settings)"
         },
         "columns_desktop": {
           "label": "데스크톱의 열 수"
@@ -3352,10 +3338,6 @@
         },
         "show_vendor": {
           "label": "공급업체 표시"
-        },
-        "show_rating": {
-          "label": "제품 평점 표시",
-          "info": "평점을 표시하려면 제품 평점 앱을 추가하십시오. [자세히 알아보기](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-recommendations-section-settings)"
         },
         "header_mobile": {
           "content": "모바일 레이아웃"

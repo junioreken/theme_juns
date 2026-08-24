@@ -277,7 +277,6 @@
             "info": "在购物车抽屉为空时可见。"
           }
         }
-
       }
     },
     "cards": {
@@ -761,10 +760,6 @@
         },
         "show_vendor": {
           "label": "显示厂商"
-        },
-        "show_rating": {
-          "label": "显示产品评分",
-          "info": "若要显示评分，请添加产品评分应用。[详细了解](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#featured-collection-show-product-rating)"
         },
         "enable_quick_buy": {
           "label": "启用快速添加按钮",
@@ -1538,10 +1533,6 @@
         "header__3": {
           "content": "产品卡"
         },
-        "show_rating": {
-          "label": "显示产品评分",
-          "info": "若要显示评分，请添加产品评分应用。[详细了解](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-grid-section-settings)"
-        },
         "columns_desktop": {
           "label": "桌面上的列数"
         },
@@ -2183,10 +2174,6 @@
         },
         "article_show_author": {
           "label": "显示作者"
-        },
-        "show_rating": {
-          "label": "显示产品评分",
-          "info": "若要显示评分，请添加产品评分应用。[详细了解](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#search-results-section-settings)"
         },
         "columns_desktop": {
           "label": "桌面上的列数"
@@ -3249,10 +3236,6 @@
         },
         "show_vendor": {
           "label": "显示厂商"
-        },
-        "show_rating": {
-          "label": "显示产品评分",
-          "info": "若要显示评分，请添加产品评分应用。[详细了解](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-recommendations-section-settings)"
         },
         "header_mobile": {
           "content": "移动设备布局"

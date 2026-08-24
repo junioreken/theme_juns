@@ -277,7 +277,6 @@
             "info": "Exibido quando o carrinho de compras deslizante está vazio."
           }
         }
-
       }
     },
     "cards": {
@@ -761,10 +760,6 @@
         },
         "show_vendor": {
           "label": "Exibir fornecedor"
-        },
-        "show_rating": {
-          "label": "Exibir avaliações do produto",
-          "info": "Para exibir uma avaliação, adicione um app com essa funcionalidade específica. [Saiba mais](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#featured-collection-show-product-rating)"
         },
         "enable_quick_buy": {
           "label": "Habilitar botão para adicionar rapidamente",
@@ -1538,10 +1533,6 @@
           "label": "Habilitar a filtragem",
           "info": "Personalize os filtros com o app Search & Discovery. [Saiba mais](https://help.shopify.com/manual/online-store/search-and-discovery/filters)"
         },
-        "show_rating": {
-          "label": "Exibir avaliações do produto",
-          "info": "Para exibir uma avaliação, adicione um app com essa funcionalidade específica. [Saiba mais](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-grid-section-settings)"
-        },
         "columns_desktop": {
           "label": "Número de colunas no desktop"
         },
@@ -2183,10 +2174,6 @@
         },
         "article_show_author": {
           "label": "Exibir autor"
-        },
-        "show_rating": {
-          "label": "Exibir avaliações do produto",
-          "info": "Para exibir uma avaliação, adicione um app com essa funcionalidade específica. [Saiba mais](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#search-results-section-settings)"
         },
         "columns_desktop": {
           "label": "Número de colunas no desktop"
@@ -3249,10 +3236,6 @@
         },
         "show_vendor": {
           "label": "Exibir fornecedor"
-        },
-        "show_rating": {
-          "label": "Exibir avaliações do produto",
-          "info": "Para exibir uma avaliação, adicione um app com essa funcionalidade específica. [Saiba mais](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-recommendations-section-settings)"
         },
         "header_mobile": {
           "content": "Layout em dispositivos móveis"

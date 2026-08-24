@@ -130,8 +130,6 @@
                   <div class="lumin-lm-list" style="display: flex;" {{ block.shopify_attributes }}>
                     {% render 'bg-text-block', block: block %}  
                   </div>
-                {%- when 'testimonial-images' -%}
-                  {% render 'testimonial-image-bar-block', block: block %}
                 {% when 'feature_range' %}
                   {% render 'feature-range-block', block: block %}
                 {%- when 'button' -%}
@@ -292,9 +290,13 @@
 {
   "name": "Lumin Mega Section",
   "class": "section",
-   "disabled_on": {
-  "groups": ["header", "footer", "custom.popup"]
-   },
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.popup"
+    ]
+  },
   "settings": [
     {
       "type": "color_scheme",
@@ -489,26 +491,26 @@
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
     },
-     {
-    "type": "range",
-    "id": "margin_top",
-    "min": 0,
-    "max": 100,
-    "step": 4,
-    "unit": "px",
-    "label": "Margin Top",
-    "default": 36
-  },
-  {
-    "type": "range",
-    "id": "margin_bottom",
-    "min": 0,
-    "max": 100,
-    "step": 4,
-    "unit": "px",
-    "label": "Margin Bottom",
-    "default": 36
-  },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 36
+    },
     {
       "type": "range",
       "id": "padding_top",
@@ -531,7 +533,6 @@
     }
   ],
   "blocks": [
-    
     {
       "type": "heading",
       "name": "t:sections.image-with-text.blocks.heading.name",
@@ -568,46 +569,46 @@
       "type": "feature-text",
       "name": "Feature Text",
       "settings": [
-    {
+        {
           "type": "inline_richtext",
           "id": "text",
-          "default": "<em>★★★★★</em> Excellent <b>4.8/5 Rated</b>",
+          "default": "<em>\u2605\u2605\u2605\u2605\u2605</em> Excellent <b>4.8/5 Rated</b>",
           "label": "t:sections.image-with-text.blocks.text.settings.text.label"
         },
-          {
+        {
           "type": "range",
           "id": "font_size",
           "label": "Text Size",
-          "min":       8,
-          "max":        40,
-          "step":       1,
-          "unit":       "px",
+          "min": 8,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
           "default": 14
-          },
+        },
         {
-        "type": "color",
-        "id": "text_bg",
-        "label": "Background",
-        "default": "#f2f2f2"
-      },
+          "type": "color",
+          "id": "text_bg",
+          "label": "Background",
+          "default": "#f2f2f2"
+        },
         {
-        "type": "color",
-        "id": "italic_text",
-        "label": "Italic text color",
-        "default": "#ff5e00"
-      },
+          "type": "color",
+          "id": "italic_text",
+          "label": "Italic text color",
+          "default": "#ff5e00"
+        },
         {
-        "type": "color",
-        "id": "bold_text",
-        "label": "Bold text color",
-        "default": "#7e91ff"
-      },
+          "type": "color",
+          "id": "bold_text",
+          "label": "Bold text color",
+          "default": "#7e91ff"
+        },
         {
-        "type": "color",
-        "id": "border",
-        "label": "Border color",
-        "default": "#737171"
-      }
+          "type": "color",
+          "id": "border",
+          "label": "Border color",
+          "default": "#737171"
+        }
       ]
     },
     {
@@ -630,22 +631,21 @@
           "label": "Alignment",
           "default": "center"
         },
-             {
-              "type": "image_picker",
-              "id": "icon",
-              "label": "Image"
-            },
-               {
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Image"
+        },
+        {
           "type": "range",
           "id": "icon_size",
           "label": "Feature Image Size",
-          "min":       20,
-          "max":        100,
-          "step":       2,
-          "unit":       "px",
-
+          "min": 20,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
           "default": 50
-          },
+        },
         {
           "type": "inline_richtext",
           "id": "heading",
@@ -679,140 +679,139 @@
           "default": 16
         },
         {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 2,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 8
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 2,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 8
-    }
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "t:sections.all.padding.padding_top",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "t:sections.all.padding.padding_bottom",
+          "default": 8
+        }
       ]
     },
-
     {
       "type": "circle-progress",
       "name": "Circle Progress",
       "settings": [
-    {
-      "type": "range",
-      "id": "percent",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "label": "Progress Percentage",
-      "default": 85
+        {
+          "type": "range",
+          "id": "percent",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Progress Percentage",
+          "default": 85
+        },
+        {
+          "type": "checkbox",
+          "id": "round_edge",
+          "label": "Round circle edge",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "progress_color",
+          "label": "Progress Color",
+          "default": "#00acc1"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background Color",
+          "default": "#eeeeee"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#333333"
+        },
+        {
+          "type": "range",
+          "id": "size",
+          "min": 20,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "label": "Circle Size",
+          "default": 54
+        },
+        {
+          "type": "range",
+          "id": "progress_stroke_width",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "unit": "px",
+          "label": "Progress Stroke Width",
+          "default": 4
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Progress"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add your text here</p>"
+        },
+        {
+          "type": "range",
+          "id": "heading_font_size",
+          "label": "Heading Font Size",
+          "min": 8,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "text_font_size",
+          "label": "Text Font Size",
+          "min": 8,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "t:sections.all.padding.padding_top",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "t:sections.all.padding.padding_bottom",
+          "default": 8
+        }
+      ]
     },
-    {
-        "type": "checkbox",
-        "id": "round_edge",
-        "label": "Round circle edge",
-        "default": false
-    },
-    {
-      "type": "color",
-      "id": "progress_color",
-      "label": "Progress Color",
-      "default": "#00acc1"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "Background Color",
-      "default": "#eeeeee"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text Color",
-      "default": "#333333"
-    },
-    {
-      "type": "range",
-      "id": "size",
-      "min": 20,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "label": "Circle Size",
-      "default": 54
-    },
-    {
-      "type": "range",
-      "id": "progress_stroke_width",
-      "min": 1,
-      "max": 10,
-      "step": 0.1,
-      "unit": "px",
-      "label": "Progress Stroke Width",
-      "default": 4
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Progress"
-    },
-    {
-      "type": "richtext",
-      "id": "text",
-      "label": "Text",
-      "default": "<p>Add your text here</p>"
-    },
-    {
-      "type": "range",
-      "id": "heading_font_size",
-      "label": "Heading Font Size",
-      "min": 8,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "text_font_size",
-      "label": "Text Font Size",
-      "min": 8,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 2,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 8
-    },  
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 2,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 8
-    }
-  ]
-},
     {
       "type": "caption",
       "name": "t:sections.image-with-text.blocks.caption.name",
@@ -886,136 +885,6 @@
           ],
           "default": "body",
           "label": "t:sections.image-with-text.blocks.text.settings.text_style.label"
-        }
-      ]
-    },
-    {
-      "type": "testimonial-images",
-      "name": "Testimonial Images",
-      "settings": [
-              {
-          "type": "range",
-          "id": "image_size",
-          "label": "Image Bar Size",
-          "min":       0.5,
-          "max":        2,
-          "step":       0.1,
-          "default": 1
-          },
-        {
-          "type": "range",
-          "id": "image_space",
-          "label": "Image Space",
-          "min":       -30,
-          "max":        10,
-          "step":       1,
-          "default": -11
-          },
-          {
-          "type": "checkbox",
-          "id": "hide_img_1",
-          "label": "Hide Image 1",
-          "default": false
-        },
-             {
-              "type": "image_picker",
-              "id": "image_1",
-              "label": "Image"
-            },
-        {
-          "type": "checkbox",
-          "id": "hide_img_2",
-          "label": "Hide Image 2",
-          "default": false
-        },
-        {
-              "type": "image_picker",
-              "id": "image_2",
-              "label": "Image"
-            },
-        {
-          "type": "checkbox",
-          "id": "hide_img_3",
-          "label": "Hide Image 3",
-          "default": false
-        },
-         {
-              "type": "image_picker",
-              "id": "image_3",
-              "label": "Image"
-            },
-        {
-          "type": "checkbox",
-          "id": "hide_img_4",
-          "label": "Hide Image 4",
-          "default": false
-        },
-         {
-              "type": "image_picker",
-              "id": "image_4",
-              "label": "Image"
-            },
-        {
-          "type": "checkbox",
-          "id": "hide_img_5",
-          "label": "Hide Image 5",
-          "default": false
-        },
-        {
-              "type": "image_picker",
-              "id": "image_5",
-              "label": "Image"
-        },
-        {
-          "type": "richtext",
-          "id": "text_block",
-          "default": "<p>★★★★★ Excellent 4.8</p>",
-          "label": "t:sections.image-with-text.blocks.text.settings.text.label"
-        },
-           {
-          "type": "range",
-          "id": "text_size",
-          "label": "Text Size",
-          "min":       8,
-          "max":        30,
-          "step":       1,
-          "default": 13
-          },
-        {
-          "type": "select",
-          "id": "text_style",
-          "options": [
-            {
-              "value": "body",
-              "label": "t:sections.image-with-text.blocks.text.settings.text_style.options__1.label"
-            },
-            {
-              "value": "subtitle",
-              "label": "t:sections.image-with-text.blocks.text.settings.text_style.options__2.label"
-            }
-          ],
-          "default": "body",
-          "label": "t:sections.image-with-text.blocks.text.settings.text_style.label"
-        },
-        {
-          "type": "select",
-          "id": "block_alignment",
-          "label": "Text Alignment",
-          "default": "flex-start",
-          "options": [
-            {
-              "value": "flex-start",
-              "label": "Left"
-            },
-            {
-              "value": "center",
-              "label": "Center"
-            },
-            {
-              "value": "flex-end",
-              "label": "Right"
-            }
-          ]
         }
       ]
     },
@@ -1100,11 +969,11 @@
           "type": "range",
           "id": "block_size",
           "label": "Timer Size",
-          "min":       0.3,
-          "max":        1.5,
-          "step":       0.1,
+          "min": 0.3,
+          "max": 1.5,
+          "step": 0.1,
           "default": 1
-          },
+        },
         {
           "type": "select",
           "id": "timezone",
@@ -1651,7 +1520,7 @@
           "type": "checkbox",
           "id": "hide_days",
           "label": "Hide Days",
-          "default":false
+          "default": false
         },
         {
           "type": "text",
@@ -2223,7 +2092,7 @@
         }
       ]
     },
-     {
+    {
       "type": "feature_range",
       "name": "Feature range",
       "settings": [
@@ -2332,7 +2201,7 @@
         }
       ]
     },
-     {
+    {
       "type": "newsletter",
       "name": "Newsletter form",
       "limit": 1,
@@ -2428,7 +2297,7 @@
         }
       ]
     },
-      {
+    {
       "type": "image",
       "name": "Image",
       "settings": [
@@ -2448,15 +2317,15 @@
           "unit": "%"
         },
         {
-        "type": "range",
-        "id": "inset_image_radius",
-        "min": 0,
-        "max": 40,
-        "step": 2,
-        "unit": "px",
-        "label": "t:settings_schema.global.settings.corner_radius.label",
-        "default": 0
-      },
+          "type": "range",
+          "id": "inset_image_radius",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "t:settings_schema.global.settings.corner_radius.label",
+          "default": 0
+        },
         {
           "type": "select",
           "id": "image_alignment",
@@ -2483,7 +2352,7 @@
         }
       ]
     },
-        {
+    {
       "type": "video",
       "name": "Video",
       "settings": [
@@ -2528,7 +2397,7 @@
           "id": "block_heading_color",
           "label": "Heading color"
         },
-         {
+        {
           "type": "range",
           "id": "block_heading_size",
           "min": 8,
@@ -2624,7 +2493,7 @@
         }
       ]
     },
-     {
+    {
       "type": "text_columns",
       "name": "Text columns",
       "settings": [
@@ -2780,26 +2649,26 @@
       "type": "icons",
       "name": "Icons",
       "settings": [
-         {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 12
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 12
-    },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "label": "t:sections.all.padding.padding_top",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "label": "t:sections.all.padding.padding_bottom",
+          "default": 12
+        },
         {
           "type": "range",
           "id": "gap",
@@ -2909,10 +2778,10 @@
           "type": "header",
           "content": "Icon 1"
         },
-          {
+        {
           "type": "select",
           "id": "icon_old_1",
-           "options": [
+          "options": [
             {
               "value": "none",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
@@ -3118,10 +2987,10 @@
           "type": "header",
           "content": "Icon 2"
         },
-          {
+        {
           "type": "select",
           "id": "icon_old_2",
-           "options": [
+          "options": [
             {
               "value": "none",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
@@ -3327,10 +3196,10 @@
           "type": "header",
           "content": "Icon 3"
         },
-          {
+        {
           "type": "select",
           "id": "icon_old_3",
-           "options": [
+          "options": [
             {
               "value": "none",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
@@ -3536,10 +3405,10 @@
           "type": "header",
           "content": "Icon 4"
         },
-          {
+        {
           "type": "select",
           "id": "icon_old_4",
-           "options": [
+          "options": [
             {
               "value": "none",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
@@ -3745,10 +3614,10 @@
           "type": "header",
           "content": "Icon 5"
         },
-          {
+        {
           "type": "select",
           "id": "icon_old_5",
-           "options": [
+          "options": [
             {
               "value": "none",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
@@ -3940,9 +3809,9 @@
           "label": "Heading 5"
         },
         {
-        "type": "inline_richtext",
-        "id": "text_5",
-        "label": "Text 5"
+          "type": "inline_richtext",
+          "id": "text_5",
+          "label": "Text 5"
         },
         {
           "type": "url",
@@ -3953,10 +3822,10 @@
           "type": "header",
           "content": "Icon 6"
         },
-          {
+        {
           "type": "select",
           "id": "icon_old_6",
-           "options": [
+          "options": [
             {
               "value": "none",
               "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
@@ -4148,9 +4017,9 @@
           "label": "Heading 6"
         },
         {
-        "type": "inline_richtext",
-        "id": "text_6",
-        "label": "Text 6"
+          "type": "inline_richtext",
+          "id": "text_6",
+          "label": "Text 6"
         },
         {
           "type": "url",
@@ -4159,21 +4028,22 @@
         }
       ]
     },
-    { "type": "add-to-cart-button",
+    {
+      "type": "add-to-cart-button",
       "name": "Add To Cart Button",
       "settings": [
-    {
-      "type": "inline_richtext",
-      "id": "custom_text",
-      "label": "Button Text",
-      "default": "Add To Cart"
-    },
-    {
-      "type": "inline_richtext",
-      "id": "custom_text_small",
-      "label": "Small Button Text"
-    },
-    {
+        {
+          "type": "inline_richtext",
+          "id": "custom_text",
+          "label": "Button Text",
+          "default": "Add To Cart"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "custom_text_small",
+          "label": "Small Button Text"
+        },
+        {
           "type": "checkbox",
           "id": "button_style_secondary",
           "default": false,
@@ -4200,4 +4070,6 @@
     }
   ]
 }
+
+
 {% endschema %}

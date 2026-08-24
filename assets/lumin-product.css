@@ -587,10 +587,6 @@ body .shopify_subscriptions_app_policy {
   margin-top: -1rem;
 }
 
-body .product .rating-star {
-  --letter-spacing: 0.2;
-  --font-size: 2.25;
-}
 
 body .rating-wrapper {
   display: flex;
@@ -605,10 +601,6 @@ body .rating-wrapper .rating-count {
   margin: 0 0 0 0.5rem;
 }
 
-body .card-wrapper .rating-star {
-  --letter-spacing: 0.2;
-  --font-size: 2;
-}
 
 body .card-wrapper .rating-count {
   transform: translateY(-1px);
@@ -681,10 +673,6 @@ body .jdgm-prev-badge__text {
   display: block;
 }
 
-.lumin-sticky-atc-left .rating-star {
-  --letter-spacing: 0.2;
-  --font-size: 2;
-}
 
 .lumin-sticky-atc form {
   display: flex;

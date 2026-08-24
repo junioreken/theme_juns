@@ -1019,17 +1019,7 @@
 }
 
 /* Reviews Section */
-.content-reviews {
-    border-radius: 8px;
-    padding: 25px;
-    background: #fff;
-}
 
-.content-reviews-title {
-  font-weight: 600;
-  color: #000;
-  margin: 0 0 15px 0;
-}
 
 .content-overall-rating {
   display: flex;
@@ -1402,147 +1392,30 @@
 }
 
 /* Customer Review Block Styles */
-.content-review-block {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin: 20px 0;
-  border: 1px solid #e5e7eb;
-}
 
-.content-review-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 16px;
-}
 
-.content-review-avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
 
-.content-review-avatar-placeholder {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #f3f4f6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
 
-.content-review-info {
-  flex: 1;
-  min-width: 0;
-}
 
-.content-review-name {
-  font-weight: 600;
-  margin: 0 0 4px 0;
-  line-height: 1.2;
-}
 
-.content-review-verified-rating {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-}
 
-.content-review-verified {
-  color: #6b7280;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
 
-.content-review-verified-icon {
-  width: 16px;
-  height: 16px;
-  color: #10b981;
-}
 
-.content-review-rating {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
-.content-review-stars {
-  display: flex;
-  gap: 2px;
-}
 
-.content-review-stars .star {
-  color: #fbbf24;
-}
 
-.content-review-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin: 16px 0 12px 0;
-  line-height: 1.3;
-}
 
-.content-review-text {
-  line-height: 1.6;
-  margin: 0;
-  color: #374151;
-}
 
-.content-review-text p {
-  margin: 0 0 12px 0;
-}
 
-.content-review-text p:last-child {
-  margin-bottom: 0;
-}
 
 /* Review Block Size Variations */
-.content-review-small {
-  padding: 16px;
-  border-radius: 8px;
-}
 
-.content-review-small .content-review-avatar,
-.content-review-small .content-review-avatar-placeholder {
-  width: 48px;
-  height: 48px;
-}
 
-.content-review-small .content-review-title {
-  font-size: 1.1rem;
-}
 
-.content-review-medium {
-  padding: 24px;
-  border-radius: 12px;
-}
 
-.content-review-large {
-  padding: 32px;
-  border-radius: 16px;
-}
 
-.content-review-large .content-review-avatar,
-.content-review-large .content-review-avatar-placeholder {
-  width: 72px;
-  height: 72px;
-}
 
-.content-review-large .content-review-title {
-  font-size: 1.5rem;
-}
 
-.content-review-large .content-review-text {
-  font-size: 1.1rem;
-}
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
@@ -1895,32 +1768,11 @@
 }
 
 /* Size Variations for Reviews */
-.content-reviews-small {
-  padding-top: 15px;
-}
 
-.content-reviews-medium {
-  padding-top: 25px;
-}
 
-.content-reviews-large {
-  padding-top: 35px;
-}
 
-.content-reviews-title-small {
-  font-size: 1rem;
-  margin-bottom: 10px;
-}
 
-.content-reviews-title-medium {
-  font-size: 1.1rem;
-  margin-bottom: 15px;
-}
 
-.content-reviews-title-large {
-  font-size: 1.3rem;
-  margin-bottom: 20px;
-}
 
 .content-overall-rating-small {
   gap: 8px;
@@ -2237,16 +2089,6 @@
                 </div>
               </div>
             
-            {% when 'rating_summary' %}
-              <div class="content-rating-summary">
-                <div class="content-stars" style="font-size: {{ block.settings.stars_size }}px;">
-                  {% for i in (1..5) %}
-                    <span class="star" style="color: {{ block.settings.star_color }};">★</span>
-                  {% endfor %}
-                </div>
-                <span class="content-rating-text" style="font-size: {{ block.settings.rating_text_size }}px;">{{ block.settings.rating }}/5 Rating | {{ block.settings.review_count }}+ Reviews</span>
-              </div>
-            
             {% when 'text' %}
               <style>
                 .content-text-{{ block.id }} .highlight {
@@ -2427,73 +2269,6 @@
                 {% endif %}
               </div>
             
-            {% when 'customer_review' %}
-              <div class="content-review-block content-review-{{ block.settings.review_size }}" style="
-                background-color: {{ block.settings.background_color }};
-                border-color: {{ block.settings.border_color }};
-                border-radius: {{ block.settings.border_radius }}px;
-                box-shadow: 0 2px 8px {{ block.settings.shadow_color }};
-              ">
-                <div class="content-review-header">
-                  {% if block.settings.customer_avatar != blank %}
-                    <img src="{{ block.settings.customer_avatar | image_url: width: 120 }}" 
-                         alt="{{ block.settings.customer_name | escape }}"
-                         width="60"
-                         height="60"
-                         class="content-review-avatar"
-                         style="border-radius: 50%;">
-                  {% else %}
-                    <div class="content-review-avatar-placeholder" style="background-color: {{ block.settings.avatar_background_color }};">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: {{ block.settings.avatar_icon_color }};">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                        <circle cx="12" cy="7" r="4"/>
-                      </svg>
-                    </div>
-                  {% endif %}
-                  
-                  <div class="content-review-info">
-                    <h4 class="content-review-name" style="
-                      color: {{ block.settings.customer_name_color }};
-                      font-size: {{ block.settings.customer_name_size }}px;
-                    ">{{ block.settings.customer_name }}</h4>
-                    
-                    <div class="content-review-verified-rating">
-                      <div class="content-review-verified" style="color: {{ block.settings.verified_text_color }};">
-                      {% if block.settings.show_verified %}
-                        <svg class="content-review-verified-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: {{ block.settings.verified_icon_color }};">
-                          <path d="M9 12l2 2 4-4"/>
-                          <circle cx="12" cy="12" r="10"/>
-                        </svg>
-                        {{ block.settings.verified_text }}
-                      {% endif %}
-                    </div>
-                    
-                    <div class="content-review-rating">
-                      <div class="content-review-stars" style="font-size: {{ block.settings.stars_size }}px;">
-                        {% assign rating = block.settings.rating | times: 1 %}
-                        {% for i in (1..5) %}
-                          <span class="star" style="color: {% if i <= rating %}{{ block.settings.star_color }}{% else %}{{ block.settings.star_empty_color }}{% endif %};">★</span>
-                        {% endfor %}
-                      </div>
-                      <span style="color: {{ block.settings.rating_text_color }}; font-size: {{ block.settings.rating_text_size }}px;">{{ block.settings.rating }}/5</span>
-                    </div>
-                    </div>
-                  </div>
-                </div>
-                
-                <h3 class="content-review-title" style="
-                  color: {{ block.settings.review_title_color }};
-                  font-size: {{ block.settings.review_title_size }}px;
-                ">{{ block.settings.review_title }}</h3>
-                
-                <div class="content-review-text" style="
-                  color: {{ block.settings.review_text_color }};
-                  font-size: {{ block.settings.review_text_size }}px;
-                ">
-                  {{ block.settings.review_text }}
-                </div>
-              </div>
-            
             {% when 'promotional' %}
               {% assign shadow_style = '' %}
               {% if block.settings.enable_shadow %}
@@ -2518,18 +2293,6 @@
                 {{ shadow_style }}
               ">
                 <div class="promotional-content">
-                  {% if block.settings.show_rating %}
-                    <div class="promotional-rating">
-                      <div class="promotional-stars">
-                        {% for i in (1..5) %}
-                          <svg class="promotional-star" viewBox="0 0 24 24" style="fill: {{ block.settings.highlight_color | default: '#22c55e' }};">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                          </svg>
-                        {% endfor %}
-                      </div>
-                      <span class="promotional-review-count">{{ block.settings.review_count }} Reviews</span>
-                    </div>
-                  {% endif %}
                   {% if block.settings.headline != blank %}
                   <h2 class="promotional-headline">
                     {{ block.settings.headline | replace: '[[', '<span class="lumin-text__fancy1">' | replace: ']]', '</span>' | replace: '!-', '<span class="lumin-text__fancyalt">' | replace: '-!', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
@@ -3513,7 +3276,7 @@
   "tag": "section",
   "class": "section-content",
   "settings": [
-  {
+    {
       "type": "color_scheme",
       "id": "section_color_scheme",
       "label": "Section Color Scheme",
@@ -3688,7 +3451,7 @@
           "type": "range",
           "id": "subtitle_size_mobile",
           "label": "Subtitle Size (Mobile)",
-          "min": 6  ,
+          "min": 6,
           "max": 24,
           "step": 1,
           "unit": "px",
@@ -3747,10 +3510,22 @@
           "label": "Title Font Weight",
           "default": "400",
           "options": [
-            { "value": "400", "label": "Normal" },
-            { "value": "600", "label": "Semi Bold" },
-            { "value": "700", "label": "Bold" },
-            { "value": "800", "label": "Extra Bold" }
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "600",
+              "label": "Semi Bold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra Bold"
+            }
           ]
         },
         {
@@ -3759,9 +3534,18 @@
           "label": "Subtitle Font Weight",
           "default": "400",
           "options": [
-            { "value": "400", "label": "Normal" },
-            { "value": "600", "label": "Semi Bold" },
-            { "value": "700", "label": "Bold" }
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "600",
+              "label": "Semi Bold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
           ]
         },
         {
@@ -4052,10 +3836,22 @@
           "label": "Main Text Font Weight",
           "default": "700",
           "options": [
-            { "value": "400", "label": "Normal" },
-            { "value": "600", "label": "Semi Bold" },
-            { "value": "700", "label": "Bold" },
-            { "value": "800", "label": "Extra Bold" }
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "600",
+              "label": "Semi Bold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra Bold"
+            }
           ]
         },
         {
@@ -4064,10 +3860,22 @@
           "label": "Sub Text Font Weight",
           "default": "700",
           "options": [
-            { "value": "400", "label": "Normal" },
-            { "value": "600", "label": "Semi Bold" },
-            { "value": "700", "label": "Bold" },
-            { "value": "800", "label": "Extra Bold" }
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "600",
+              "label": "Semi Bold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra Bold"
+            }
           ]
         },
         {
@@ -4222,22 +4030,70 @@
           "label": "Headline Font Family",
           "default": "inherit",
           "options": [
-            { "value": "inherit", "label": "Theme Default" },
-            { "value": "Arial, sans-serif", "label": "Arial" },
-            { "value": "Helvetica, sans-serif", "label": "Helvetica" },
-            { "value": "Georgia, serif", "label": "Georgia" },
-            { "value": "Times New Roman, serif", "label": "Times New Roman" },
-            { "value": "Verdana, sans-serif", "label": "Verdana" },
-            { "value": "Tahoma, sans-serif", "label": "Tahoma" },
-            { "value": "Trebuchet MS, sans-serif", "label": "Trebuchet MS" },
-            { "value": "Impact, sans-serif", "label": "Impact" },
-            { "value": "Courier New, monospace", "label": "Courier New" },
-            { "value": "Lucida Console, monospace", "label": "Lucida Console" },
-            { "value": "Palatino, serif", "label": "Palatino" },
-            { "value": "Garamond, serif", "label": "Garamond" },
-            { "value": "Bookman, serif", "label": "Bookman" },
-            { "value": "Comic Sans MS, cursive", "label": "Comic Sans MS" },
-            { "value": "Brush Script MT, cursive", "label": "Brush Script MT" }
+            {
+              "value": "inherit",
+              "label": "Theme Default"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial"
+            },
+            {
+              "value": "Helvetica, sans-serif",
+              "label": "Helvetica"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana"
+            },
+            {
+              "value": "Tahoma, sans-serif",
+              "label": "Tahoma"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS"
+            },
+            {
+              "value": "Impact, sans-serif",
+              "label": "Impact"
+            },
+            {
+              "value": "Courier New, monospace",
+              "label": "Courier New"
+            },
+            {
+              "value": "Lucida Console, monospace",
+              "label": "Lucida Console"
+            },
+            {
+              "value": "Palatino, serif",
+              "label": "Palatino"
+            },
+            {
+              "value": "Garamond, serif",
+              "label": "Garamond"
+            },
+            {
+              "value": "Bookman, serif",
+              "label": "Bookman"
+            },
+            {
+              "value": "Comic Sans MS, cursive",
+              "label": "Comic Sans MS"
+            },
+            {
+              "value": "Brush Script MT, cursive",
+              "label": "Brush Script MT"
+            }
           ]
         },
         {
@@ -4246,13 +4102,34 @@
           "label": "Headline Font Weight",
           "default": "700",
           "options": [
-            { "value": "300", "label": "Light" },
-            { "value": "400", "label": "Normal" },
-            { "value": "500", "label": "Medium" },
-            { "value": "600", "label": "Semi Bold" },
-            { "value": "700", "label": "Bold" },
-            { "value": "800", "label": "Extra Bold" },
-            { "value": "900", "label": "Black" }
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semi Bold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra Bold"
+            },
+            {
+              "value": "900",
+              "label": "Black"
+            }
           ]
         },
         {
@@ -4261,10 +4138,22 @@
           "label": "Headline Text Transform",
           "default": "none",
           "options": [
-            { "value": "none", "label": "None" },
-            { "value": "uppercase", "label": "Uppercase" },
-            { "value": "lowercase", "label": "Lowercase" },
-            { "value": "capitalize", "label": "Capitalize" }
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            }
           ]
         },
         {
@@ -4274,26 +4163,86 @@
           "default": "inherit",
           "info": "Font family used when text is styled as italic",
           "options": [
-            { "value": "inherit", "label": "Same as Main Font" },
-            { "value": "Georgia, serif", "label": "Georgia (Italic)" },
-            { "value": "Times New Roman, serif", "label": "Times New Roman (Italic)" },
-            { "value": "Palatino, serif", "label": "Palatino (Italic)" },
-            { "value": "Garamond, serif", "label": "Garamond (Italic)" },
-            { "value": "Bookman, serif", "label": "Bookman (Italic)" },
-            { "value": "Arial, sans-serif", "label": "Arial (Italic)" },
-            { "value": "Helvetica, sans-serif", "label": "Helvetica (Italic)" },
-            { "value": "Verdana, sans-serif", "label": "Verdana (Italic)" },
-            { "value": "Tahoma, sans-serif", "label": "Tahoma (Italic)" },
-            { "value": "Trebuchet MS, sans-serif", "label": "Trebuchet MS (Italic)" },
-            { "value": "Impact, sans-serif", "label": "Impact (Italic)" },
-            { "value": "Courier New, monospace", "label": "Courier New (Italic)" },
-            { "value": "Lucida Console, monospace", "label": "Lucida Console (Italic)" },
-            { "value": "Comic Sans MS, cursive", "label": "Comic Sans MS (Italic)" },
-            { "value": "Brush Script MT, cursive", "label": "Brush Script MT (Italic)" },
-            { "value": "Lucida Handwriting, cursive", "label": "Lucida Handwriting" },
-            { "value": "Papyrus, fantasy", "label": "Papyrus" },
-            { "value": "Chalkduster, fantasy", "label": "Chalkduster" },
-            { "value": "Marker Felt, fantasy", "label": "Marker Felt" }
+            {
+              "value": "inherit",
+              "label": "Same as Main Font"
+            },
+            {
+              "value": "Georgia, serif",
+              "label": "Georgia (Italic)"
+            },
+            {
+              "value": "Times New Roman, serif",
+              "label": "Times New Roman (Italic)"
+            },
+            {
+              "value": "Palatino, serif",
+              "label": "Palatino (Italic)"
+            },
+            {
+              "value": "Garamond, serif",
+              "label": "Garamond (Italic)"
+            },
+            {
+              "value": "Bookman, serif",
+              "label": "Bookman (Italic)"
+            },
+            {
+              "value": "Arial, sans-serif",
+              "label": "Arial (Italic)"
+            },
+            {
+              "value": "Helvetica, sans-serif",
+              "label": "Helvetica (Italic)"
+            },
+            {
+              "value": "Verdana, sans-serif",
+              "label": "Verdana (Italic)"
+            },
+            {
+              "value": "Tahoma, sans-serif",
+              "label": "Tahoma (Italic)"
+            },
+            {
+              "value": "Trebuchet MS, sans-serif",
+              "label": "Trebuchet MS (Italic)"
+            },
+            {
+              "value": "Impact, sans-serif",
+              "label": "Impact (Italic)"
+            },
+            {
+              "value": "Courier New, monospace",
+              "label": "Courier New (Italic)"
+            },
+            {
+              "value": "Lucida Console, monospace",
+              "label": "Lucida Console (Italic)"
+            },
+            {
+              "value": "Comic Sans MS, cursive",
+              "label": "Comic Sans MS (Italic)"
+            },
+            {
+              "value": "Brush Script MT, cursive",
+              "label": "Brush Script MT (Italic)"
+            },
+            {
+              "value": "Lucida Handwriting, cursive",
+              "label": "Lucida Handwriting"
+            },
+            {
+              "value": "Papyrus, fantasy",
+              "label": "Papyrus"
+            },
+            {
+              "value": "Chalkduster, fantasy",
+              "label": "Chalkduster"
+            },
+            {
+              "value": "Marker Felt, fantasy",
+              "label": "Marker Felt"
+            }
           ]
         },
         {
@@ -4506,73 +4455,6 @@
       ]
     },
     {
-      "type": "rating_summary",
-      "name": "Rating Summary",
-      "settings": [
-        {
-          "type": "range",
-          "id": "rating",
-          "label": "Rating",
-          "min": 1,
-          "max": 5,
-          "step": 0.1,
-          "default": 4.9
-        },
-        {
-          "type": "text",
-          "id": "review_count",
-          "label": "Review Count",
-          "default": "12,000"
-        },
-        {
-          "type": "range",
-          "id": "stars_size",
-          "label": "Stars Size",
-          "min": 12,
-          "max": 32,
-          "step": 2,
-          "unit": "px",
-          "default": 20
-        },
-        {
-          "type": "range",
-          "id": "rating_text_size",
-          "label": "Rating Text Size",
-          "min": 12,
-          "max": 24,
-          "step": 1,
-          "unit": "px",
-          "default": 14
-        },
-        {
-          "type": "color",
-          "id": "star_color",
-          "label": "Star Color",
-          "default": "#FFB100"
-        },
-        {
-          "type": "range",
-          "id": "top_padding",
-          "label": "Top Padding",
-          "min": 0,
-          "max": 80,
-          "step": 2,
-          "unit": "px",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "bottom_padding",
-          "label": "Bottom Padding",
-          "min": 0,
-          "max": 80,
-          "step": 2,
-          "unit": "px",
-          "default": 0
-        }
-      ]
-    },
-    {
       "type": "text",
       "name": "Text",
       "settings": [
@@ -4619,7 +4501,7 @@
           "type": "header",
           "content": "Accent Color Text",
           "info": "Use accent color to specific words or phrases in your text. Use the this sequence of symbols (--) around text that you would like to look as Accent Text. e.g. (-Accent Text-)"
-          },
+        },
         {
           "type": "color",
           "id": "accent_text_color",
@@ -4662,7 +4544,7 @@
           "type": "inline_richtext",
           "id": "button_text",
           "label": "Button Text",
-          "default": "Check Availability ➔"
+          "default": "Check Availability \u2794"
         },
         {
           "type": "url",
@@ -4674,8 +4556,14 @@
           "id": "button_width",
           "label": "Button Width",
           "options": [
-            { "value": "normal", "label": "Normal" },
-            { "value": "full", "label": "Full Width" }
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "full",
+              "label": "Full Width"
+            }
           ],
           "default": "full"
         },
@@ -4732,9 +4620,18 @@
           "id": "button_alignment",
           "label": "Button Alignment",
           "options": [
-            { "value": "left", "label": "Left" },
-            { "value": "center", "label": "Center" },
-            { "value": "right", "label": "Right" }
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "center"
         },
@@ -5254,245 +5151,6 @@
       ]
     },
     {
-      "type": "customer_review",
-      "name": "Customer Review",
-      "settings": [
-        {
-          "type": "header",
-          "content": "Customer Information"
-        },
-        {
-          "type": "image_picker",
-          "id": "customer_avatar",
-          "label": "Customer Avatar"
-        },
-        {
-          "type": "text",
-          "id": "customer_name",
-          "label": "Customer Name",
-          "default": "Charlotte H."
-        },
-        {
-          "type": "range",
-          "id": "customer_name_size",
-          "label": "Customer Name Size",
-          "min": 12,
-          "max": 24,
-          "step": 1,
-          "unit": "px",
-          "default": 16
-        },
-        {
-          "type": "color",
-          "id": "customer_name_color",
-          "label": "Customer Name Color",
-          "default": "#111827"
-        },
-        {
-          "type": "header",
-          "content": "Verified Badge"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_verified",
-          "label": "Show Verified Badge",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "verified_text",
-          "label": "Verified Text",
-          "default": "Verified Review | Rating:"
-        },
-        {
-          "type": "color",
-          "id": "verified_text_color",
-          "label": "Verified Text Color",
-          "default": "#6b7280"
-        },
-        {
-          "type": "color",
-          "id": "verified_icon_color",
-          "label": "Verified Icon Color",
-          "default": "#10b981"
-        },
-        {
-          "type": "header",
-          "content": "Rating"
-        },
-        {
-          "type": "range",
-          "id": "rating",
-          "label": "Rating",
-          "min": 1,
-          "max": 5,
-          "step": 0.1,
-          "default": 5
-        },
-        {
-          "type": "range",
-          "id": "stars_size",
-          "label": "Stars Size",
-          "min": 12,
-          "max": 32,
-          "step": 2,
-          "unit": "px",
-          "default": 20
-        },
-        {
-          "type": "color",
-          "id": "star_color",
-          "label": "Star Color",
-          "default": "#fbbf24"
-        },
-        {
-          "type": "color",
-          "id": "star_empty_color",
-          "label": "Empty Star Color",
-          "default": "#d1d5db"
-        },
-        {
-          "type": "range",
-          "id": "rating_text_size",
-          "label": "Rating Text Size",
-          "min": 10,
-          "max": 18,
-          "step": 1,
-          "unit": "px",
-          "default": 14
-        },
-        {
-          "type": "color",
-          "id": "rating_text_color",
-          "label": "Rating Text Color",
-          "default": "#6b7280"
-        },
-        {
-          "type": "header",
-          "content": "Review Content"
-        },
-        {
-          "type": "text",
-          "id": "review_title",
-          "label": "Review Title",
-          "default": "I didn't think this would work.. But it did!"
-        },
-        {
-          "type": "range",
-          "id": "review_title_size",
-          "label": "Review Title Size",
-          "min": 14,
-          "max": 28,
-          "step": 1,
-          "unit": "px",
-          "default": 20
-        },
-        {
-          "type": "color",
-          "id": "review_title_color",
-          "label": "Review Title Color",
-          "default": "#111827"
-        },
-        {
-          "type": "richtext",
-          "id": "review_text",
-          "label": "Review Text",
-          "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>"
-        },
-        {
-          "type": "range",
-          "id": "review_text_size",
-          "label": "Review Text Size",
-          "min": 12,
-          "max": 20,
-          "step": 1,
-          "unit": "px",
-          "default": 16
-        },
-        {
-          "type": "color",
-          "id": "review_text_color",
-          "label": "Review Text Color",
-          "default": "#374151"
-        },
-        {
-          "type": "header",
-          "content": "Block Styling"
-        },
-        {
-          "type": "select",
-          "id": "review_size",
-          "label": "Review Size",
-          "options": [
-            { "value": "small", "label": "Small" },
-            { "value": "medium", "label": "Medium" },
-            { "value": "large", "label": "Large" }
-          ],
-          "default": "medium"
-        },
-        {
-          "type": "range",
-          "id": "border_radius",
-          "label": "Border Radius",
-          "min": 0,
-          "max": 40,
-          "step": 1,
-          "unit": "px",
-          "default": 0
-        },
-        {
-          "type": "color",
-          "id": "background_color",
-          "label": "Background Color",
-          "default": "#ffffff"
-        },
-        {
-          "type": "color",
-          "id": "border_color",
-          "label": "Border Color",
-          "default": "#e5e7eb"
-        },
-        {
-          "type": "color",
-          "id": "shadow_color",
-          "label": "Shadow Color",
-          "default": "rgba(0, 0, 0, 0.1)"
-        },
-        {
-          "type": "color",
-          "id": "avatar_background_color",
-          "label": "Avatar Background Color",
-          "default": "#f3f4f6"
-        },
-        {
-          "type": "color",
-          "id": "avatar_icon_color",
-          "label": "Avatar Icon Color",
-          "default": "#9ca3af"
-        },
-        {
-          "type": "range",
-          "id": "top_padding",
-          "label": "Top Padding",
-          "min": 0,
-          "max": 80,
-          "step": 4,
-          "unit": "px",
-          "default": 0
-        },
-        {
-          "type": "range",
-          "id": "bottom_padding",
-          "label": "Bottom Padding",
-          "min": 0,
-          "max": 80,
-          "step": 4,
-          "unit": "px",
-          "default": 0
-        }
-      ]
-    },
-    {
       "type": "bullet_points",
       "name": "Bullet Points List",
       "settings": [
@@ -5511,8 +5169,14 @@
           "id": "icon",
           "label": "Icon",
           "options": [
-            { "value": "arrow", "label": "Arrow" },
-            { "value": "cross", "label": "Cross" }
+            {
+              "value": "arrow",
+              "label": "Arrow"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
           ],
           "default": "arrow"
         },
@@ -5527,8 +5191,14 @@
           "id": "icon_2",
           "label": "Icon",
           "options": [
-            { "value": "arrow", "label": "Arrow" },
-            { "value": "cross", "label": "Cross" }
+            {
+              "value": "arrow",
+              "label": "Arrow"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
           ],
           "default": "arrow"
         },
@@ -5543,8 +5213,14 @@
           "id": "icon_3",
           "label": "Icon",
           "options": [
-            { "value": "arrow", "label": "Arrow" },
-            { "value": "cross", "label": "Cross" }
+            {
+              "value": "arrow",
+              "label": "Arrow"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
           ],
           "default": "arrow"
         },
@@ -5559,8 +5235,14 @@
           "id": "icon_4",
           "label": "Icon",
           "options": [
-            { "value": "arrow", "label": "Arrow" },
-            { "value": "cross", "label": "Cross" }
+            {
+              "value": "arrow",
+              "label": "Arrow"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
           ],
           "default": "arrow"
         },
@@ -5574,8 +5256,14 @@
           "id": "icon_5",
           "label": "Icon",
           "options": [
-            { "value": "arrow", "label": "Arrow" },
-            { "value": "cross", "label": "Cross" }
+            {
+              "value": "arrow",
+              "label": "Arrow"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
           ],
           "default": "arrow"
         },
@@ -5589,8 +5277,14 @@
           "id": "icon_6",
           "label": "Icon",
           "options": [
-            { "value": "arrow", "label": "Arrow" },
-            { "value": "cross", "label": "Cross" }
+            {
+              "value": "arrow",
+              "label": "Arrow"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
           ],
           "default": "arrow"
         },
@@ -5603,9 +5297,18 @@
           "id": "list_size",
           "label": "List Size",
           "options": [
-            { "value": "small", "label": "Small" },
-            { "value": "medium", "label": "Medium" },
-            { "value": "large", "label": "Large" }
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
           ],
           "default": "small"
         },
@@ -5688,18 +5391,6 @@
         {
           "type": "header",
           "content": "Rating Settings"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_rating",
-          "label": "Show Rating",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "review_count",
-          "label": "Review Count",
-          "default": "1,524"
         },
         {
           "type": "header",
@@ -5827,10 +5518,22 @@
           "id": "border_style",
           "label": "Border Style",
           "options": [
-            { "value": "solid", "label": "Solid" },
-            { "value": "dashed", "label": "Dashed" },
-            { "value": "dotted", "label": "Dotted" },
-            { "value": "double", "label": "Double" }
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "double",
+              "label": "Double"
+            }
           ],
           "default": "dotted"
         },
@@ -5935,8 +5638,14 @@
           "id": "image_position",
           "label": "Image Position",
           "options": [
-            { "value": "left", "label": "Left" },
-            { "value": "right", "label": "Right" }
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "left"
         },
@@ -6013,10 +5722,22 @@
           "id": "title_weight",
           "label": "Title Font Weight",
           "options": [
-            { "value": "400", "label": "Normal" },
-            { "value": "600", "label": "Semi Bold" },
-            { "value": "700", "label": "Bold" },
-            { "value": "800", "label": "Extra Bold" }
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "600",
+              "label": "Semi Bold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra Bold"
+            }
           ],
           "default": "700"
         },
@@ -6050,9 +5771,18 @@
           "id": "text_alignment",
           "label": "Text Alignment",
           "options": [
-            { "value": "left", "label": "Left" },
-            { "value": "center", "label": "Center" },
-            { "value": "right", "label": "Right" }
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "left"
         },
@@ -6737,7 +6467,7 @@
           "type": "richtext",
           "id": "footer_text",
           "label": "Footer Text",
-          "default": "<p>© 2025 Your Company Name. All rights reserved.</p>"
+          "default": "<p>\u00a9 2025 Your Company Name. All rights reserved.</p>"
         },
         {
           "type": "header",
@@ -6806,9 +6536,18 @@
           "id": "footer_text_align",
           "label": "Text Alignment",
           "options": [
-            { "value": "left", "label": "Left" },
-            { "value": "center", "label": "Center" },
-            { "value": "right", "label": "Right" }
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "center"
         }
@@ -6830,9 +6569,6 @@
         },
         {
           "type": "author"
-        },
-        {
-          "type": "rating_summary"
         },
         {
           "type": "text"
@@ -6867,13 +6603,7 @@
           "type": "author"
         },
         {
-          "type": "rating_summary"
-        },
-        {
           "type": "text"
-        },
-        {
-          "type": "customer_review"
         },
         {
           "type": "bullet_points"
@@ -6897,9 +6627,6 @@
         },
         {
           "type": "author"
-        },
-        {
-          "type": "rating_summary"
         },
         {
           "type": "text"
@@ -6934,9 +6661,6 @@
           "type": "author"
         },
         {
-          "type": "rating_summary"
-        },
-        {
           "type": "text"
         },
         {
@@ -6952,4 +6676,6 @@
     }
   ]
 }
+
+
 {% endschema %}

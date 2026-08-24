@@ -291,7 +291,6 @@
             "info": "在購物車導覽匣沒有商品時顯示。"
           }
         }
-
       }
     },
     "collection_cards": {
@@ -761,10 +760,6 @@
         },
         "show_vendor": {
           "label": "顯示廠商"
-        },
-        "show_rating": {
-          "label": "顯示產品評等",
-          "info": "新增產品評等應用程式，即可顯示評等。[瞭解詳情](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#featured-collection-show-product-rating)"
         },
         "enable_quick_buy": {
           "label": "啟用「快速新增」按鈕",
@@ -1538,10 +1533,6 @@
         "header__3": {
           "content": "產品卡"
         },
-        "show_rating": {
-          "label": "顯示產品評等",
-          "info": "新增產品評等應用程式，即可顯示評等。[瞭解詳情](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-grid-section-settings)"
-        },
         "columns_desktop": {
           "label": "電腦版的欄數"
         },
@@ -2183,10 +2174,6 @@
         },
         "article_show_author": {
           "label": "顯示作者"
-        },
-        "show_rating": {
-          "label": "顯示產品評等",
-          "info": "新增產品評等應用程式，即可顯示評等。[瞭解詳情](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#search-results-section-settings)"
         },
         "columns_desktop": {
           "label": "電腦版的欄數"
@@ -3249,10 +3236,6 @@
         },
         "show_vendor": {
           "label": "顯示廠商"
-        },
-        "show_rating": {
-          "label": "顯示商品評等",
-          "info": "新增商品評等應用程式，即可顯示評等。[瞭解詳情](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-recommendations-section-settings)"
         },
         "header_mobile": {
           "content": "行動版版面配置"

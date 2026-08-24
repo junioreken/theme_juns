@@ -72,7 +72,6 @@
           "content": "書式設定オプション",
           "content__2": "色"
         },
-
         "colors": {
           "label__1": "コンテナの色",
           "label__2": "バーの背景色",
@@ -394,7 +393,6 @@
             "info": "カートドロワーが空の場合に表示されます。"
           }
         }
-
       }
     },
     "collection_cards": {
@@ -864,10 +862,6 @@
         },
         "show_vendor": {
           "label": "販売元を表示する"
-        },
-        "show_rating": {
-          "label": "商品の評価を表示",
-          "info": "評価を表示するには、商品評価アプリを追加します。[詳しくはこちら](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#featured-collection-show-product-rating)"
         },
         "enable_quick_buy": {
           "label": "「クイック追加」ボタンを有効にする",
@@ -1641,10 +1635,6 @@
         "header__3": {
           "content": "商品カード"
         },
-        "show_rating": {
-          "label": "商品の評価を表示",
-          "info": "評価を表示するには、商品評価アプリを追加します。[詳しくはこちら](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-grid-section-settings)"
-        },
         "columns_desktop": {
           "label": "デスクトップの列数"
         },
@@ -2286,10 +2276,6 @@
         },
         "article_show_author": {
           "label": "執筆者を表示する"
-        },
-        "show_rating": {
-          "label": "商品の評価を表示",
-          "info": "評価を表示するには、商品評価アプリを追加します。[詳しくはこちら](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#search-results-section-settings)"
         },
         "columns_desktop": {
           "label": "デスクトップの列数"
@@ -3352,10 +3338,6 @@
         },
         "show_vendor": {
           "label": "販売元を表示"
-        },
-        "show_rating": {
-          "label": "商品の評価を表示",
-          "info": "評価を表示するには、商品評価アプリを追加します。[詳しくはこちら](https://help.shopify.com/manual/online-store/themes/theme-structure/page-types#product-recommendations-section-settings)"
         },
         "header_mobile": {
           "content": "モバイルのレイアウト"

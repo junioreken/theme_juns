@@ -624,6 +624,13 @@
       "menu_groups": "Acheter par groupe",
       "help": "Aide",
       "contact": "Contact"
+    },
+    "home": {
+      "previous_campaign": "Campagne précédente",
+      "next_campaign": "Campagne suivante",
+      "campaign_status": "Campagne {{ current }} sur {{ total }}",
+      "women": "FEMMES",
+      "men": "HOMMES"
     }
   },
   "video_banner": {

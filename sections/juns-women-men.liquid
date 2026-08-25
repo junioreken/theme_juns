@@ -1,0 +1,172 @@
+{{ 'juns-home.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="{{ 'juns-home.js' | asset_url }}" defer="defer"></script>
+
+<juns-women-men class="juns-women-men">
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'entry' and block.settings.enabled -%}
+      {%- liquid
+        assign image_desktop = block.settings.image_desktop
+        assign image_mobile = block.settings.image_mobile
+        assign video = block.settings.video
+        if image_desktop == blank and image_mobile != blank
+          assign image_desktop = image_mobile
+        endif
+        if image_mobile == blank and image_desktop != blank
+          assign image_mobile = image_desktop
+        endif
+        assign poster = image_desktop
+        if poster == blank and video != blank
+          assign poster = video.preview_image
+        endif
+        if block.settings.label != blank
+          assign label = block.settings.label
+        elsif forloop.first
+          assign label = 'juns.home.women' | t
+        else
+          assign label = 'juns.home.men' | t
+        endif
+        assign alt = poster.alt | default: label
+        assign entry_tag = 'div'
+        if block.settings.link != blank
+          assign entry_tag = 'a'
+        endif
+      -%}
+      <{{ entry_tag }}
+        class="juns-entry"
+        {% if block.settings.link != blank %}
+          href="{{ block.settings.link }}"
+        {% endif %}
+        data-juns-entry
+        {{ block.shopify_attributes }}
+      >
+        <div class="juns-entry__media" data-juns-media>
+          {%- if image_desktop != blank or poster != blank -%}
+            {%- if image_mobile != blank and image_mobile != image_desktop -%}
+              <div class="juns-entry__picture juns-entry__picture--mobile">
+                {{
+                  image_mobile
+                  | image_url: width: 1500
+                  | image_tag:
+                    widths: '375, 550, 750, 1100, 1500',
+                    sizes: '(min-width: 750px) 50vw, 100vw',
+                    loading: 'lazy',
+                    decoding: 'async',
+                    class: 'juns-media-editorial',
+                    alt: alt
+                }}
+              </div>
+            {%- endif -%}
+            {%- assign desktop_image = image_desktop | default: poster -%}
+            {%- if desktop_image != blank -%}
+              <div class="juns-entry__picture juns-entry__picture--desktop">
+                {{
+                  desktop_image
+                  | image_url: width: 2400
+                  | image_tag:
+                    widths: '750, 1100, 1500, 1780, 2000, 2400',
+                    sizes: '(min-width: 750px) 50vw, 100vw',
+                    loading: 'lazy',
+                    decoding: 'async',
+                    class: 'juns-media-editorial',
+                    alt: alt
+                }}
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            {{ 'collection-apparel-1' | placeholder_svg_tag: 'juns-campaign__placeholder' }}
+          {%- endif -%}
+
+          {%- if video != blank -%}
+            <template data-juns-video>
+              {{
+                video
+                | video_tag:
+                  image_size: '1500x',
+                  autoplay: false,
+                  loop: true,
+                  muted: true,
+                  controls: false,
+                  playsinline: true,
+                  preload: 'none',
+                  class: 'juns-media-editorial juns-entry__video juns-entry__video--desktop'
+              }}
+            </template>
+          {%- endif -%}
+        </div>
+        <span class="juns-entry__label juns-text-ui">{{ label | escape }}</span>
+      </{{ entry_tag }}>
+    {%- endif -%}
+  {%- endfor -%}
+</juns-women-men>
+
+{% schema %}
+{
+  "name": "WOMEN / MEN",
+  "tag": "section",
+  "class": "juns-section-women-men",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "type": "entry",
+      "name": "Entry",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Enable",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "WOMEN"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WOMEN / MEN",
+      "blocks": [
+        {
+          "type": "entry",
+          "settings": {
+            "label": "WOMEN"
+          }
+        },
+        {
+          "type": "entry",
+          "settings": {
+            "label": "MEN"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

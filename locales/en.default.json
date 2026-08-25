@@ -20,6 +20,13 @@
       "menu_groups": "Shop by group",
       "help": "Help",
       "contact": "Contact"
+    },
+    "home": {
+      "previous_campaign": "Previous campaign",
+      "next_campaign": "Next campaign",
+      "campaign_status": "Campaign {{ current }} of {{ total }}",
+      "women": "WOMEN",
+      "men": "MEN"
     }
   },
   "lumintheme": {

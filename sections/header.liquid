@@ -149,9 +149,9 @@
   {% endfor %}
 
 {% if section.settings.sticky_header_type != 'none' %}
-<sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}" class="header-wrapper juns-header{% if section.settings.juns_editorial_nav %} juns-header--editorial{% endif %} color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}">
+<sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}" class="header-wrapper juns-header{% if section.settings.juns_editorial_nav %} juns-header--editorial{% endif %} color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if template == 'index' and section.settings.enable_transparent-header %} transparent-header{% endif %}">
 {% else %}
-<div class="header-wrapper juns-header{% if section.settings.juns_editorial_nav %} juns-header--editorial{% endif %} color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}">
+<div class="header-wrapper juns-header{% if section.settings.juns_editorial_nav %} juns-header--editorial{% endif %} color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if template == 'index' and section.settings.enable_transparent-header %} transparent-header{% endif %}">
 {% endif %}
   {%- liquid
     assign social_links = false
@@ -449,7 +449,7 @@
       this.currentScrollTop = 0;
       this.preventReveal = false;
       this.predictiveSearch = this.querySelector('predictive-search');
-      this.isTransparent = document.querySelector('.header-wrapper').classList.contains('transparent-header');
+      this.isTransparent = this.classList.contains('transparent-header');
 
       this.setHeaderHeight();
 
@@ -469,7 +469,8 @@
     }
 
     setHeaderHeight() {
-      document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+      const visualHeight = this.offsetHeight || this.header?.offsetHeight || 0;
+      document.documentElement.style.setProperty('--header-height', `${visualHeight}px`);
     }
 
     disconnectedCallback() {
@@ -483,7 +484,7 @@
         observer.disconnect();
       });
 
-      observer.observe(this.header);
+      observer.observe(this);
     }
 
     onScroll() {
@@ -495,7 +496,8 @@
         if (scrollTop > this.headerBounds.bottom) {
           this.header.classList.add('scrolled-past-header');
           this.header.classList.remove('transparent-header');
-          if (scrollTop > this.currentScrollTop) {
+          this.classList.remove('transparent-header');
+          if (!this.headerIsAlwaysSticky && scrollTop > this.currentScrollTop) {
             this.header.classList.add('shopify-section-header-hidden');
           } else {
             this.header.classList.remove('shopify-section-header-hidden');
@@ -503,8 +505,10 @@
         } else {
           this.header.classList.remove('scrolled-past-header', 'shopify-section-header-hidden');
           this.header.classList.add('transparent-header');
+          this.classList.add('transparent-header');
         }
         this.currentScrollTop = scrollTop;
+        this.setHeaderHeight();
         return;
       }
 
@@ -954,19 +958,8 @@ document.querySelectorAll('header-menu').forEach(headerMenu => {
     },
     {
       "type": "header",
-      "content": "JUN'S menu"
-    },
-    {
-      "type": "link_list",
-      "id": "menu_women",
-      "label": "WOMEN menu",
-      "info": "Optional. If empty, the primary menu’s first-level items become the groups."
-    },
-    {
-      "type": "link_list",
-      "id": "menu_men",
-      "label": "MEN menu",
-      "info": "Optional. Add more groups with Menu group blocks."
+      "content": "JUN'S menu",
+      "info": "The header menu’s first-level items become WOMEN/MEN groups. Add Menu group blocks if you need extra groups or campaign media."
     },
     {
       "type": "url",

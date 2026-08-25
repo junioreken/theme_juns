@@ -559,14 +559,16 @@ class HeaderDrawer extends MenuDrawer {
     super();
   }
 
+  getHeaderBottomPosition() {
+    const visualHeader = this.closest('.header-wrapper') || this.header;
+    return `${parseInt(visualHeader.getBoundingClientRect().bottom - this.borderOffset)}px`;
+  }
+
   openMenuDrawer(summaryElement) {
     this.header = this.header || document.querySelector('.section-header');
     this.borderOffset =
       this.borderOffset || this.closest('.header-wrapper').classList.contains('header-wrapper--border-bottom') ? 1 : 0;
-    document.documentElement.style.setProperty(
-      '--header-bottom-position',
-      `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`
-    );
+    document.documentElement.style.setProperty('--header-bottom-position', this.getHeaderBottomPosition());
     this.header.classList.add('menu-open');
 
     setTimeout(() => {
@@ -588,10 +590,7 @@ class HeaderDrawer extends MenuDrawer {
 
   onResize = () => {
     this.header &&
-      document.documentElement.style.setProperty(
-        '--header-bottom-position',
-        `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`
-      );
+      document.documentElement.style.setProperty('--header-bottom-position', this.getHeaderBottomPosition());
     document.documentElement.style.setProperty('--viewport-height', `${window.innerHeight}px`);
   };
 }

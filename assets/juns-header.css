@@ -29,7 +29,9 @@
   max-width: var(--juns-header-logo-width);
 }
 
-.juns-header .header__heading-logo-wrapper.mobile {
+.juns-header .header__heading-logo-wrapper.mobile,
+.juns-header.header-wrapper:hover .header__heading-logo-wrapper.mobile,
+.scrolled-past-header .juns-header .header__heading-logo-wrapper.mobile {
   display: none !important;
 }
 
@@ -47,6 +49,13 @@
   padding-right: 0;
   gap: 0;
   align-items: center;
+}
+
+.juns-header .header__icon,
+.juns-header .header__icon.link,
+.juns-header .juns-menu-trigger,
+.juns-header .juns-menu-trigger__label {
+  color: rgb(var(--juns-color-text)) !important;
 }
 
 .juns-header .header__icon,
@@ -89,6 +98,13 @@
   letter-spacing: var(--juns-letter-spacing-ui);
   text-transform: uppercase;
   font-weight: var(--juns-font-weight-light);
+}
+
+@media screen and (min-width: 990px) {
+  .juns-header .header__icon--menu {
+    width: auto;
+    min-width: var(--juns-touch-target);
+  }
 }
 
 .juns-header .juns-menu-trigger__icon svg,
@@ -167,10 +183,12 @@
   background: transparent;
 }
 
+.juns-header.header-wrapper:not(.transparent-header),
 .scrolled-past-header .juns-header.header-wrapper,
 .section-header.menu-open .juns-header.header-wrapper,
-.section-header.scrolled-past-header .juns-header.header-wrapper {
-  background: rgb(var(--juns-color-bg));
+.section-header.scrolled-past-header .juns-header.header-wrapper,
+.scrolled-past-header.juns-header.header-wrapper {
+  background: rgb(var(--juns-color-bg)) !important;
 }
 
 .scrolled-past-header .juns-header .header {
@@ -196,6 +214,7 @@
   transform: none;
   opacity: 0;
   visibility: hidden;
+  height: calc(var(--viewport-height, 100dvh) - var(--header-bottom-position, 100%));
 }
 
 .js .juns-header details[open] > .menu-drawer {
@@ -312,6 +331,12 @@
   text-decoration: none;
 }
 
+.juns-nav__utility-link {
+  min-height: var(--juns-touch-target);
+  display: inline-flex;
+  align-items: center;
+}
+
 .juns-nav__link:hover,
 .juns-nav__column-title:hover,
 .juns-nav__utility-link:hover {
@@ -352,6 +377,14 @@
   text-transform: uppercase;
   font-weight: var(--juns-font-weight-light);
   color: rgb(var(--juns-color-text));
+}
+
+@media screen and (min-width: 990px) {
+  .juns-header .juns-nav__localization.menu-drawer__localization {
+    display: flex;
+    align-items: center;
+    gap: var(--juns-space-md);
+  }
 }
 
 .juns-header .menu-drawer__menu-item,

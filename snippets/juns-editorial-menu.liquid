@@ -1,6 +1,6 @@
 {% doc %}
   Renders JUN'S editorial navigation groups from Shopify menus.
-  Dedicated WOMEN/MEN menus and nav_group blocks take priority over the primary menu.
+  Menu group blocks take priority over the primary menu’s first-level items.
 
   @param {object} section - Header section
 
@@ -10,9 +10,6 @@
 
 {%- liquid
   assign use_dedicated_groups = false
-  if section.settings.menu_women != blank or section.settings.menu_men != blank
-    assign use_dedicated_groups = true
-  endif
   for block in section.blocks
     if block.type == 'nav_group' and block.settings.menu != blank
       assign use_dedicated_groups = true
@@ -26,42 +23,6 @@
   <div class="juns-nav__chrome">
     <div class="juns-nav__tabs" role="tablist" aria-label="{{ 'juns.header.menu_groups' | t }}">
       {%- if use_dedicated_groups -%}
-        {%- if section.settings.menu_women != blank -%}
-          {%- liquid
-            assign women_id = 'JunsNav-women'
-            assign women_selected = first_selected
-            assign first_selected = false
-          -%}
-          <button
-            class="juns-nav-tab juns-text-nav"
-            id="{{ women_id }}-tab"
-            type="button"
-            role="tab"
-            aria-selected="{% if women_selected %}true{% else %}false{% endif %}"
-            aria-controls="{{ women_id }}"
-            tabindex="{% if women_selected %}0{% else %}-1{% endif %}"
-          >
-            {{ section.settings.menu_women.title | escape }}
-          </button>
-        {%- endif -%}
-        {%- if section.settings.menu_men != blank -%}
-          {%- liquid
-            assign men_id = 'JunsNav-men'
-            assign men_selected = first_selected
-            assign first_selected = false
-          -%}
-          <button
-            class="juns-nav-tab juns-text-nav"
-            id="{{ men_id }}-tab"
-            type="button"
-            role="tab"
-            aria-selected="{% if men_selected %}true{% else %}false{% endif %}"
-            aria-controls="{{ men_id }}"
-            tabindex="{% if men_selected %}0{% else %}-1{% endif %}"
-          >
-            {{ section.settings.menu_men.title | escape }}
-          </button>
-        {%- endif -%}
         {%- for block in section.blocks -%}
           {%- if block.type == 'nav_group' and block.settings.menu != blank -%}
             {%- liquid
@@ -117,32 +78,6 @@
       assign first_selected = true
     -%}
     {%- if use_dedicated_groups -%}
-      {%- if section.settings.menu_women != blank -%}
-        {%- liquid
-          assign women_selected = first_selected
-          assign first_selected = false
-        -%}
-        {% render 'juns-nav-panel',
-          section: section,
-          group_title: section.settings.menu_women.title,
-          panel_id: 'JunsNav-women',
-          selected: women_selected,
-          links: section.settings.menu_women.links
-        %}
-      {%- endif -%}
-      {%- if section.settings.menu_men != blank -%}
-        {%- liquid
-          assign men_selected = first_selected
-          assign first_selected = false
-        -%}
-        {% render 'juns-nav-panel',
-          section: section,
-          group_title: section.settings.menu_men.title,
-          panel_id: 'JunsNav-men',
-          selected: men_selected,
-          links: section.settings.menu_men.links
-        %}
-      {%- endif -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'nav_group' and block.settings.menu != blank -%}
           {%- liquid

@@ -1,0 +1,42 @@
+{% doc %}
+  Renders one JUN'S navigation preview tile.
+
+  @param {object} [image] - Preview image
+  @param {object} [mobile_image] - Optional phone image
+  @param {object} [video] - Preview video
+  @param {string} [url] - Optional destination
+  @param {string} [label] - Optional caption
+{% enddoc %}
+
+{%- if image != blank or video != blank -%}
+  <li class="juns-nav__thumb">
+    {%- if url != blank -%}
+      <a class="juns-nav__thumb-link" href="{{ url }}">
+    {%- else -%}
+      <div class="juns-nav__thumb-link">
+    {%- endif -%}
+      <div class="juns-nav__thumb-media">
+        {%- if video != blank -%}
+          {{ video | video_tag: image_size: '400x', autoplay: true, loop: true, muted: true, controls: false, class: 'juns-media-editorial' }}
+        {%- elsif mobile_image != blank -%}
+          <picture>
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ mobile_image | image_url: width: 480 }}"
+            >
+            {{ image | image_url: width: 480 | image_tag: loading: 'lazy', class: 'juns-media-editorial', widths: '160, 240, 320, 480', sizes: '(min-width: 990px) 8vw, 28vw' }}
+          </picture>
+        {%- else -%}
+          {{ image | image_url: width: 480 | image_tag: loading: 'lazy', class: 'juns-media-editorial', widths: '160, 240, 320, 480', sizes: '(min-width: 990px) 8vw, 28vw' }}
+        {%- endif -%}
+      </div>
+      {%- if label != blank -%}
+        <p class="juns-nav__thumb-label juns-text-ui">{{ label | strip_html | escape }}</p>
+      {%- endif -%}
+    {%- if url != blank -%}
+      </a>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+  </li>
+{%- endif -%}

@@ -1,72 +1,115 @@
 {% doc %}
-  Renders optional campaign media for a JUN'S navigation group.
-  Matches existing menu_image blocks by title when dedicated media is not passed.
+  Renders campaign preview tiles for a JUN'S navigation group.
+  Uses dedicated group media, then Menu campaign blocks, then matching menu_image slots.
 
   @param {object} section - Header section
   @param {string} group_title - Navigation group title used to match campaign blocks
   @param {object} [campaign_image] - Optional campaign image
+  @param {object} [campaign_mobile_image] - Optional phone image
   @param {object} [campaign_video] - Optional campaign video
   @param {string} [campaign_url] - Optional campaign destination
   @param {string} [campaign_label] - Optional campaign label
 {% enddoc %}
 
 {%- liquid
-  assign campaign_image = campaign_image
-  assign campaign_video = campaign_video
-  assign campaign_url = campaign_url
-  assign campaign_label = campaign_label
+  assign used_campaign_blocks = false
   assign group_key = group_title | downcase | strip
   if group_key == 'women' or group_key == 'woman'
     assign group_key = 'woman'
   elsif group_key == 'men' or group_key == 'man'
     assign group_key = 'man'
   endif
-
-  if campaign_image == blank and campaign_video == blank
-    for block in section.blocks
-      if block.type == 'menu_image'
-        assign block_key = block.settings.menu_name | downcase | strip
-        if block_key == 'women' or block_key == 'woman'
-          assign block_key = 'woman'
-        elsif block_key == 'men' or block_key == 'man'
-          assign block_key = 'man'
-        endif
-        if block_key == group_key
-          if campaign_video == blank
-            assign campaign_video = block.settings.custom_video
-          endif
-          if campaign_image == blank
-            assign campaign_image = block.settings.custom_image
-          endif
-          if campaign_url == blank
-            assign campaign_url = block.settings.custom_image_link
-          endif
-          if campaign_label == blank
-            assign campaign_label = block.settings.custom_title | strip_html
-          endif
-        endif
-      endif
-    endfor
-  endif
 -%}
 
-{%- if campaign_image != blank or campaign_video != blank -%}
-  <div class="juns-nav__campaign">
-    {%- if campaign_url != blank -%}
-      <a class="juns-nav__campaign-link" href="{{ campaign_url }}">
-    {%- endif -%}
-      <div class="juns-nav__campaign-media">
-        {%- if campaign_video != blank -%}
-          {{ campaign_video | video_tag: image_size: '800x', autoplay: true, loop: true, muted: true, controls: false, class: 'juns-media-editorial' }}
-        {%- else -%}
-          {{ campaign_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'juns-media-editorial', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 22vw, 42vw' }}
+{%- capture thumbs_html -%}
+  {%- if campaign_image != blank or campaign_video != blank -%}
+    {% render 'juns-nav-thumb',
+      image: campaign_image,
+      mobile_image: campaign_mobile_image,
+      video: campaign_video,
+      url: campaign_url,
+      label: campaign_label
+    %}
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'juns_campaign' -%}
+      {%- unless block.settings.enabled == false -%}
+        {%- liquid
+          assign campaign_key = block.settings.group | downcase | strip
+          if campaign_key == 'women' or campaign_key == 'woman'
+            assign campaign_key = 'woman'
+          elsif campaign_key == 'men' or campaign_key == 'man'
+            assign campaign_key = 'man'
+          endif
+        -%}
+        {%- if campaign_key == blank or campaign_key == group_key -%}
+          {%- if block.settings.image != blank or block.settings.video != blank -%}
+            {%- assign used_campaign_blocks = true -%}
+            {% render 'juns-nav-thumb',
+              image: block.settings.image,
+              mobile_image: block.settings.image_mobile,
+              video: block.settings.video,
+              url: block.settings.link,
+              label: block.settings.label
+            %}
+          {%- endif -%}
         {%- endif -%}
-      </div>
-      {%- if campaign_label != blank -%}
-        <p class="juns-nav__campaign-label juns-text-ui">{{ campaign_label | escape }}</p>
-      {%- endif -%}
-    {%- if campaign_url != blank -%}
-      </a>
+      {%- endunless -%}
     {%- endif -%}
-  </div>
+  {%- endfor -%}
+
+  {%- if campaign_image == blank and campaign_video == blank and used_campaign_blocks == false -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'menu_image' -%}
+        {%- liquid
+          assign block_key = block.settings.menu_name | downcase | strip
+          if block_key == 'women' or block_key == 'woman'
+            assign block_key = 'woman'
+          elsif block_key == 'men' or block_key == 'man'
+            assign block_key = 'man'
+          endif
+        -%}
+        {%- if block_key == group_key -%}
+            {% render 'juns-nav-thumb',
+              image: block.settings.custom_image,
+              video: block.settings.custom_video,
+              url: block.settings.custom_image_link,
+              label: block.settings.custom_title
+            %}
+            {% render 'juns-nav-thumb',
+              image: block.settings.custom_image_2,
+              video: block.settings.custom_video_2,
+              url: block.settings.custom_image_link_2,
+              label: block.settings.custom_title_2
+            %}
+            {% render 'juns-nav-thumb',
+              image: block.settings.custom_image_3,
+              video: block.settings.custom_video_3,
+              url: block.settings.custom_image_link_3,
+              label: block.settings.custom_title_3
+            %}
+            {% render 'juns-nav-thumb',
+              image: block.settings.custom_image_4,
+              video: block.settings.custom_video_4,
+              url: block.settings.custom_image_link_4,
+              label: block.settings.custom_title_4
+            %}
+            {% render 'juns-nav-thumb',
+              image: block.settings.custom_image_5,
+              video: block.settings.custom_video_5,
+              url: block.settings.custom_image_link_5,
+              label: block.settings.custom_title_5
+            %}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- assign thumbs_html = thumbs_html | strip -%}
+{%- if thumbs_html != blank -%}
+  <ul class="juns-nav__previews list-unstyled" role="list">
+    {{ thumbs_html }}
+  </ul>
 {%- endif -%}

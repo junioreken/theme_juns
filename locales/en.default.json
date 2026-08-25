@@ -18,6 +18,9 @@
     },
     "header": {
       "menu_groups": "Shop by group",
+      "sections": "Sections",
+      "back": "Back",
+      "bag": "Bag [{{ count }}]",
       "help": "Help",
       "contact": "Contact"
     },
@@ -26,7 +29,15 @@
       "next_campaign": "Next campaign",
       "campaign_status": "Campaign {{ current }} of {{ total }}",
       "women": "WOMEN",
-      "men": "MEN"
+      "men": "MEN",
+      "details_title": "THE DETAILS",
+      "details_scroll": "SCROLL DOWN"
+    },
+    "footer": {
+      "newsletter": "Sign up for our newsletter",
+      "social": "Social",
+      "policies": "Policies",
+      "cookie_settings": "Cookie settings"
     }
   },
   "lumintheme": {

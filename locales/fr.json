@@ -622,6 +622,9 @@
     },
     "header": {
       "menu_groups": "Acheter par groupe",
+      "sections": "Sections",
+      "back": "Retour",
+      "bag": "Panier [{{ count }}]",
       "help": "Aide",
       "contact": "Contact"
     },
@@ -630,7 +633,15 @@
       "next_campaign": "Campagne suivante",
       "campaign_status": "Campagne {{ current }} sur {{ total }}",
       "women": "FEMMES",
-      "men": "HOMMES"
+      "men": "HOMMES",
+      "details_title": "THE DETAILS",
+      "details_scroll": "FAITES DÉFILER"
+    },
+    "footer": {
+      "newsletter": "Inscrivez-vous à notre newsletter",
+      "social": "Réseaux sociaux",
+      "policies": "Politiques",
+      "cookie_settings": "Paramètres des cookies"
     }
   },
   "video_banner": {

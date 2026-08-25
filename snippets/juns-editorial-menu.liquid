@@ -1,6 +1,7 @@
 {% doc %}
-  Renders JUN'S editorial navigation groups from Shopify menus.
-  Menu group blocks take priority over the primary menu’s first-level items.
+  Renders JUN'S editorial navigation from Shopify menus.
+  Nested first-level items become primary groups. Leaf items become utilities.
+  Optional Menu group blocks replace the header menu when present.
 
   @param {object} section - Header section
 
@@ -12,121 +13,140 @@
   assign use_dedicated_groups = false
   for block in section.blocks
     if block.type == 'nav_group' and block.settings.menu != blank
-      assign use_dedicated_groups = true
+      unless block.settings.enabled == false
+        assign use_dedicated_groups = true
+      endunless
     endif
   endfor
+
+  assign nested_primary_count = 0
+  if use_dedicated_groups == false and section.settings.menu != blank
+    for link in section.settings.menu.links
+      if link.links.size > 0
+        assign nested_primary_count = nested_primary_count | plus: 1
+      endif
+    endfor
+  endif
 
   assign first_selected = true
 -%}
 
-<juns-editorial-nav class="juns-nav">
-  <div class="juns-nav__chrome">
-    <div class="juns-nav__tabs" role="tablist" aria-label="{{ 'juns.header.menu_groups' | t }}">
+<juns-editorial-nav class="juns-nav" data-view="groups">
+  <div class="juns-nav__layout">
+    <div class="juns-nav__groups">
+      <button class="juns-nav__back" type="button" aria-label="{{ 'juns.header.back' | t }}">
+        <span class="svg-wrapper" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+        <span class="juns-nav__back-label">{{ 'juns.header.back' | t }}</span>
+      </button>
+
+      <div class="juns-nav__tabs" role="tablist" aria-label="{{ 'juns.header.menu_groups' | t }}">
+        {%- if use_dedicated_groups -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'nav_group' and block.settings.menu != blank -%}
+              {%- unless block.settings.enabled == false -%}
+                {%- liquid
+                  assign extra_id = 'JunsNav-' | append: block.id
+                  assign extra_title = block.settings.title | default: block.settings.menu.title
+                  assign extra_selected = first_selected
+                  assign first_selected = false
+                -%}
+                <button
+                  class="juns-nav-tab"
+                  id="{{ extra_id }}-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="{% if extra_selected %}true{% else %}false{% endif %}"
+                  aria-controls="{{ extra_id }}"
+                  tabindex="{% if extra_selected %}0{% else %}-1{% endif %}"
+                  {{ block.shopify_attributes }}
+                >
+                  {{ extra_title | escape }}
+                </button>
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif section.settings.menu != blank -%}
+          {%- for link in section.settings.menu.links -%}
+            {%- if nested_primary_count == 0 or link.links.size > 0 -%}
+              {%- liquid
+                assign link_id = 'JunsNav-' | append: link.handle
+                assign link_selected = first_selected
+                assign first_selected = false
+              -%}
+              <button
+                class="juns-nav-tab"
+                id="{{ link_id }}-tab"
+                type="button"
+                role="tab"
+                aria-selected="{% if link_selected %}true{% else %}false{% endif %}"
+                aria-controls="{{ link_id }}"
+                tabindex="{% if link_selected %}0{% else %}-1{% endif %}"
+              >
+                {{ link.title | escape }}
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="juns-nav__panels">
+      {%- liquid
+        assign first_selected = true
+      -%}
       {%- if use_dedicated_groups -%}
         {%- for block in section.blocks -%}
           {%- if block.type == 'nav_group' and block.settings.menu != blank -%}
-            {%- liquid
-              assign extra_id = 'JunsNav-' | append: block.id
-              assign extra_title = block.settings.title | default: block.settings.menu.title
-              assign extra_selected = first_selected
-              assign first_selected = false
-            -%}
-            <button
-              class="juns-nav-tab juns-text-nav"
-              id="{{ extra_id }}-tab"
-              type="button"
-              role="tab"
-              aria-selected="{% if extra_selected %}true{% else %}false{% endif %}"
-              aria-controls="{{ extra_id }}"
-              tabindex="{% if extra_selected %}0{% else %}-1{% endif %}"
-              {{ block.shopify_attributes }}
-            >
-              {{ extra_title | escape }}
-            </button>
+            {%- unless block.settings.enabled == false -%}
+              {%- liquid
+                assign extra_title = block.settings.title | default: block.settings.menu.title
+                assign extra_id = 'JunsNav-' | append: block.id
+                assign extra_selected = first_selected
+                assign first_selected = false
+              -%}
+              {% render 'juns-nav-panel',
+                section: section,
+                group_title: extra_title,
+                panel_id: extra_id,
+                selected: extra_selected,
+                links: block.settings.menu.links,
+                show_numbers: section.settings.juns_show_menu_numbers,
+                campaign_image: block.settings.campaign_image,
+                campaign_mobile_image: block.settings.campaign_image_mobile,
+                campaign_video: block.settings.campaign_video,
+                campaign_url: block.settings.campaign_link,
+                campaign_label: block.settings.campaign_label
+              %}
+            {%- endunless -%}
           {%- endif -%}
         {%- endfor -%}
       {%- elsif section.settings.menu != blank -%}
         {%- for link in section.settings.menu.links -%}
-          {%- liquid
-            assign link_id = 'JunsNav-' | append: link.handle
-            assign link_selected = first_selected
-            assign first_selected = false
-          -%}
-          <button
-            class="juns-nav-tab juns-text-nav"
-            id="{{ link_id }}-tab"
-            type="button"
-            role="tab"
-            aria-selected="{% if link_selected %}true{% else %}false{% endif %}"
-            aria-controls="{{ link_id }}"
-            tabindex="{% if link_selected %}0{% else %}-1{% endif %}"
-          >
-            {{ link.title | escape }}
-          </button>
+          {%- if nested_primary_count == 0 or link.links.size > 0 -%}
+            {%- liquid
+              assign link_id = 'JunsNav-' | append: link.handle
+              assign link_selected = first_selected
+              assign first_selected = false
+            -%}
+            {% render 'juns-nav-panel',
+              section: section,
+              group_title: link.title,
+              group_url: link.url,
+              panel_id: link_id,
+              selected: link_selected,
+              links: link.links,
+              show_numbers: section.settings.juns_show_menu_numbers
+            %}
+          {%- endif -%}
         {%- endfor -%}
       {%- endif -%}
     </div>
-    <button class="juns-nav-close" type="button" aria-label="{{ 'accessibility.close' | t }}">
-      <span class="svg-wrapper">
-        {{- 'icon-close.svg' | inline_asset_content -}}
-      </span>
-    </button>
-  </div>
-
-  <div class="juns-nav__panels">
-    {%- liquid
-      assign first_selected = true
-    -%}
-    {%- if use_dedicated_groups -%}
-      {%- for block in section.blocks -%}
-        {%- if block.type == 'nav_group' and block.settings.menu != blank -%}
-          {%- liquid
-            assign extra_title = block.settings.title | default: block.settings.menu.title
-            assign extra_id = 'JunsNav-' | append: block.id
-            assign extra_selected = first_selected
-            assign first_selected = false
-          -%}
-          {% render 'juns-nav-panel',
-            section: section,
-            group_title: extra_title,
-            panel_id: extra_id,
-            selected: extra_selected,
-            links: block.settings.menu.links,
-            campaign_image: block.settings.campaign_image,
-            campaign_video: block.settings.campaign_video,
-            campaign_url: block.settings.campaign_link,
-            campaign_label: block.settings.campaign_label
-          %}
-        {%- endif -%}
-      {%- endfor -%}
-    {%- elsif section.settings.menu != blank -%}
-      {%- for link in section.settings.menu.links -%}
-        {%- liquid
-          assign link_id = 'JunsNav-' | append: link.handle
-          assign link_selected = first_selected
-          assign first_selected = false
-          if link.links != blank
-            assign panel_links = link.links
-          else
-            assign panel_links = ''
-          endif
-        -%}
-        {% render 'juns-nav-panel',
-          section: section,
-          group_title: link.title,
-          group_url: link.url,
-          panel_id: link_id,
-          selected: link_selected,
-          links: panel_links
-        %}
-      {%- endfor -%}
-    {%- endif -%}
   </div>
 
   <div class="juns-nav__footer">
     {%- if shop.customer_accounts_enabled and section.settings.juns_show_account != false -%}
       <a
-        class="juns-nav__utility-link juns-text-ui medium-hide large-up-hide"
+        class="juns-nav__utility-link juns-nav__utility-link--account juns-text-ui"
         href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
         rel="nofollow"
       >
@@ -138,19 +158,16 @@
       </a>
     {%- endif -%}
 
-    {%- if settings.enable_recently_viewed -%}
-      <a
-        class="juns-nav__utility-link juns-text-ui"
-        href="#lumin-recently-viewed-drawer"
-        role="button"
-        aria-haspopup="dialog"
-      >
-        {{ 'lumintheme.recently_viewed.title' | t }}
-      </a>
+    {%- if use_dedicated_groups == false and nested_primary_count > 0 and section.settings.menu != blank -%}
+      {%- for link in section.settings.menu.links -%}
+        {%- if link.links.size == 0 -%}
+          <a class="juns-nav__utility-link juns-text-ui" href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
     {%- endif -%}
 
     {%- if section.settings.juns_help_link != blank -%}
-      <a class="juns-nav__utility-link juns-text-ui" href="{{ section.settings.juns_help_link }}">
+      <a class="juns-nav__utility-link juns-nav__utility-link--help juns-text-ui" href="{{ section.settings.juns_help_link }}">
         {{ 'juns.header.help' | t }}
       </a>
     {%- endif -%}

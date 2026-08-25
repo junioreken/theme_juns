@@ -2,19 +2,31 @@ class JunsEditorialNav extends HTMLElement {
   connectedCallback() {
     this.tabs = Array.from(this.querySelectorAll('[role="tab"]'));
     this.panels = Array.from(this.querySelectorAll('[role="tabpanel"]'));
-    this.closeButton = this.querySelector('.juns-nav-close');
+    this.backButton = this.querySelector('.juns-nav__back');
+    this.backLabel = this.querySelector('.juns-nav__back-label');
+    this.drawerDetails = this.closest('details');
+    this.view = 'groups';
+    this.nestedSection = null;
 
     this.onTabClick = this.onTabClick.bind(this);
     this.onTabKeydown = this.onTabKeydown.bind(this);
-    this.onClose = this.onClose.bind(this);
+    this.onNavClick = this.onNavClick.bind(this);
+    this.onDrawerToggle = this.onDrawerToggle.bind(this);
 
     this.tabs.forEach((tab) => {
       tab.addEventListener('click', this.onTabClick);
       tab.addEventListener('keydown', this.onTabKeydown);
     });
-
-    if (this.closeButton) {
-      this.closeButton.addEventListener('click', this.onClose);
+    this.addEventListener('click', this.onNavClick);
+    this.mediaQuery = window.matchMedia('(min-width: 990px)');
+    this.onBreakpoint = this.onBreakpoint.bind(this);
+    if (this.mediaQuery.addEventListener) {
+      this.mediaQuery.addEventListener('change', this.onBreakpoint);
+    } else {
+      this.mediaQuery.addListener(this.onBreakpoint);
+    }
+    if (this.drawerDetails) {
+      this.drawerDetails.addEventListener('toggle', this.onDrawerToggle);
     }
   }
 
@@ -23,13 +35,35 @@ class JunsEditorialNav extends HTMLElement {
       tab.removeEventListener('click', this.onTabClick);
       tab.removeEventListener('keydown', this.onTabKeydown);
     });
-    if (this.closeButton) {
-      this.closeButton.removeEventListener('click', this.onClose);
+    this.removeEventListener('click', this.onNavClick);
+    if (this.mediaQuery) {
+      if (this.mediaQuery.removeEventListener) {
+        this.mediaQuery.removeEventListener('change', this.onBreakpoint);
+      } else {
+        this.mediaQuery.removeListener(this.onBreakpoint);
+      }
     }
+    if (this.drawerDetails) {
+      this.drawerDetails.removeEventListener('toggle', this.onDrawerToggle);
+    }
+  }
+
+  get reducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  get isDesktop() {
+    return this.mediaQuery ? this.mediaQuery.matches : window.matchMedia('(min-width: 990px)').matches;
+  }
+
+  onBreakpoint() {
+    this.clearNested();
+    this.setView('groups');
   }
 
   onTabClick(event) {
     this.activate(event.currentTarget);
+    if (!this.isDesktop) this.setView('panel');
   }
 
   onTabKeydown(event) {
@@ -59,6 +93,42 @@ class JunsEditorialNav extends HTMLElement {
 
     event.preventDefault();
     this.activate(this.tabs[nextIndex], true);
+    if (!this.isDesktop) this.setView('panel');
+  }
+
+  onNavClick(event) {
+    const back = event.target.closest('.juns-nav__back');
+    if (back && this.contains(back)) {
+      event.preventDefault();
+      this.goBack();
+      return;
+    }
+
+    const drill = event.target.closest('.juns-nav__drill');
+    if (drill && this.contains(drill) && !this.isDesktop) {
+      event.preventDefault();
+      this.openNested(drill.getAttribute('data-section'));
+      return;
+    }
+
+    const indexLink = event.target.closest('.juns-nav__index-link');
+    if (!indexLink || !this.contains(indexLink) || !this.isDesktop) return;
+
+    const id = (indexLink.getAttribute('href') || '').replace('#', '');
+    if (!id) return;
+    const section = this.querySelector(`#${CSS.escape(id)}`);
+    const scroller = section && section.closest('.juns-nav__sections');
+    if (!section || !scroller) return;
+
+    event.preventDefault();
+    scroller.scrollTo({
+      top: section.offsetTop - scroller.offsetTop,
+      behavior: this.reducedMotion ? 'auto' : 'smooth',
+    });
+  }
+
+  onDrawerToggle() {
+    if (this.drawerDetails && !this.drawerDetails.open) this.resetView();
   }
 
   activate(nextTab, focus = false) {
@@ -71,20 +141,75 @@ class JunsEditorialNav extends HTMLElement {
     this.panels.forEach((panel) => {
       if (panel.id === nextTab.getAttribute('aria-controls')) {
         panel.removeAttribute('hidden');
+        panel.querySelector('.juns-nav__panel-body')?.scrollTo(0, 0);
+        panel.querySelector('.juns-nav__sections')?.scrollTo(0, 0);
       } else {
         panel.setAttribute('hidden', '');
       }
     });
 
+    this.clearNested();
+    this.updateBackLabel();
+
+    if (this.isDesktop) {
+      nextTab.scrollIntoView({
+        inline: 'nearest',
+        block: 'nearest',
+        behavior: this.reducedMotion ? 'auto' : 'smooth',
+      });
+    }
+
     if (focus) nextTab.focus();
   }
 
-  onClose(event) {
-    event.preventDefault();
-    const drawer = this.closest('header-drawer');
-    const summary = drawer?.querySelector('summary');
-    if (summary) summary.click();
+  setView(view) {
+    this.view = view;
+    this.setAttribute('data-view', view);
+    this.updateBackLabel();
+  }
+
+  openNested(sectionId) {
+    const section = sectionId && this.querySelector(`#${CSS.escape(sectionId)}`);
+    if (!section) return;
+    this.clearNested();
+    this.nestedSection = section;
+    section.classList.add('is-open');
+    this.setView('nested');
+    this.backButton?.focus();
+  }
+
+  clearNested() {
+    this.querySelectorAll('.juns-nav__section.is-open').forEach((section) => {
+      section.classList.remove('is-open');
+    });
+    this.nestedSection = null;
+  }
+
+  goBack() {
+    if (this.view === 'nested') {
+      this.clearNested();
+      this.setView('panel');
+      this.backButton?.focus();
+      return;
+    }
+    this.setView('groups');
+    const selected = this.querySelector('.juns-nav-tab[aria-selected="true"]');
+    selected?.focus();
+  }
+
+  resetView() {
+    this.clearNested();
+    this.setView('groups');
+    if (this.tabs[0]) this.activate(this.tabs[0]);
+  }
+
+  updateBackLabel() {
+    if (!this.backLabel) return;
+    const selected = this.querySelector('.juns-nav-tab[aria-selected="true"]');
+    if (selected) this.backLabel.textContent = selected.textContent.trim();
   }
 }
 
-customElements.define('juns-editorial-nav', JunsEditorialNav);
+if (!customElements.get('juns-editorial-nav')) {
+  customElements.define('juns-editorial-nav', JunsEditorialNav);
+}

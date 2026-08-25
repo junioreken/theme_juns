@@ -1,5 +1,5 @@
 {% doc %}
-  Renders one JUN'S editorial navigation group for desktop columns and mobile nested lists.
+  Renders one JUN'S navigation group: numbered nested sections, leaf links, and campaign tiles.
 
   @param {object} section - Header section
   @param {string} group_title - Visible group title
@@ -7,7 +7,9 @@
   @param {string} panel_id - Unique panel id
   @param {boolean} [selected] - Whether this panel is the default visible group
   @param {object} [links] - Nested Shopify menu links
+  @param {boolean} [show_numbers] - Whether to show generated group numbers
   @param {object} [campaign_image] - Optional campaign image
+  @param {object} [campaign_mobile_image] - Optional phone image
   @param {object} [campaign_video] - Optional campaign video
   @param {string} [campaign_url] - Optional campaign destination
   @param {string} [campaign_label] - Optional campaign label
@@ -18,6 +20,28 @@
   if selected == true or selected == 'true'
     assign selected_state = true
   endif
+
+  assign numbers_on = true
+  if show_numbers == false or show_numbers == 'false'
+    assign numbers_on = false
+  endif
+
+  assign numbered_count = 0
+  assign leaf_count = 0
+  if links != blank
+    for child in links
+      if child.links.size > 0
+        assign numbered_count = numbered_count | plus: 1
+      else
+        assign leaf_count = leaf_count | plus: 1
+      endif
+    endfor
+  endif
+
+  assign has_index = false
+  if numbered_count > 0
+    assign has_index = true
+  endif
 -%}
 
 <div
@@ -25,157 +49,128 @@
   id="{{ panel_id }}"
   role="tabpanel"
   aria-labelledby="{{ panel_id }}-tab"
+  data-label="{{ group_title | escape }}"
   {% unless selected_state %}hidden{% endunless %}
 >
-  <div class="juns-nav__desktop small-hide medium-hide">
-    <div class="juns-nav__columns">
-      {%- if links == blank and group_url != blank -%}
-        <div class="juns-nav__column">
-          <a class="juns-nav__column-title juns-text-nav" href="{{ group_url }}">{{ group_title | escape }}</a>
-        </div>
-      {%- endif -%}
-      {%- for child in links -%}
-        <div class="juns-nav__column">
-          {%- if child.url == blank -%}
-            <p class="juns-nav__column-title juns-text-nav">{{ child.title | escape }}</p>
-          {%- else -%}
-            <a class="juns-nav__column-title juns-text-nav{% if child.current %} juns-nav__link--current{% endif %}" href="{{ child.url }}">
-              {{ child.title | escape }}
+  <div class="juns-nav__panel-body{% if has_index %} juns-nav__panel-body--indexed{% endif %}">
+    {%- if has_index -%}
+      <nav class="juns-nav__index" aria-label="{{ 'juns.header.sections' | t }}">
+        {%- assign section_count = 0 -%}
+        {%- for child in links -%}
+          {%- if child.links.size > 0 -%}
+            {%- assign section_count = section_count | plus: 1 -%}
+            {%- assign section_num = section_count | prepend: '00' | slice: -2, 2 -%}
+            <a class="juns-nav__index-link juns-text-ui" href="#{{ panel_id }}-s{{ section_count }}">
+              {%- if numbers_on -%}
+                <span class="juns-nav__index-num">{{ section_num }}</span>
+              {%- endif -%}
+              <span class="juns-nav__index-name">{{ child.title | escape }}</span>
             </a>
           {%- endif -%}
-          {%- if child.links != blank -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="juns-nav__sections">
+      {%- if links == blank and group_url != blank -%}
+        <a class="juns-nav__link juns-text-ui" href="{{ group_url }}">{{ group_title | escape }}</a>
+      {%- endif -%}
+
+      {%- if leaf_count > 0 -%}
+        <ul class="juns-nav__list juns-nav__list--leaves list-unstyled" role="list">
+          {%- for child in links -%}
+            {%- if child.links.size == 0 -%}
+              <li>
+                <a
+                  class="juns-nav__link juns-text-ui{% if child.current %} juns-nav__link--current{% endif %}"
+                  href="{{ child.url }}"
+                  {% if child.current %}aria-current="page"{% endif %}
+                >
+                  {{ child.title | escape }}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- assign section_count = 0 -%}
+      {%- for child in links -%}
+        {%- if child.links.size > 0 -%}
+          {%- assign section_count = section_count | plus: 1 -%}
+          {%- assign section_num = section_count | prepend: '00' | slice: -2, 2 -%}
+          <section class="juns-nav__section" id="{{ panel_id }}-s{{ section_count }}" data-label="{{ child.title | escape }}">
+            {%- if child.url != blank -%}
+              <a class="juns-nav__section-head juns-nav__section-head--link" href="{{ child.url }}">
+                {%- if numbers_on -%}
+                  <span class="juns-nav__section-num juns-text-ui">{{ section_num }}</span>
+                {%- endif -%}
+                <span class="juns-nav__section-name">{{ child.title | escape }}</span>
+              </a>
+            {%- else -%}
+              <h3 class="juns-nav__section-head">
+                {%- if numbers_on -%}
+                  <span class="juns-nav__section-num juns-text-ui">{{ section_num }}</span>
+                {%- endif -%}
+                <span class="juns-nav__section-name">{{ child.title | escape }}</span>
+              </h3>
+            {%- endif -%}
+            <button
+              class="juns-nav__section-head juns-nav__drill"
+              type="button"
+              data-section="{{ panel_id }}-s{{ section_count }}"
+            >
+              {%- if numbers_on -%}
+                <span class="juns-nav__section-num juns-text-ui">{{ section_num }}</span>
+              {%- endif -%}
+              <span class="juns-nav__section-name">{{ child.title | escape }}</span>
+            </button>
             <ul class="juns-nav__list list-unstyled" role="list">
+              {%- if child.url != blank -%}
+                <li class="juns-nav__view-all">
+                  <a class="juns-nav__link juns-text-ui" href="{{ child.url }}">{{ child.title | escape }}</a>
+                </li>
+              {%- endif -%}
               {%- for grandchild in child.links -%}
                 <li>
                   <a
                     class="juns-nav__link juns-text-ui{% if grandchild.current %} juns-nav__link--current{% endif %}"
                     href="{{ grandchild.url }}"
-                    {% if grandchild.current %}
-                      aria-current="page"
-                    {% endif %}
+                    {% if grandchild.current %}aria-current="page"{% endif %}
                   >
                     {{ grandchild.title | escape }}
                   </a>
+                  {%- if grandchild.links.size > 0 -%}
+                    <ul class="juns-nav__sublist list-unstyled" role="list">
+                      {%- for greatgrandchild in grandchild.links -%}
+                        <li>
+                          <a
+                            class="juns-nav__link juns-text-ui{% if greatgrandchild.current %} juns-nav__link--current{% endif %}"
+                            href="{{ greatgrandchild.url }}"
+                            {% if greatgrandchild.current %}aria-current="page"{% endif %}
+                          >
+                            {{ greatgrandchild.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
                 </li>
               {%- endfor -%}
             </ul>
-          {%- endif -%}
-        </div>
-      {%- endfor -%}
-      {% render 'juns-nav-campaign',
-        section: section,
-        group_title: group_title,
-        campaign_image: campaign_image,
-        campaign_video: campaign_video,
-        campaign_url: campaign_url,
-        campaign_label: campaign_label
-      %}
-    </div>
-  </div>
-
-  <ul class="juns-nav__mobile list-unstyled large-up-hide" role="list">
-    {%- if links == blank and group_url != blank -%}
-      <li>
-        <a class="juns-nav__link juns-text-ui menu-drawer__menu-item list-menu__item link link--text focus-inset" href="{{ group_url }}">
-          {{ group_title | escape }}
-        </a>
-      </li>
-    {%- endif -%}
-    {%- for child in links -%}
-      <li>
-        {%- if child.links != blank -%}
-          <details>
-            <summary class="juns-nav__mobile-summary menu-drawer__menu-item list-menu__item link link--text focus-inset">
-              <span>{{ child.title | escape }}</span>
-              <span class="svg-wrapper">
-                {{- 'icon-arrow.svg' | inline_asset_content -}}
-              </span>
-            </summary>
-            <div class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
-              <div class="menu-drawer__inner-submenu">
-                <button class="menu-drawer__close-button link link--text focus-inset" type="button" aria-expanded="true">
-                  <span class="svg-wrapper">
-                    {{- 'icon-arrow.svg' | inline_asset_content -}}
-                  </span>
-                  {{ child.title | escape }}
-                </button>
-                <ul class="menu-drawer__menu list-menu juns-nav__nested-list" role="list" tabindex="-1">
-                  {%- if child.url != blank -%}
-                    <li>
-                      <a
-                        class="juns-nav__link juns-text-ui menu-drawer__menu-item list-menu__item link link--text focus-inset{% if child.current %} juns-nav__link--current{% endif %}"
-                        href="{{ child.url }}"
-                      >
-                        {{ child.title | escape }}
-                      </a>
-                    </li>
-                  {%- endif -%}
-                  {%- for grandchild in child.links -%}
-                    <li>
-                      {%- if grandchild.links != blank -%}
-                        <details>
-                          <summary class="juns-nav__mobile-summary menu-drawer__menu-item list-menu__item link link--text focus-inset">
-                            <span>{{ grandchild.title | escape }}</span>
-                            <span class="svg-wrapper">
-                              {{- 'icon-arrow.svg' | inline_asset_content -}}
-                            </span>
-                          </summary>
-                          <div class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
-                            <div class="menu-drawer__inner-submenu">
-                              <button class="menu-drawer__close-button link link--text focus-inset" type="button" aria-expanded="true">
-                                <span class="svg-wrapper">
-                                  {{- 'icon-arrow.svg' | inline_asset_content -}}
-                                </span>
-                                {{ grandchild.title | escape }}
-                              </button>
-                              <ul class="menu-drawer__menu list-menu juns-nav__nested-list" role="list" tabindex="-1">
-                                {%- for greatgrandchild in grandchild.links -%}
-                                  <li>
-                                    <a
-                                      class="juns-nav__link juns-text-ui menu-drawer__menu-item list-menu__item link link--text focus-inset{% if greatgrandchild.current %} juns-nav__link--current{% endif %}"
-                                      href="{{ greatgrandchild.url }}"
-                                    >
-                                      {{ greatgrandchild.title | escape }}
-                                    </a>
-                                  </li>
-                                {%- endfor -%}
-                              </ul>
-                            </div>
-                          </div>
-                        </details>
-                      {%- else -%}
-                        <a
-                          class="juns-nav__link juns-text-ui menu-drawer__menu-item list-menu__item link link--text focus-inset{% if grandchild.current %} juns-nav__link--current{% endif %}"
-                          href="{{ grandchild.url }}"
-                        >
-                          {{ grandchild.title | escape }}
-                        </a>
-                      {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              </div>
-            </div>
-          </details>
-        {%- else -%}
-          <a
-            class="juns-nav__link juns-text-ui menu-drawer__menu-item list-menu__item link link--text focus-inset{% if child.current %} juns-nav__link--current{% endif %}"
-            href="{{ child.url }}"
-          >
-            {{ child.title | escape }}
-          </a>
+          </section>
         {%- endif -%}
-      </li>
-    {%- endfor -%}
-    <li class="juns-nav__mobile-campaign">
-      {% render 'juns-nav-campaign',
-        section: section,
-        group_title: group_title,
-        campaign_image: campaign_image,
-        campaign_video: campaign_video,
-        campaign_url: campaign_url,
-        campaign_label: campaign_label
-      %}
-    </li>
-  </ul>
+      {%- endfor -%}
+    </div>
+
+    {% render 'juns-nav-campaign',
+      section: section,
+      group_title: group_title,
+      campaign_image: campaign_image,
+      campaign_mobile_image: campaign_mobile_image,
+      campaign_video: campaign_video,
+      campaign_url: campaign_url,
+      campaign_label: campaign_label
+    %}
+  </div>
 </div>

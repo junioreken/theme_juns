@@ -38,6 +38,20 @@
       "social": "Social",
       "policies": "Policies",
       "cookie_settings": "Cookie settings"
+    },
+    "collection": {
+      "filters": "Filters",
+      "view": "View",
+      "categories": "Categories",
+      "sale": "Sale",
+      "new": "New",
+      "open_sizes": "Open size selector",
+      "close_sizes": "Close size selector",
+      "size_chart": "Size chart"
+    },
+    "product": {
+      "add": "ADD",
+      "size_chart": "Size chart"
     }
   },
   "lumintheme": {

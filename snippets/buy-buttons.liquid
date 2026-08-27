@@ -23,6 +23,11 @@
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
       endif
+
+      assign is_juns_pdp = false
+      if juns_pdp or request.page_type == 'product'
+        assign is_juns_pdp = true
+      endif
     -%}
 
     <product-form
@@ -87,12 +92,15 @@
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="product-form__submit lumin-submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+          class="product-form__submit lumin-submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}{% if is_juns_pdp %} juns-product-add{% endif %}"
             {% if product.selected_or_first_available_variant.available == false
               or quantity_rule_soldout
               or product.selected_or_first_available_variant == null
             %}
               disabled
+            {% endif %}
+            {% if is_juns_pdp %}
+              data-juns-add="{{ 'juns.product.add' | t }}"
             {% endif %}
           >
             <span>
@@ -100,6 +108,8 @@
                 {{ 'products.product.unavailable' | t }}
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
+              {%- elsif is_juns_pdp -%}
+                {{ 'juns.product.add' | t }}
               {%- else -%}
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}

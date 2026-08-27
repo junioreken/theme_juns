@@ -1,0 +1,304 @@
+{% doc %}
+  JUN'S product card. Collection uses the interactive card. Related products pass context: 'related'.
+
+  @param {object} card_product - Product
+  @param {string} [image_ratio] - portrait (2:3), square, or adapt
+  @param {boolean} [show_secondary_image] - Desktop hover image
+  @param {boolean} [show_badges] - SALE / NEW
+  @param {boolean} [show_swatches] - Color dots when more than one color exists
+  @param {boolean} [lazy_load] - Lazy-load images
+  @param {string} [context] - 'related' disables quick-add, swipe gallery, and collection JS
+{% enddoc %}
+
+{%- if card_product and card_product != empty -%}
+  {%- liquid
+    assign related_mode = false
+    if context == 'related'
+      assign related_mode = true
+    endif
+    assign ratio_name = image_ratio | default: 'portrait'
+    assign has_secondary = false
+    if show_secondary_image and card_product.media[1] != blank and card_product.media[1].media_type == 'image'
+      assign has_secondary = true
+    endif
+
+    assign show_sale = false
+    assign show_new = false
+    if show_badges
+      if card_product.compare_at_price > card_product.price
+        assign show_sale = true
+      endif
+      assign new_window = 2592000
+      assign now_ts = 'now' | date: '%s' | times: 1
+      assign created_ts = card_product.created_at | date: '%s' | times: 1
+      if now_ts != blank and created_ts != blank
+        assign age = now_ts | minus: created_ts
+        if age < new_window
+          assign show_new = true
+        endif
+      endif
+      if card_product.tags contains 'new' or card_product.tags contains 'New' or card_product.tags contains 'NEW'
+        assign show_new = true
+      endif
+    endif
+
+    assign loading = 'lazy'
+    unless lazy_load
+      assign loading = 'eager'
+    endunless
+
+    assign sizes = '(min-width: 990px) 40vw, (min-width: 750px) 45vw, 90vw'
+    assign featured = card_product.selected_or_first_available_variant
+    assign color_option = nil
+    assign size_option = nil
+    assign color_option_index = -1
+    assign size_option_index = -1
+    assign option_names = settings.option_names | downcase | split: ','
+
+    for option in card_product.options_with_values
+      assign option_key = option.name | downcase | strip
+      assign is_color = false
+      if option_key == 'color' or option_key == 'colour' or option_key == 'couleur' or option_key == 'cor' or option_key == 'farbe'
+        assign is_color = true
+      endif
+      for option_name in option_names
+        assign mapped = option_name | strip
+        if mapped != blank and mapped == option_key
+          assign is_color = true
+        endif
+      endfor
+      if is_color
+        if color_option == nil
+          assign color_option = option
+          assign color_option_index = option.position | minus: 1
+        endif
+      elsif option_key == 'size' or option_key == 'taille' or option_key == 'talla' or option_key == 'taglia'
+        if size_option == nil
+          assign size_option = option
+          assign size_option_index = option.position | minus: 1
+        endif
+      endif
+    endfor
+
+    if size_option == nil
+      for option in card_product.options_with_values
+        if color_option == nil or option.name != color_option.name
+          assign size_option = option
+          assign size_option_index = option.position | minus: 1
+          break
+        endif
+      endfor
+    endif
+
+    assign color_count = 0
+    if color_option
+      assign color_count = color_option.values.size
+    endif
+    assign render_swatches = false
+    if show_swatches and color_count > 1
+      assign render_swatches = true
+    endif
+    assign has_size_picker = false
+    unless related_mode
+      if size_option and card_product.has_only_default_variant == false
+        if color_option == nil or size_option.name != color_option.name
+          assign has_size_picker = true
+        endif
+      endif
+    endunless
+
+    if related_mode
+      assign render_swatches = false
+    endif
+
+    assign title_l = card_product.title | downcase
+    assign type_l = card_product.type | downcase
+    assign tags_l = card_product.tags | join: ',' | downcase
+    assign chart_type = 'generic'
+    if tags_l contains 'shoe' or tags_l contains 'heel' or type_l contains 'shoe' or title_l contains 'shoe' or title_l contains 'heel'
+      assign chart_type = 'shoes'
+    elsif tags_l contains 'skirt' or type_l contains 'skirt' or title_l contains 'skirt'
+      assign chart_type = 'skirt'
+    elsif tags_l contains 'dress' or type_l contains 'dress' or title_l contains 'dress' or title_l contains 'gown'
+      assign chart_type = 'dress'
+    elsif tags_l contains 'pant' or tags_l contains 'jean' or type_l contains 'pant' or title_l contains 'pant' or title_l contains 'jean'
+      assign chart_type = 'pants'
+    elsif tags_l contains 'coat' or type_l contains 'coat' or title_l contains 'coat'
+      assign chart_type = 'coat'
+    elsif tags_l contains 'jacket' or type_l contains 'jacket' or title_l contains 'jacket' or title_l contains 'cardigan' or title_l contains 'blazer'
+      assign chart_type = 'jacket'
+    elsif tags_l contains 'bag' or type_l contains 'bag' or title_l contains 'bag'
+      assign chart_type = 'bag'
+    elsif tags_l contains 'top' or tags_l contains 'shirt' or type_l contains 'top' or title_l contains 'top' or title_l contains 'shirt' or title_l contains 'blouse' or title_l contains 'sweater'
+      assign chart_type = 'top'
+    endif
+  -%}
+
+  <juns-product-card
+    class="juns-card{% if related_mode %} juns-card--related{% endif %}"
+    {% unless related_mode %}
+    data-ratio="adapt"
+    data-has-sizes="{% if has_size_picker %}true{% else %}false{% endif %}"
+    data-chart-type="{{ chart_type }}"
+    {% endunless %}
+  >
+    <div class="juns-card__media">
+      <div class="juns-card__gallery" data-juns-gallery>
+        {%- if card_product.media.size > 0 -%}
+          {%- assign gallery_index = 0 -%}
+          {%- for media in card_product.media -%}
+            {%- if media.media_type == 'image' -%}
+              {%- assign gallery_index = gallery_index | plus: 1 -%}
+              {%- liquid
+                assign slide_loading = 'lazy'
+                if gallery_index == 1
+                  assign slide_loading = loading
+                endif
+              -%}
+              <a class="juns-card__slide" href="{{ card_product.url }}" {% if gallery_index == 1 %}aria-labelledby="JunsCardTitle-{{ card_product.id }}"{% else %}tabindex="-1" aria-hidden="true"{% endif %}>
+                {{
+                  media
+                  | image_url: width: 1200
+                  | image_tag:
+                    widths: '165, 360, 533, 720, 940, 1200',
+                    sizes: sizes,
+                    loading: slide_loading,
+                    decoding: 'async',
+                    class: 'juns-media-product juns-card__image',
+                    alt: media.alt | default: card_product.title
+                }}
+              </a>
+              {%- if related_mode or gallery_index >= 8 -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif card_product.featured_image -%}
+          <a class="juns-card__slide juns-card__link" href="{{ card_product.url }}" aria-labelledby="JunsCardTitle-{{ card_product.id }}">
+            {{
+              card_product.featured_image
+              | image_url: width: 1200
+              | image_tag:
+                widths: '165, 360, 533, 720, 940, 1200',
+                sizes: sizes,
+                loading: loading,
+                decoding: 'async',
+                class: 'juns-media-product juns-card__image',
+                alt: card_product.featured_image.alt | default: card_product.title
+            }}
+          </a>
+        {%- else -%}
+          <a class="juns-card__slide juns-card__link" href="{{ card_product.url }}" aria-labelledby="JunsCardTitle-{{ card_product.id }}">
+            {{ 'product-apparel-2' | placeholder_svg_tag: 'juns-card__placeholder' }}
+          </a>
+        {%- endif -%}
+      </div>
+      {% render 'lumin-wishlist-button', product: card_product %}
+    </div>
+
+    {%- if show_sale or show_new -%}
+      <p class="juns-card__badges juns-text-ui">
+        {%- if show_sale -%}
+          <span>{{ 'juns.collection.sale' | t }}</span>
+        {%- endif -%}
+        {%- if show_new -%}
+          <span>{{ 'juns.collection.new' | t }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    <div class="juns-card__meta">
+      <div class="juns-card__heading">
+        <h3 class="juns-card__title juns-text-product-title" id="JunsCardTitle-{{ card_product.id }}">
+          <a href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
+        </h3>
+        {%- if card_product.available and related_mode == false -%}
+          <button
+            class="juns-card__add juns-text-ui"
+            type="button"
+            data-juns-add
+            data-open-label="{{ 'juns.collection.open_sizes' | t }}"
+            data-close-label="{{ 'juns.collection.close_sizes' | t }}"
+            aria-expanded="false"
+            aria-label="{{ 'juns.collection.open_sizes' | t }}"
+          >
+            +
+          </button>
+        {%- endif -%}
+      </div>
+      <div class="juns-card__price-wrap" data-juns-price>
+        {% render 'price', product: card_product, price_class: 'juns-card__price', show_badges: false %}
+      </div>
+
+      {%- if render_swatches -%}
+        <div class="juns-card__swatches" role="list" aria-label="{{ color_option.name | escape }}">
+          {%- for value in color_option.values -%}
+            {%- liquid
+              assign value_name = value.name | default: value
+              assign swatch_variant = nil
+              for variant in card_product.variants
+                if variant.options[color_option_index] == value_name
+                  assign swatch_variant = variant
+                  break
+                endif
+              endfor
+              assign selected = false
+              if featured and featured.options[color_option_index] == value_name
+                assign selected = true
+              endif
+            -%}
+            <button
+              class="juns-card__swatch{% if selected %} is-active{% endif %}"
+              type="button"
+              role="listitem"
+              data-juns-swatch
+              data-color="{{ value_name | escape }}"
+              aria-label="{{ value_name | escape }}"
+              aria-pressed="{% if selected %}true{% else %}false{% endif %}"
+              {%- capture juns_swatch_bg -%}
+                {% render 'juns-color-background', name: value_name, swatch: value.swatch %}
+              {%- endcapture -%}
+              style="--juns-swatch: {{ juns_swatch_bg | strip }};"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if has_size_picker -%}
+      <div class="juns-card__sizes" data-juns-sizes hidden>
+        <button class="juns-card__sizes-close juns-text-ui" type="button" data-juns-close-sizes aria-label="{{ 'juns.collection.close_sizes' | t }}">
+          ×
+        </button>
+        <button class="juns-card__size-chart juns-text-ui" type="button" data-juns-size-chart>
+          {{ 'juns.collection.size_chart' | t }}
+        </button>
+        <div class="juns-card__sizes-list" data-juns-size-list></div>
+      </div>
+    {%- endif -%}
+
+    {%- unless related_mode -%}
+    <script type="application/json" data-juns-card-json>
+      {
+        "id": {{ card_product.id | json }},
+        "colorIndex": {{ color_option_index }},
+        "sizeIndex": {{ size_option_index }},
+        "available": {{ card_product.available | json }},
+        "firstId": {{ featured.id | json }},
+        "variants": [
+          {%- for variant in card_product.variants -%}
+            {
+              "id": {{ variant.id | json }},
+              "available": {{ variant.available | json }},
+              "options": {{ variant.options | json }},
+              "image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1200 | json }}{% else %}null{% endif %},
+              "price": {{ variant.price | money | json }},
+              "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+    {%- endunless -%}
+  </juns-product-card>
+{%- endif -%}

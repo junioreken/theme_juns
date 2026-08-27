@@ -182,7 +182,7 @@
             height:{{block.settings.swatch_size}}rem;width:{{block.settings.swatch_size}}rem;padding:0;
             {% if block.settings.swatch_shape == 'circle' %} border-radius: 100px;
             {% elsif block.settings.swatch_shape == 'slightly_round' %} border-radius: 2px;{% else %} border-radius: 0px;{% endif %}
-            background: {{ value }};
+            background: {% render 'juns-color-background', name: value.name, swatch: value.swatch %};
             {%- if color_codes != null and color_number > 0 -%}
                 {%- case color_number -%}
                     {%- when 2 -%}
@@ -191,13 +191,7 @@
                         background: linear-gradient(135deg, #{{ color_codes[1] }} 50%, #{{ color_codes[2] }} 50%);
                     {%- when 4 -%}
                         background: linear-gradient(to right,#{{ color_codes[1] }} 33%,#{{ color_codes[2] }} 33%,#{{ color_codes[2] }} 66%, #{{ color_codes[3] }} 66%);
-                    {%- else -%}
-                        {%- if color_img_exists -%}
-                            background-image:url({{ color_img_url }});
-                        {%- endif -%}
                 {%- endcase -%}
-            {%- elsif color_img_exists -%}
-                background-image:url({{ color_img_url }});
             {%- endif -%}
           "
         >

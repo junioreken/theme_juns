@@ -1,0 +1,84 @@
+{% doc %}
+  CSS color for a product option name. Prefers Shopify swatches, then theme color rules, then a named-color map.
+
+  @param {string} name - Option value
+  @param {object} [swatch] - Shopify swatch
+{% enddoc %}
+{%- liquid
+  assign color_out = ''
+  if swatch and swatch.color
+    assign color_out = 'rgb(' | append: swatch.color.rgb | append: ')'
+  endif
+
+  if color_out == blank
+    assign name_l = name | downcase | strip
+    assign swatch_lines = settings.swatch_colors | newline_to_br | split: '<br />'
+    for colorData in swatch_lines
+      assign color_data_arr = colorData | split: ':'
+      assign rule_name = color_data_arr[0] | strip | downcase
+      if rule_name != blank and color_data_arr.size > 1
+        if name_l == rule_name or name_l contains rule_name
+          assign codes = color_data_arr[1] | strip | split: '#'
+          if codes.size == 2
+            assign color_out = '#' | append: codes[1] | strip
+          elsif codes.size == 3
+            assign color_out = 'linear-gradient(135deg, #' | append: codes[1] | strip | append: ' 50%, #' | append: codes[2] | strip | append: ' 50%)'
+          endif
+          break
+        endif
+      endif
+    endfor
+  endif
+
+  if color_out == blank
+    assign key = name | downcase | strip
+    if key contains 'black' or key contains 'noir'
+      assign color_out = '#111111'
+    elsif key contains 'white' or key contains 'ivory' or key contains 'cream' or key contains 'off-white' or key contains 'off white' or key contains 'bone' or key contains 'ecru' or key contains 'oat'
+      assign color_out = '#f4efe6'
+    elsif key contains 'beige' or key contains 'sand' or key contains 'nude' or key contains 'taupe' or key contains 'khaki' or key contains 'camel'
+      assign color_out = '#cbb79a'
+    elsif key contains 'navy'
+      assign color_out = '#1b2a4a'
+    elsif key contains 'blue' or key contains 'denim' or key contains 'indigo'
+      assign color_out = '#3d5a80'
+    elsif key contains 'red' or key contains 'scarlet'
+      assign color_out = '#b42318'
+    elsif key contains 'burgundy' or key contains 'wine' or key contains 'maroon'
+      assign color_out = '#6b1d2a'
+    elsif key contains 'pink' or key contains 'rose' or key contains 'blush'
+      assign color_out = '#e8b4b8'
+    elsif key contains 'brown' or key contains 'chocolate' or key contains 'mocha' or key contains 'espresso' or key contains 'cognac'
+      assign color_out = '#6b4423'
+    elsif key contains 'olive' or key contains 'army'
+      assign color_out = '#5c6145'
+    elsif key contains 'green' or key contains 'mint'
+      assign color_out = '#3f6b4f'
+    elsif key contains 'grey' or key contains 'gray' or key contains 'charcoal' or key contains 'silver'
+      assign color_out = '#8a8a8a'
+    elsif key contains 'gold' or key contains 'champagne' or key contains 'mustard'
+      assign color_out = '#c4a35a'
+    elsif key contains 'yellow'
+      assign color_out = '#e2c044'
+    elsif key contains 'orange' or key contains 'rust' or key contains 'coral' or key contains 'peach' or key contains 'apricot'
+      assign color_out = '#c45c26'
+    elsif key contains 'purple' or key contains 'lilac' or key contains 'lavender' or key contains 'violet'
+      assign color_out = '#7a5c8a'
+    elsif key contains 'teal' or key contains 'turquoise'
+      assign color_out = '#2a7a7b'
+    elsif key contains 'matcha' or key contains 'sage' or key contains 'moss'
+      assign color_out = '#8f9a6b'
+    elsif key contains 'forest' or key contains 'hunter'
+      assign color_out = '#2f4a38'
+    elsif key contains 'stone' or key contains 'graphite' or key contains 'ink'
+      assign color_out = '#4a4a4a'
+    elsif key contains 'butter' or key contains 'lemon'
+      assign color_out = '#ead889'
+    elsif key contains 'copper' or key contains 'bronze' or key contains 'terracotta' or key contains 'brick'
+      assign color_out = '#b45a3c'
+    else
+      assign color_out = '#c8c4bc'
+    endif
+  endif
+-%}
+{{- color_out -}}

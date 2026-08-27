@@ -1,6 +1,7 @@
 
 <product-info
   id="MainProduct-{{ section.id }}"
+  class="juns-product"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -13,6 +14,7 @@
   "
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'juns-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
@@ -268,6 +270,7 @@
   
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'juns-product.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -1114,7 +1117,8 @@
                   product: product,
                   product_form_id: product_form_id,
                   section_id: section.id,
-                  show_pickup_availability: true
+                  show_pickup_availability: true,
+                  juns_pdp: true
                 -%}
               {%- when 'complementary' -%}
                 <product-recommendations
@@ -1391,14 +1395,43 @@
       endif
     -%}
 
-    {%- if settings.show_sticky_cart_button -%}
-      {% render 'new-atc',
-        block: variant_picker_block,
-        product: product,
-        product_form_id: product_form_id,
-        section_id: section.id
-      %}
-    {%- endif -%}
+    {%- liquid
+      assign juns_product_form_id = 'product-form-' | append: section.id
+      assign juns_submit_disabled = false
+      if product.selected_or_first_available_variant == null or product.selected_or_first_available_variant.available == false
+        assign juns_submit_disabled = true
+      endif
+    -%}
+    <div
+      class="juns-product-sticky"
+      data-juns-sticky
+      hidden
+    >
+      <div class="juns-product-sticky__meta">
+        <p class="juns-product-sticky__title">{{ product.title | escape }}</p>
+        <div class="juns-product-sticky__price" data-juns-sticky-price>
+          {%- render 'price', product: product, use_variant: true, show_badges: false, price_class: 'juns-product-sticky__price-value' -%}
+        </div>
+      </div>
+      <button
+        type="submit"
+        name="add"
+        form="{{ juns_product_form_id }}"
+        class="juns-product-sticky__add"
+        data-juns-sticky-add
+        {% if juns_submit_disabled %}
+          disabled
+        {% endif %}
+      >
+        {%- if product.selected_or_first_available_variant == null -%}
+          {{ 'products.product.unavailable' | t }}
+        {%- elsif product.selected_or_first_available_variant.available == false -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- else -%}
+          {{ 'juns.product.add' | t }}
+        {%- endif -%}
+      </button>
+    </div>
 
     <script type="application/ld+json">
       {{ product | structured_data }}

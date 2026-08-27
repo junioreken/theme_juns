@@ -11,6 +11,7 @@
 {%- unless product.has_only_default_variant -%}
   <variant-selects
     id="variant-selects-{{ section.id }}"
+    class="juns-product-variants"
     data-section="{{ section.id }}"
     {{ block.shopify_attributes }}
   >
@@ -18,7 +19,7 @@
       {%- liquid
         assign swatch_count = option.values | map: 'swatch' | compact | size
         assign picker_type = block.settings.picker_type
-
+        assign swatch_type = block.settings.swatch_type
 
         if swatch_count > 0 and block.settings.swatch_shape != 'none'
           if block.settings.picker_type == 'dropdown'
@@ -31,19 +32,27 @@
         endif
       -%}
       {%- capture size_chart_title -%}
-        {{ block.settings.chart_id }}
+        {%- if request.page_type == 'product' -%}
+          {{ 'juns.product.size_chart' | t }}
+        {%- else -%}
+          {{ block.settings.chart_id }}
+        {%- endif -%}
       {%- endcapture -%}
       {%- liquid
         assign is_size = false
         assign size_trigger = block.settings.size_trigger | downcase | replace: ' ', '-'
         assign downcased_option = option.name | downcase | replace: ' ', '-'
-      
+        assign option_plain = option.name | downcase
+
         if downcased_option == size_trigger
+          assign is_size = true
+        endif
+        if request.page_type == 'product' and option_plain contains 'size'
           assign is_size = true
         endif
       -%}
       {%- if picker_type == 'swatch' -%}
-        <fieldset class="js product-form__input product-form__input--swatch">
+        <fieldset class="js product-form__input product-form__input--swatch juns-product-option juns-product-option--color">
           <legend class="form__label {% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}">
             {{ option.name }}:
             <span data-selected-value>
@@ -59,27 +68,21 @@
           %}
         </fieldset>
       {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input product-form__input--pill">
-          {% if is_size %} <div style="display: flex;align-items: center;width:100%;{% if block.settings.spaced_size %}justify-content: space-between;{% endif %}"> {% endif %}
+        <fieldset class="js product-form__input product-form__input--pill juns-product-option{% if is_size %} juns-product-option--size{% endif %}">
           <legend class="form__label{% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}">{{ option.name }}: <span data-selected-value>
               {{- option.selected_value -}}
             </span></legend>
           {% if is_size %}
-            {% unless block.settings.spaced_size %}
-          <span style="padding: 0 4px 0 10px;">-</span>
-            {% endunless %}
-          <span>
+          <span class="juns-product-size-chart-wrap">
             <modal-opener
-                class="product-popup-modal__opener no-js-hidden quick-add-hidden"
+                class="product-popup-modal__opener no-js-hidden quick-add-hidden juns-product-size-chart"
                 data-modal="#PopupModal-{{ block.id }}"
-               style="display:flex;gap:0.5rem;align-items: center;"
               >
               {% render 'size-icons', block:block, size_icons: block.settings.size_icon %}
                 <button
                   id="ProductPopup-{{ block.id }}"
-                  class="form__label form__label-variant_picker product-popup-modal__button link lumin-popup {% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}"
+                  class="form__label form__label-variant_picker product-popup-modal__button link lumin-popup juns-product-size-chart__button {% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}"
                   type="button"
-                  style="padding: 0;text-decoration: none;border-bottom: 1px solid;line-height: 1.2;color: rgba(var(--color-foreground));"
                   aria-haspopup="dialog"
                 >
                   {{ size_chart_title }}
@@ -119,7 +122,6 @@
                   </modal-dialog>
           </span>
             {% endif %}
-            {%- if is_size -%}</div>{%- endif -%}
           {% render 'product-variant-options',
             product: product,
             option: option,
@@ -139,16 +141,14 @@
             {% endunless %}
           <span>
             <modal-opener
-                class="product-popup-modal__opener no-js-hidden quick-add-hidden"
+                class="product-popup-modal__opener no-js-hidden quick-add-hidden juns-product-size-chart"
                 data-modal="#PopupModal-{{ block.id }}"
-               style="display:flex;gap:0.5rem;align-items: center;"
               >
               {% render 'size-icons', block:block, size_icons: block.settings.size_icon %}
                 <button
                   id="ProductPopup-{{ block.id }}"
-                  class="form__label form__label-variant_picker product-popup-modal__button link lumin-popup {% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}"
+                  class="form__label form__label-variant_picker product-popup-modal__button link lumin-popup juns-product-size-chart__button {% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}"
                   type="button"
-                  style="padding: 0;text-decoration: none;border-bottom: 1px solid;"
                   aria-haspopup="dialog"
                 >
                   {{ size_chart_title }}

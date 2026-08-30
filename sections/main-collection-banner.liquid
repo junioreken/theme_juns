@@ -1,77 +1,282 @@
-{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{{ 'juns-collection.css' | asset_url | stylesheet_tag: preload: true }}
 
-{%- style -%}
-  @media screen and (max-width: 749px) {
-    .collection-hero--with-image .collection-hero__inner {
-      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
-    }
-  }
-{%- endstyle -%}
+{%- liquid
+  assign campaign_hero = section.settings.campaign_hero
+  assign show_title = section.settings.show_collection_title
+  if template.suffix == 'promo'
+    assign campaign_hero = true
+    assign show_title = true
+  endif
+  assign show_image = false
+  if section.settings.show_collection_image and collection.image
+    assign show_image = true
+  endif
 
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
-  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    <div class="collection-hero__text-wrapper">
-      <h1 class="collection-hero__title">
-        <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-        {{- collection.title | escape -}}
-      </h1>
+  assign lookbook_key = section.settings.lookbook_metafield | default: 'custom.lookbook_images' | strip
+  assign lookbook_parts = lookbook_key | split: '.'
+  assign lookbook_namespace = lookbook_parts[0]
+  assign lookbook_name = lookbook_parts[1]
+  assign lookbook_field = collection.metafields[lookbook_namespace][lookbook_name]
+  assign lookbook_items = lookbook_field.value
+  assign lookbook_is_list = false
+  if lookbook_field.type != blank and lookbook_field.type contains 'list.'
+    assign lookbook_is_list = true
+  endif
+-%}
 
-      {%- if section.settings.show_collection_description -%}
-        <div class="collection-hero__description rte">{{ collection.description }}</div>
+<section class="juns-collection-header{% if campaign_hero %} juns-collection-header--campaign{% endif %}">
+  {%- if campaign_hero -%}
+    <div class="juns-collection-header__hero">
+      {%- if show_image -%}
+        {{
+          collection.image
+          | image_url: width: 1800
+          | image_tag:
+            widths: '375, 750, 1100, 1500, 1800',
+            sizes: '(min-width: 990px) 42rem, 100vw',
+            loading: 'eager',
+            decoding: 'async',
+            class: 'juns-collection-header__image',
+            alt: collection.image.alt | default: collection.title | escape
+        }}
       {%- endif -%}
+      <h1 class="juns-collection-header__title">{{ collection.title | escape }}</h1>
     </div>
+  {%- else -%}
+    <h1 class="juns-collection-header__title{% unless show_title %} visually-hidden{% endunless %}">
+      {{ collection.title | escape }}
+    </h1>
+  {%- endif -%}
 
-    {%- if section.settings.show_collection_image and collection.image -%}
-      <div class="collection-hero__image-container media gradient">
-        <img
-          srcset="
-            {%- if collection.image.width >= 165 -%}{{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
-            {%- if collection.image.width >= 360 -%}{{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
-            {%- if collection.image.width >= 535 -%}{{ collection.image | image_url: width: 535 }} 535w,{%- endif -%}
-            {%- if collection.image.width >= 750 -%}{{ collection.image | image_url: width: 750 }} 750w,{%- endif -%}
-            {%- if collection.image.width >= 1070 -%}{{ collection.image | image_url: width: 1070 }} 1070w,{%- endif -%}
-            {%- if collection.image.width >= 1500 -%}{{ collection.image | image_url: width: 1500 }} 1500w,{%- endif -%}
-            {{ collection.image | image_url }} {{ collection.image.width }}w
-          "
-          src="{{ collection.image | image_url: width: 750 }}"
-          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
-          alt="{{ collection.image.alt | escape }}"
-          width="{{ collection.image.width }}"
-          height="{{ collection.image.height }}"
-        >
+  {%- if section.settings.show_collection_description and collection.description != blank -%}
+    <div class="juns-collection-header__description rte">{{ collection.description }}</div>
+  {%- endif -%}
+
+  {%- if show_image and campaign_hero == false -%}
+    {{
+      collection.image
+      | image_url: width: 1500
+      | image_tag:
+        widths: '375, 750, 1100, 1500',
+        sizes: '100vw',
+        loading: 'eager',
+        decoding: 'async',
+        class: 'juns-collection-header__image',
+        alt: collection.image.alt | default: collection.title | escape
+    }}
+  {%- endif -%}
+
+  {%- if campaign_hero -%}
+    {%- liquid
+      assign has_lookbook_blocks = false
+      for block in section.blocks
+        if block.type == 'lookbook_image' and block.settings.image != blank
+          assign has_lookbook_blocks = true
+          break
+        endif
+      endfor
+      assign has_lookbook_meta = false
+      if lookbook_items != blank
+        assign has_lookbook_meta = true
+      endif
+    -%}
+    {%- if has_lookbook_blocks or has_lookbook_meta -%}
+      <div class="juns-collection-header__lookbook">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'lookbook_image' and block.settings.image != blank -%}
+            {%- liquid
+              assign frame_image = block.settings.image
+              assign frame_mobile = block.settings.mobile_image
+              assign frame_alt = frame_image.alt | default: block.settings.caption | default: collection.title
+            -%}
+            <figure class="juns-collection-header__frame" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a class="juns-collection-header__frame-link" href="{{ block.settings.link }}">
+              {%- endif -%}
+              {%- if frame_mobile != blank and frame_mobile != frame_image -%}
+                <div class="juns-collection-header__picture juns-collection-header__picture--mobile">
+                  {{
+                    frame_mobile
+                    | image_url: width: 1200
+                    | image_tag:
+                      widths: '375, 750, 1100, 1200',
+                      sizes: '100vw',
+                      loading: 'lazy',
+                      decoding: 'async',
+                      class: 'juns-collection-header__frame-image',
+                      alt: frame_alt | escape
+                  }}
+                </div>
+                <div class="juns-collection-header__picture juns-collection-header__picture--desktop">
+                  {{
+                    frame_image
+                    | image_url: width: 1800
+                    | image_tag:
+                      widths: '750, 1100, 1500, 1800',
+                      sizes: '(min-width: 990px) 42rem, 100vw',
+                      loading: 'lazy',
+                      decoding: 'async',
+                      class: 'juns-collection-header__frame-image',
+                      alt: frame_alt | escape
+                  }}
+                </div>
+              {%- else -%}
+                {{
+                  frame_image
+                  | image_url: width: 1800
+                  | image_tag:
+                    widths: '375, 750, 1100, 1500, 1800',
+                    sizes: '(min-width: 990px) 42rem, 100vw',
+                    loading: 'lazy',
+                    decoding: 'async',
+                    class: 'juns-collection-header__frame-image',
+                    alt: frame_alt | escape
+                }}
+              {%- endif -%}
+              {%- if block.settings.link != blank -%}
+                </a>
+              {%- endif -%}
+              {%- if block.settings.caption != blank -%}
+                <figcaption class="juns-collection-header__caption juns-text-ui">{{ block.settings.caption | escape }}</figcaption>
+              {%- endif -%}
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_lookbook_meta -%}
+          {%- if lookbook_is_list -%}
+            {%- for file in lookbook_items -%}
+              {%- liquid
+                assign extra_image = file
+                if file.preview_image != blank
+                  assign extra_image = file.preview_image
+                endif
+                assign skip_extra = false
+                if extra_image == blank
+                  assign skip_extra = true
+                endif
+                if collection.image and extra_image.id == collection.image.id
+                  assign skip_extra = true
+                endif
+              -%}
+              {%- unless skip_extra -%}
+                <figure class="juns-collection-header__frame">
+                  {{
+                    extra_image
+                    | image_url: width: 1800
+                    | image_tag:
+                      widths: '375, 750, 1100, 1500, 1800',
+                      sizes: '(min-width: 990px) 42rem, 100vw',
+                      loading: 'lazy',
+                      decoding: 'async',
+                      class: 'juns-collection-header__frame-image',
+                      alt: extra_image.alt | default: collection.title | escape
+                  }}
+                </figure>
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- elsif lookbook_items != blank -%}
+            {%- liquid
+              assign extra_image = lookbook_items
+              if lookbook_items.preview_image != blank
+                assign extra_image = lookbook_items.preview_image
+              endif
+              assign skip_extra = false
+              if extra_image == blank
+                assign skip_extra = true
+              endif
+              if collection.image and extra_image.id == collection.image.id
+                assign skip_extra = true
+              endif
+            -%}
+            {%- unless skip_extra -%}
+              <figure class="juns-collection-header__frame">
+                {{
+                  extra_image
+                  | image_url: width: 1800
+                  | image_tag:
+                    widths: '375, 750, 1100, 1500, 1800',
+                    sizes: '(min-width: 990px) 42rem, 100vw',
+                    loading: 'lazy',
+                    decoding: 'async',
+                    class: 'juns-collection-header__frame-image',
+                    alt: extra_image.alt | default: collection.title | escape
+                }}
+              </figure>
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endif -%}
       </div>
     {%- endif -%}
-  </div>
-</div>
+  {%- endif -%}
+</section>
 
 {% schema %}
 {
-  "name": "t:sections.main-collection-banner.name",
-  "class": "section",
+  "name": "Collection header",
+  "class": "juns-section-collection-header",
+  "max_blocks": 8,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:sections.main-collection-banner.settings.paragraph.content"
+      "type": "checkbox",
+      "id": "show_collection_title",
+      "default": false,
+      "label": "Show collection title"
+    },
+    {
+      "type": "checkbox",
+      "id": "campaign_hero",
+      "default": false,
+      "label": "Campaign lookbook header",
+      "info": "Large collection image with the title overlaid. The Promo template turns this on automatically."
     },
     {
       "type": "checkbox",
       "id": "show_collection_description",
-      "default": true,
-      "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
+      "default": false,
+      "label": "Show collection description"
     },
     {
       "type": "checkbox",
       "id": "show_collection_image",
       "default": false,
-      "label": "t:sections.main-collection-banner.settings.show_collection_image.label",
-      "info": "t:sections.main-collection-banner.settings.show_collection_image.info"
+      "label": "Show collection image"
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
+      "type": "text",
+      "id": "lookbook_metafield",
+      "label": "Lookbook images metafield",
+      "default": "custom.lookbook_images",
+      "info": "Namespace and key on the collection, for extra header pictures that differ per collection. Create a List of files (images) metafield, then add pictures on each collection."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lookbook_image",
+      "name": "Lookbook image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Pictures uploaded here appear on every collection using this template. For different pictures per collection, connect a dynamic source or use the lookbook metafield."
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
     }
   ]
 }

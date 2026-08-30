@@ -1,0 +1,29 @@
+{
+  "name": "Promo",
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_title": true,
+        "campaign_hero": true,
+        "show_collection_description": false,
+        "show_collection_image": true
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 36,
+        "default_view": "1",
+        "layout": "promo",
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_badges": true,
+        "show_swatches": true,
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    }
+  },
+  "order": ["banner", "product-grid"]
+}

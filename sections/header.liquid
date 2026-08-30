@@ -180,7 +180,7 @@
 
     {%- if section.settings.logo_position != 'middle-center' -%}
             {%- if request.page_type == 'index' -%}
-              <h1 class="header__heading">
+              <div class="header__heading">
             {%- endif -%}
          {% if template == 'index' %}
           {% if section.settings.enable_transparent-header %}
@@ -238,7 +238,8 @@
 
 
       {%- if request.page_type == 'index' -%}
-        </h1>
+        <h1 class="visually-hidden">{{ shop.name }}</h1>
+        </div>
       {%- endif -%}
     {%- endif -%}
 
@@ -254,7 +255,7 @@
 
     {%- if section.settings.logo_position == 'middle-center' -%}
                 {%- if request.page_type == 'index' -%}
-                  <h1 class="header__heading">
+                  <div class="header__heading">
                 {%- endif -%}
         {% if template == 'index' %}
           {% if section.settings.enable_transparent-header %}
@@ -307,7 +308,8 @@
    </a>
 {% endif %}
       {%- if request.page_type == 'index' -%} 
-        </h1>
+        <h1 class="visually-hidden">{{ shop.name }}</h1>
+        </div>
       {%- endif -%}
     {%- endif -%}
 
@@ -415,6 +417,7 @@
           {% endif %}
         {% endif %}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        <span class="juns-cart-count" aria-hidden="true">| {{ cart.item_count }} |</span>
         {%- if cart != empty -%}
           <div class="cart-count-bubble">
             {%- if cart.item_count < 100 -%}
@@ -824,7 +827,8 @@ document.querySelectorAll('header-menu').forEach(headerMenu => {
       "type": "link_list",
       "id": "menu",
       "default": "main-menu",
-      "label": "t:sections.header.settings.menu.label"
+      "label": "t:sections.header.settings.menu.label",
+      "info": "Nested first-level items become Woman, Man, and other groups. Edit each link in Shopify admin → Online Store → Navigation."
     },
     {
       "type": "select",
@@ -979,8 +983,11 @@ document.querySelectorAll('header-menu').forEach(headerMenu => {
     },
     {
       "type": "header",
-      "content": "JUN'S menu",
-      "info": "Uses the header menu. Nested first-level items become primary groups. Add Menu group blocks to use separate menus."
+      "content": "JUN'S menu"
+    },
+    {
+      "type": "paragraph",
+      "content": "Woman and Man links come from your Shopify navigation. In Shopify admin: Online Store → Navigation, open the assigned menu and point each Man item at the right collection. In the theme editor: use the Menu setting, or add a Menu group block and pick a separate Man menu."
     },
     {
       "type": "checkbox",
@@ -1080,7 +1087,8 @@ document.querySelectorAll('header-menu').forEach(headerMenu => {
         {
           "type": "link_list",
           "id": "menu",
-          "label": "Menu"
+          "label": "Menu",
+          "info": "Choose a Shopify menu for this group. Create or edit it in Shopify admin → Online Store → Navigation to set Man collection URLs."
         },
         {
           "type": "header",

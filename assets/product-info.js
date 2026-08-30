@@ -82,9 +82,10 @@ if (!customElements.get("product-info")) {
           this.pendingRequestUrl ||
           this.dataset.url;
         this.pendingRequestUrl = productUrl;
-        const shouldSwapProduct = this.dataset.url !== productUrl;
+        const isJunsProduct = this.classList.contains("juns-product");
+        const shouldSwapProduct = !isJunsProduct && this.dataset.url !== productUrl;
         const shouldFetchFullPage =
-          this.dataset.updateUrl === "true" && shouldSwapProduct;
+          !isJunsProduct && this.dataset.updateUrl === "true" && shouldSwapProduct;
 
         this.renderProductInfo({
           requestUrl: this.buildRequestUrlWithParams(
@@ -197,8 +198,8 @@ if (!customElements.get("product-info")) {
             callback(html);
           })
           .then(() => {
-            // set focus to last clicked option value
-            document.querySelector(`#${targetId}`)?.focus();
+            if (this.classList.contains("juns-product")) return;
+            document.querySelector(`#${targetId}`)?.focus({ preventScroll: true });
           })
           .catch((error) => {
             if (error.name === "AbortError") {
@@ -234,13 +235,40 @@ if (!customElements.get("product-info")) {
 
       updateOptionValues(html) {
         const variantSelects = html.querySelector("variant-selects");
-        if (variantSelects) {
-          HTMLUpdateUtility.viewTransition(
-            this.variantSelectors,
-            variantSelects,
-            this.preProcessHtmlCallbacks
-          );
+        if (!variantSelects) return;
+        if (this.classList.contains("juns-product")) {
+          const liveRoot = this.querySelector("variant-selects") || this;
+          const liveJson = liveRoot.querySelector("[data-selected-variant]");
+          const incomingJson = variantSelects.querySelector("[data-selected-variant]");
+          if (liveJson && incomingJson) liveJson.textContent = incomingJson.textContent;
+          const liveValues = liveRoot.querySelectorAll("[data-selected-value]");
+          variantSelects.querySelectorAll("[data-selected-value]").forEach((source, index) => {
+            if (liveValues[index]) liveValues[index].textContent = source.textContent;
+          });
+          const liveRadios = Array.from(this.querySelectorAll('input[type="radio"]'));
+          variantSelects.querySelectorAll('input[type="radio"]').forEach((source) => {
+            const dest =
+              (source.dataset.optionValueId &&
+                liveRadios.find((input) => input.dataset.optionValueId === source.dataset.optionValueId)) ||
+              liveRadios.find(
+                (input) => input.name.trim() === source.name.trim() && input.value.trim() === source.value.trim()
+              );
+            if (!dest) return;
+            dest.checked = source.checked;
+            dest.disabled = source.disabled;
+            dest.classList.toggle("disabled", source.classList.contains("disabled"));
+            dest.classList.toggle("visually-disabled", source.classList.contains("visually-disabled"));
+            const label = dest.labels?.[0] || this.querySelector(`label[for="${CSS.escape(dest.id)}"]`);
+            const unavailable = dest.disabled || dest.classList.contains("disabled") || dest.classList.contains("visually-disabled");
+            if (label) label.classList.toggle("is-unavailable", unavailable);
+          });
+          return;
         }
+        HTMLUpdateUtility.viewTransition(
+          this.variantSelectors,
+          variantSelects,
+          this.preProcessHtmlCallbacks
+        );
       }
 
       handleUpdateProductInfo(productUrl) {
@@ -258,6 +286,23 @@ if (!customElements.get("product-info")) {
           }
 
           this.updateMedia(html, variant?.featured_media?.id);
+          if (productUrl) this.dataset.url = productUrl;
+
+          if (this.classList.contains("juns-product")) {
+            const incomingTitle = (
+              html.querySelector(".product__title h1")?.textContent ||
+              html.querySelector(".product-title-mobile")?.textContent ||
+              ""
+            )
+              .replace(/\s+/g, " ")
+              .trim();
+            if (incomingTitle) {
+              const liveTitle = this.querySelector(".product__title h1");
+              if (liveTitle) liveTitle.textContent = incomingTitle;
+              const stickyTitle = document.querySelector("[data-juns-sticky] .juns-product-sticky__title");
+              if (stickyTitle) stickyTitle.textContent = incomingTitle;
+            }
+          }
 
           const updateSourceFromDestination = (
             id,
@@ -292,8 +337,9 @@ if (!customElements.get("product-info")) {
           this.updateProductSavings(html);
           this.updateQuantityRules(this.sectionId, html);
           
-          // Update quantity break blocks
-          this.updateQuantityBreakBlocks(html);
+          if (!this.classList.contains("juns-product")) {
+            this.updateQuantityBreakBlocks(html);
+          }
           
           this.querySelector(
             `#Quantity-Rules-${this.dataset.section}`
@@ -386,6 +432,7 @@ if (!customElements.get("product-info")) {
 
         const mediaGallerySource = this.querySelector("media-gallery ul");
         const mediaGalleryDestination = html.querySelector(`media-gallery ul`);
+        const isJunsProduct = this.classList.contains("juns-product");
 
         const refreshSourceData = () => {
           if (this.hasAttribute("data-zoom-on-hover")) enableZoomOnHover(2);
@@ -420,7 +467,11 @@ if (!customElements.get("product-info")) {
             if (
               !sourceSet.has(mediaGalleryDestinationItems[i].dataset.mediaId)
             ) {
-              mediaGallerySource.prepend(mediaGalleryDestinationItems[i]);
+              if (isJunsProduct) {
+                mediaGallerySource.append(mediaGalleryDestinationItems[i]);
+              } else {
+                mediaGallerySource.prepend(mediaGalleryDestinationItems[i]);
+              }
               shouldRefresh = true;
             }
           }
@@ -441,31 +492,35 @@ if (!customElements.get("product-info")) {
               refreshSourceData();
 
           // if media galleries don't match, sort to match new data order
-          mediaGalleryDestinationItems.forEach(
-            (destinationItem, destinationIndex) => {
-              const sourceData = sourceMap.get(destinationItem.dataset.mediaId);
+          if (!isJunsProduct) {
+            mediaGalleryDestinationItems.forEach(
+              (destinationItem, destinationIndex) => {
+                const sourceData = sourceMap.get(destinationItem.dataset.mediaId);
 
-              if (sourceData && sourceData.index !== destinationIndex) {
-                mediaGallerySource.insertBefore(
-                  sourceData.item,
-                  mediaGallerySource.querySelector(
-                    `li:nth-of-type(${destinationIndex + 1})`
-                  )
-                );
+                if (sourceData && sourceData.index !== destinationIndex) {
+                  mediaGallerySource.insertBefore(
+                    sourceData.item,
+                    mediaGallerySource.querySelector(
+                      `li:nth-of-type(${destinationIndex + 1})`
+                    )
+                  );
 
-                // refresh source now that it has been modified
-                [mediaGallerySourceItems, sourceSet, sourceMap] =
-                  refreshSourceData();
+                  // refresh source now that it has been modified
+                  [mediaGallerySourceItems, sourceSet, sourceMap] =
+                    refreshSourceData();
+                }
               }
-            }
-          );
+            );
+          }
         }
 
         // set featured media as active in the media gallery
-        this.querySelector(`media-gallery`)?.setActiveMedia?.(
-          `${this.dataset.section}-${variantFeaturedMediaId}`,
-          true
-        );
+        if (!isJunsProduct) {
+          this.querySelector(`media-gallery`)?.setActiveMedia?.(
+            `${this.dataset.section}-${variantFeaturedMediaId}`,
+            true
+          );
+        }
 
         // update media modal
         const modalContent = this.productModal?.querySelector(

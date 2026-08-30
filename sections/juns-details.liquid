@@ -1,0 +1,91 @@
+{{ 'juns-home.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="{{ 'juns-home.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign details_title = section.settings.title
+  if details_title == blank
+    assign details_title = 'juns.home.details_title' | t
+  endif
+  assign scroll_label = section.settings.scroll_label
+  if scroll_label == blank
+    assign scroll_label = 'juns.home.details_scroll' | t
+  endif
+  assign lookbook_url = blank
+  if section.settings.lookbook_collection != blank
+    assign lookbook_url = section.settings.lookbook_collection.url
+  elsif section.settings.lookbook_link != blank
+    assign lookbook_url = section.settings.lookbook_link
+  endif
+-%}
+
+<juns-details
+  class="juns-details"
+  {% if lookbook_url != blank %}
+    data-lookbook-url="{{ lookbook_url }}"
+  {% endif %}
+>
+  {%- if lookbook_url != blank -%}
+    <a class="juns-details__cue" href="{{ lookbook_url }}" data-juns-details-cue>
+      <h2 class="juns-details__title">{{ details_title | escape }}</h2>
+      <p class="juns-details__scroll">{{ scroll_label | escape }}</p>
+      <span class="juns-details__line" aria-hidden="true">
+        <span class="juns-details__fill" data-juns-details-fill></span>
+        <span class="juns-details__dot" data-juns-details-dot></span>
+      </span>
+    </a>
+  {%- else -%}
+    <div class="juns-details__cue">
+      <h2 class="juns-details__title">{{ details_title | escape }}</h2>
+      <p class="juns-details__scroll">{{ scroll_label | escape }}</p>
+      <span class="juns-details__line" aria-hidden="true">
+        <span class="juns-details__fill"></span>
+        <span class="juns-details__dot"></span>
+      </span>
+    </div>
+  {%- endif -%}
+</juns-details>
+
+{% schema %}
+{
+  "name": "THE DETAILS",
+  "tag": "section",
+  "class": "juns-section-details",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Full white screen after WOMEN / MEN. Keep scrolling on this screen to open the lookbook collection or page you choose."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "THE DETAILS"
+    },
+    {
+      "type": "text",
+      "id": "scroll_label",
+      "label": "Scroll label",
+      "default": "SCROLL DOWN"
+    },
+    {
+      "type": "collection",
+      "id": "lookbook_collection",
+      "label": "Lookbook collection"
+    },
+    {
+      "type": "url",
+      "id": "lookbook_link",
+      "label": "Lookbook link",
+      "info": "Used only when no lookbook collection is selected. Choose a page or campaign collection here if the lookbook is not a collection."
+    }
+  ],
+  "presets": [
+    {
+      "name": "THE DETAILS"
+    }
+  ]
+}
+{% endschema %}

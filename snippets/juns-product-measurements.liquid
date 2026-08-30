@@ -1,0 +1,43 @@
+{% doc %}
+  Product measurements text link and size-chart modal for the JUN'S product page.
+
+  @param {object} product - Current product
+{% enddoc %}
+
+<div class="juns-product-measurements">
+  <modal-opener
+    class="product-popup-modal__opener no-js-hidden juns-product-measurements__opener"
+    data-modal="#PopupModal-juns-measurements"
+  >
+    <button
+      id="ProductPopup-juns-measurements"
+      class="juns-product-link"
+      type="button"
+      aria-haspopup="dialog"
+    >
+      {{ 'juns.product.product_measurements' | t }}
+    </button>
+  </modal-opener>
+  <modal-dialog id="PopupModal-juns-measurements" class="product-popup-modal">
+    <div
+      role="dialog"
+      aria-label="{{ 'juns.product.product_measurements' | t }}"
+      aria-modal="true"
+      class="product-popup-modal__content"
+      tabindex="-1"
+    >
+      <button
+        id="ModalClose-juns-measurements"
+        type="button"
+        class="product-popup-modal__toggle"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {% render 'icon-close' %}
+      </button>
+      <div class="product-popup-modal__content-info">
+        <h2 class="h2">{{ 'juns.product.product_measurements' | t }}</h2>
+        {% render 'dynamic-size-chart', product: product %}
+      </div>
+    </div>
+  </modal-dialog>
+</div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="js{% if settings.juns_use_portrait_ratio %} juns-product-ratio-23{% endif %}" lang="{{ request.locale.iso_code }}">
+<html class="js{% if settings.juns_use_portrait_ratio %} juns-product-ratio-23{% endif %}{% if settings.juns_page_transition %} juns-page-transition{% endif %}" lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -408,6 +408,17 @@
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'lumin-theme.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'juns-design-system.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- if settings.juns_page_transition -%}
+      {{ 'juns-page-transition.css' | asset_url | stylesheet_tag }}
+      <script>
+        try {
+          if (sessionStorage.getItem('juns-pt') === '1') {
+            document.documentElement.classList.add('juns-pt-pending');
+          }
+        } catch (error) {}
+      </script>
+      <script src="{{ 'juns-page-transition.js' | asset_url }}" defer></script>
+    {%- endif -%}
     {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
 
     {%- if settings.cart_type == 'drawer' or settings.enable_recently_viewed -%}
@@ -552,7 +563,9 @@
     {% render 'lumin-wishlist-drawer' %}
     {% render 'lumin-recently-viewed-drawer' %}
 
+{% comment %} JUN'S AI bubble + stylist/dress popup disabled for now
 {% render 'juns-ai-support-integration' %}
+{% endcomment %}
 {% render 'juns-metricool-integration' %}
 
 

@@ -24,8 +24,8 @@
         if swatch_count > 0 and block.settings.swatch_shape != 'none'
           if block.settings.picker_type == 'dropdown'
             assign picker_type = 'swatch_dropdown'
-          elsif swatch_type == 'variant_image' and product.variants[forloop.index0].image == blank
-            assign picker_type = 'swatch'
+          elsif swatch_type == 'variant_image'
+            assign picker_type = 'button'
           elsif swatch_type == 'color'
             assign picker_type = 'swatch'
           endif
@@ -47,17 +47,36 @@
         if downcased_option == size_trigger
           assign is_size = true
         endif
-        if request.page_type == 'product' and option_plain contains 'size'
-          assign is_size = true
+        if request.page_type == 'product'
+          if option_plain contains 'size' or option_plain contains 'taille' or option_plain contains 'pointure'
+            assign is_size = true
+          endif
+        endif
+
+        assign is_color = false
+        if option_plain contains 'color' or option_plain contains 'colour' or option_plain contains 'couleur' or option_plain contains 'teinte' or option_plain contains 'shade'
+          assign is_color = true
+        endif
+        if forloop.first and swatch_count > 0 and is_size == false
+          assign is_color = true
         endif
       -%}
       {%- if picker_type == 'swatch' -%}
         <fieldset class="js product-form__input product-form__input--swatch juns-product-option juns-product-option--color">
           <legend class="form__label {% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}">
-            {{ option.name }}:
-            <span data-selected-value>
-              {{- option.selected_value -}}
-            </span>
+            {%- if request.page_type == 'product' -%}
+              <span data-selected-value>{{- option.selected_value -}}</span>
+              {%- if product.selected_or_first_available_variant.sku != blank -%}
+                <span data-juns-sku> | {{ product.selected_or_first_available_variant.sku }}</span>
+              {%- else -%}
+                <span data-juns-sku hidden></span>
+              {%- endif -%}
+            {%- else -%}
+              {{ option.name }}:
+              <span data-selected-value>
+                {{- option.selected_value -}}
+              </span>
+            {%- endif -%}
           </legend>
           
           {% render 'product-variant-options', 
@@ -68,10 +87,32 @@
           %}
         </fieldset>
       {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input product-form__input--pill juns-product-option{% if is_size %} juns-product-option--size{% endif %}">
-          <legend class="form__label{% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}">{{ option.name }}: <span data-selected-value>
+        <fieldset class="js product-form__input product-form__input--pill juns-product-option{% if is_size %} juns-product-option--size{% endif %}{% if is_color %} juns-product-option--color{% endif %}"{% if is_size and request.page_type == 'product' %} data-juns-size{% endif %}>
+          <legend class="form__label{% if block.settings.label_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.label_style == 'subtitle' %} subtitle{% endif %}">
+            {%- if is_color and request.page_type == 'product' -%}
+              <span data-selected-value>{{- option.selected_value -}}</span>
+              {%- if product.selected_or_first_available_variant.sku != blank -%}
+                <span data-juns-sku> | {{ product.selected_or_first_available_variant.sku }}</span>
+              {%- else -%}
+                <span data-juns-sku hidden></span>
+              {%- endif -%}
+            {%- else -%}
+              {{ option.name }}: <span data-selected-value>
               {{- option.selected_value -}}
-            </span></legend>
+            </span>
+            {%- endif -%}
+          </legend>
+          {%- if is_size and request.page_type == 'product' -%}
+            <button
+              type="button"
+              class="juns-product-size-close"
+              data-juns-size-close
+              aria-label="{{ 'juns.product.close_size' | t }}"
+            >
+              ×
+            </button>
+            <p class="juns-product-select-size">{{ 'juns.product.select_size' | t }}</p>
+          {%- endif -%}
           {% if is_size %}
           <span class="juns-product-size-chart-wrap">
             <modal-opener

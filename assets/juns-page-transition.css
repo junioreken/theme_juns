@@ -1,0 +1,84 @@
+@view-transition {
+  navigation: none;
+}
+
+html.juns-pt-pending::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+.juns-pt-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.juns-pt-cover.is-blocking {
+  pointer-events: auto;
+}
+
+.juns-pt-cover__tile {
+  position: absolute;
+  background: #ffffff;
+  transform: scale(0.58);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.juns-pt-cover.is-holding .juns-pt-cover__tile,
+.juns-pt-cover.is-revealing .juns-pt-cover__tile {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.juns-pt-cover.is-covering .juns-pt-cover__tile,
+.juns-pt-cover.is-revealing .juns-pt-cover__tile {
+  animation-duration: 0.26s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+.juns-pt-cover.is-covering .juns-pt-cover__tile {
+  animation-name: juns-pt-cover-in;
+  animation-delay: var(--juns-pt-delay, 0s);
+}
+
+.juns-pt-cover.is-revealing .juns-pt-cover__tile {
+  animation-name: juns-pt-cover-out;
+  animation-delay: var(--juns-pt-delay, 0s);
+}
+
+@keyframes juns-pt-cover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.58);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes juns-pt-cover-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.juns-pt-pending::after,
+  .juns-pt-cover {
+    display: none;
+  }
+}

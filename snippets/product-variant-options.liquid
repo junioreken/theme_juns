@@ -32,15 +32,20 @@
 
   assign cleaned_option_names = cleaned_option_names_string | split: ','
 
+  assign option_name_product = option.name | downcase
   assign use_swatch = false
 
   for option_name in cleaned_option_names
-    assign option_name_product = option.name | downcase
     if option_name == option_name_product and block.settings.swatch_shape != 'none'
       assign use_swatch = true
       break
     endif
   endfor
+  if use_swatch == false and block.settings.swatch_shape != 'none'
+    if option_name_product contains 'color' or option_name_product contains 'colour' or option_name_product contains 'couleur'
+      assign use_swatch = true
+    endif
+  endif
 
     assign swatch_focal_point = null
     if value.swatch.image
@@ -67,9 +72,7 @@
     {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
   {%- endcapture -%}
 
-  {%- capture input_name -%}
-    {{ option.name }}-{{ option.position }}
-  {%- endcapture -%}
+  {%- capture input_name -%}{{ option.name | strip }}-{{ option.position }}{%- endcapture -%}
 
   {%- capture input_dataset -%}
     data-product-url="{{ value.product_url }}"
@@ -134,6 +137,7 @@
         <label
           class="swatch-input__label lumin-lable swatch-image lumin-variant-image{% if block.settings.swatch_shape == 'square' %} swatch-input__label--square{% endif %}"
           for="{{ input_id }}"
+          data-juns-color="{% render 'juns-color-background', name: value.name, swatch: value.swatch %}"
           style="--swatch-input--size: {{ block.settings.swatch_size }}rem;--swatch_image_adapt_height: {{swatch_image_adapt_height}};
             background-image:url(
               {%- liquid
@@ -177,6 +181,7 @@
         <label
           for="{{ input_id }}"
           data-{{ option.name | downcase | replace: ' ', '-' }}="{{value}}"
+          data-juns-color="{% render 'juns-color-background', name: value.name, swatch: value.swatch %}"
           class="swatch-input__label lumin-label lumin-variant-image{% if block.settings.swatch_shape == 'square' %} swatch-input__label--square{% endif %}"
           style="--swatch-input--size: {{ block.settings.swatch_size }}rem;
             height:{{block.settings.swatch_size}}rem;width:{{block.settings.swatch_size}}rem;padding:0;

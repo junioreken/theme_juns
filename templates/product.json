@@ -24,9 +24,9 @@
             "title_size_dt": 18,
             "title_size_mb": 16,
             "title_line_height": 1.2,
-            "title_text_transform": "none",
+            "title_text_transform": "uppercase",
             "title_letter_spacing": 0,
-            "title_font_weight": 400
+            "title_font_weight": 300
           }
         },
         "price": {
@@ -122,10 +122,10 @@
             "label_style": "body",
             "font_size": 12,
             "font_style": "normal",
-            "swatch_type": "color",
-            "swatch_shape": "circle",
-            "swatch_size": 1.2,
-            "swatch_image_height": "square",
+            "swatch_type": "variant_image",
+            "swatch_shape": "square",
+            "swatch_size": 4.8,
+            "swatch_image_height": "portrait",
             "swatch_image_custom_radius_value": 2,
             "size_trigger": "Size",
             "chart_id": "Size Chart",
@@ -395,7 +395,7 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": false,
+            "show_dynamic_checkout": true,
             "show_gift_card_recipient": true,
             "skip_cart": false,
             "button_padding_top": 0,
@@ -466,14 +466,14 @@
             "icon": "none",
             "content": "",
             "page": "",
-            "open_by_default": false,
+            "open_by_default": true,
             "show_product_description": true
           }
         },
         "collapsible_tab_ptCdTk": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Shipping & returns",
+            "heading": "SHIPPING, EXCHANGES AND RETURNS",
             "icon": "none",
             "content": "<p>If you're unhappy with your purchase, we'll find a solution for you. Most of our products can be returned within 14 days.  Returns will be refunded to the original payment method or as a store credit. We do our best to make you comfortable, because let's face it, you're the best.</p>",
             "page": "",
@@ -484,7 +484,7 @@
         "collapsible_tab_EBKNVc": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Care",
+            "heading": "COMPOSITION, CARE & ORIGIN",
             "icon": "none",
             "content": "<ul><li>Hand wash gently in cold water.</li><li>Use mild detergent only.</li><li>Do not bleach.</li><li>Hang or lay flat to dry — avoid direct sunlight.</li><li>Iron on low heat if needed.<br/><br/><em><strong>Handle with love to keep your JUN’S piece beautiful for longer</strong></em></li></ul>",
             "page": "",
@@ -525,13 +525,13 @@
         "shipping_CGrYT3",
         "feature_VLqeyQ",
         "collapsible_tab_r6xqnX",
-        "collapsible_tab_ptCdTk",
         "collapsible_tab_EBKNVc",
+        "collapsible_tab_ptCdTk",
         "lumin_cross_sells_PdKwRH"
       ],
       "custom_css": [],
       "settings": {
-        "enable_sticky_info": true,
+        "enable_sticky_info": false,
         "no_scroll": false,
         "show_feature_image_first": true,
         "color_scheme": "background-1",
@@ -579,13 +579,13 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "YOU MIGHT LIKE",
         "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
+        "products_to_show": 60,
+        "columns_desktop": 6,
         "color_scheme": "scheme-6d40021f-e55e-49ec-a8a3-6a2fa5087120",
         "image_ratio": "portrait",
-        "image_no_crop": true,
+        "image_no_crop": false,
         "show_secondary_image": false,
         "show_vendor": false,
         "show_scroll_tags": false,

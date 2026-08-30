@@ -1,0 +1,433 @@
+{% doc %}
+  Gendered product lists for the JUN'S product page.
+  Complete the look uses coordinating collections in the buy box.
+  Related uses same-gender products for You might like.
+
+  @param {object} product - Current product
+  @param {string} intent - 'complete' or 'related'
+  @param {number} [limit] - Maximum products to render
+  @param {string} [heading] - Optional related heading
+  @param {number} [columns_desktop] - Related grid columns on desktop
+  @param {string} [columns_mobile] - Related grid columns on mobile
+{% enddoc %}
+
+{%- liquid
+  assign rec_intent = intent | default: 'related'
+  if rec_intent == 'complete'
+    assign rec_limit = limit | default: 4 | plus: 0
+  else
+    assign rec_limit = limit | default: 60 | plus: 0
+  endif
+
+  assign men_handles = ',men-collection,jacket,mens-accessories-copy,men-shoes-copy,jacket-copy,men-top-copy,pants-copy,'
+  assign is_men = false
+  for collection in product.collections
+    assign handle_token = ',' | append: collection.handle | append: ','
+    if men_handles contains handle_token
+      assign is_men = true
+    endif
+  endfor
+
+  assign tags_wrapped = ',' | append: product.tags | join: ',' | downcase | append: ','
+  if tags_wrapped contains ',men,' or tags_wrapped contains ',mens,' or tags_wrapped contains ',homme,'
+    assign is_men = true
+  endif
+  if tags_wrapped contains ',women,' or tags_wrapped contains ',womens,' or tags_wrapped contains ',femme,' or tags_wrapped contains ',lady,' or tags_wrapped contains ',ladies,'
+    assign is_men = false
+  endif
+
+  assign haystack = product.title | append: ' ' | append: product.type | append: ' ' | append: product.tags | join: ' ' | downcase
+  assign main_kind = 'other'
+  if haystack contains 'dress' or haystack contains 'gown' or haystack contains 'robe'
+    assign main_kind = 'dress'
+  elsif haystack contains 'skirt'
+    assign main_kind = 'skirt'
+  elsif haystack contains 'heel' or haystack contains 'shoe' or haystack contains 'pump' or haystack contains 'boot' or haystack contains 'sandal' or haystack contains 'loafer'
+    assign main_kind = 'shoe'
+  elsif haystack contains 'earring' or haystack contains 'necklace' or haystack contains 'bracelet' or haystack contains 'jewel' or haystack contains 'sunglass' or haystack contains 'scarf' or haystack contains 'belt' or haystack contains 'cap' or haystack contains 'hat'
+    assign main_kind = 'accessory'
+  elsif haystack contains 'bag' or haystack contains 'tote' or haystack contains 'handbag' or haystack contains 'purse' or haystack contains 'clutch'
+    assign main_kind = 'bag'
+  elsif haystack contains 'jacket' or haystack contains 'coat' or haystack contains 'blazer' or haystack contains 'puffer'
+    assign main_kind = 'jacket'
+  elsif haystack contains 'pant' or haystack contains 'jean' or haystack contains 'trouser'
+    assign main_kind = 'pant'
+  elsif haystack contains 'top' or haystack contains 'shirt' or haystack contains 'blouse' or haystack contains 'sweater' or haystack contains 'knit'
+    assign main_kind = 'top'
+  endif
+
+  if is_men
+    assign related_handles = 'men-collection,jacket,jacket-copy,pants-copy,mens-accessories-copy,men-shoes-copy,men-top-copy'
+    if main_kind == 'jacket'
+      assign complete_handles = 'jacket-copy,pants-copy,men-top-copy,men-shoes-copy'
+    elsif main_kind == 'top'
+      assign complete_handles = 'jacket-copy,men-top-copy,men-shoes-copy,jacket'
+    elsif main_kind == 'pant'
+      assign complete_handles = 'pants-copy,jacket,men-top-copy,men-shoes-copy'
+    elsif main_kind == 'shoe'
+      assign complete_handles = 'men-shoes-copy,jacket-copy,pants-copy'
+    elsif main_kind == 'accessory'
+      assign complete_handles = 'men-top-copy,jacket,jacket-copy'
+    else
+      assign complete_handles = 'men-top-copy,men-shoes-copy,jacket-copy,pants-copy'
+    endif
+  else
+    assign related_handles = 'dresses,tops,jackets,skirts,night-out,matching-set,accessories-1,bags,shoes,pants-jeans,new-arrivals'
+    if main_kind == 'dress' or main_kind == 'skirt'
+      assign complete_handles = 'shoes,accessories-1,bags,jackets,tops'
+    elsif main_kind == 'jacket'
+      assign complete_handles = 'tops,pants-jeans,shoes,accessories-1,bags'
+    elsif main_kind == 'top'
+      assign complete_handles = 'pants-jeans,skirts,shoes,accessories-1,bags,jackets'
+    elsif main_kind == 'pant'
+      assign complete_handles = 'tops,jackets,shoes,accessories-1,bags'
+    elsif main_kind == 'shoe'
+      assign complete_handles = 'accessories-1,bags,jackets,tops'
+    elsif main_kind == 'bag'
+      assign complete_handles = 'accessories-1,shoes,jackets,tops'
+    elsif main_kind == 'accessory'
+      assign complete_handles = 'shoes,bags,jackets,tops'
+    else
+      assign complete_handles = 'shoes,accessories-1,bags,jackets,tops'
+    endif
+  endif
+
+  if rec_intent == 'complete'
+    assign handle_list = complete_handles
+    assign per_collection = 1
+  else
+    assign handle_list = related_handles
+    assign per_collection = 5
+    assign handle_array = handle_list | split: ','
+    assign rotate_n = 0
+    for h in handle_array
+      if h != blank
+        assign rotate_n = rotate_n | plus: 1
+      endif
+    endfor
+    if rotate_n < 1
+      assign rotate_n = 1
+    endif
+    assign rotate_start = product.id | modulo: rotate_n
+    assign rotated_handles = ''
+    assign idx = 0
+    for h in handle_array
+      if h == blank
+        continue
+      endif
+      if idx >= rotate_start
+        assign rotated_handles = rotated_handles | append: h | append: ','
+      endif
+      assign idx = idx | plus: 1
+    endfor
+    assign idx = 0
+    for h in handle_array
+      if h == blank
+        continue
+      endif
+      if idx < rotate_start
+        assign rotated_handles = rotated_handles | append: h | append: ','
+      endif
+      assign idx = idx | plus: 1
+    endfor
+    assign handle_list = rotated_handles
+  endif
+
+  assign ordered_handles = handle_list | split: ','
+  assign used_ids = ',' | append: product.id | append: ','
+  assign used_handles = ','
+  assign shown = 0
+  assign card_context = 'might-like'
+  if rec_intent == 'complete'
+    assign card_context = 'look'
+  endif
+
+  if rec_intent == 'complete'
+    assign curated_list = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+  elsif rec_intent == 'related'
+    assign curated_list = product.metafields['shopify--discovery--product_recommendation'].related_products.value
+  endif
+-%}
+
+{%- capture rec_items -%}
+  {%- if curated_list != blank -%}
+    {%- for rec_product in curated_list -%}
+      {%- if shown >= rec_limit -%}
+        {%- break -%}
+      {%- endif -%}
+      {%- assign id_token = ',' | append: rec_product.id | append: ',' -%}
+      {%- if used_ids contains id_token or rec_product.tags contains 'hide_product' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign rec_blob = rec_product.handle | append: ' ' | append: rec_product.title | downcase -%}
+      {%- if is_men -%}
+        {%- if rec_blob contains 'women' or rec_blob contains 'femme' or rec_blob contains 'lady' -%}
+          {%- continue -%}
+        {%- endif -%}
+      {%- elsif rec_blob contains 'mens' or rec_blob contains 'homme' or rec_blob contains 'men-' or rec_blob contains 'for-men' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign used_ids = used_ids | append: rec_product.id | append: ',' -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li class="{% if rec_intent == 'complete' %}juns-complete-look__item{% else %}grid__item{% endif %}">
+        {% render 'juns-card-product',
+          card_product: rec_product,
+          image_ratio: 'adapt',
+          show_secondary_image: false,
+          show_badges: false,
+          show_swatches: false,
+          lazy_load: true,
+          context: card_context
+        %}
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- if rec_intent == 'related' and recommendations.performed and recommendations.products_count > 0 -%}
+    {%- for rec_product in recommendations.products -%}
+      {%- if shown >= rec_limit -%}
+        {%- break -%}
+      {%- endif -%}
+      {%- assign id_token = ',' | append: rec_product.id | append: ',' -%}
+      {%- if used_ids contains id_token or rec_product.tags contains 'hide_product' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign rec_blob = rec_product.handle | append: ' ' | append: rec_product.title | downcase -%}
+      {%- if is_men -%}
+        {%- if rec_blob contains 'women' or rec_blob contains 'femme' or rec_blob contains 'lady' -%}
+          {%- continue -%}
+        {%- endif -%}
+      {%- elsif rec_blob contains 'mens' or rec_blob contains 'homme' or rec_blob contains 'men-' or rec_blob contains 'for-men' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign used_ids = used_ids | append: rec_product.id | append: ',' -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li class="grid__item">
+        {% render 'juns-card-product',
+          card_product: rec_product,
+          image_ratio: 'adapt',
+          show_secondary_image: false,
+          show_badges: false,
+          show_swatches: false,
+          lazy_load: true,
+          context: card_context
+        %}
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- for handle in ordered_handles -%}
+    {%- if shown >= rec_limit -%}
+      {%- break -%}
+    {%- endif -%}
+    {%- if handle == blank -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign handle_token = ',' | append: handle | append: ',' -%}
+    {%- if used_handles contains handle_token -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign used_handles = used_handles | append: handle | append: ',' -%}
+    {%- assign rec_collection = collections[handle] -%}
+    {%- if rec_collection == empty or rec_collection.products_count == 0 -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign collection_shown = 0 -%}
+    {%- assign handle_salt = forloop.index | times: 37 -%}
+    {%- assign max_skip = rec_collection.products_count | minus: per_collection -%}
+    {%- if max_skip < 0 -%}
+      {%- assign max_skip = 0 -%}
+    {%- endif -%}
+    {%- assign rec_skip = product.id | plus: handle_salt | modulo: rec_collection.products_count -%}
+    {%- if rec_skip > max_skip -%}
+      {%- assign rec_skip = max_skip -%}
+    {%- endif -%}
+
+    {%- if rec_intent == 'complete' -%}
+      {%- assign eligible_count = 0 -%}
+      {%- for rec_product in rec_collection.products -%}
+        {%- assign id_token = ',' | append: rec_product.id | append: ',' -%}
+        {%- if used_ids contains id_token or rec_product.tags contains 'hide_product' -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign rec_hay = rec_product.title | append: ' ' | append: rec_product.type | downcase -%}
+        {%- assign rec_kind = 'other' -%}
+        {%- if rec_hay contains 'dress' or rec_hay contains 'gown' or rec_hay contains 'robe' -%}
+          {%- assign rec_kind = 'dress' -%}
+        {%- elsif rec_hay contains 'skirt' -%}
+          {%- assign rec_kind = 'skirt' -%}
+        {%- elsif rec_hay contains 'heel' or rec_hay contains 'shoe' or rec_hay contains 'pump' or rec_hay contains 'boot' or rec_hay contains 'sandal' or rec_hay contains 'loafer' -%}
+          {%- assign rec_kind = 'shoe' -%}
+        {%- elsif rec_hay contains 'earring' or rec_hay contains 'necklace' or rec_hay contains 'bracelet' or rec_hay contains 'jewel' or rec_hay contains 'sunglass' or rec_hay contains 'scarf' or rec_hay contains 'belt' or rec_hay contains 'cap' or rec_hay contains 'hat' -%}
+          {%- assign rec_kind = 'accessory' -%}
+        {%- elsif rec_hay contains 'bag' or rec_hay contains 'tote' or rec_hay contains 'handbag' or rec_hay contains 'purse' or rec_hay contains 'clutch' -%}
+          {%- assign rec_kind = 'bag' -%}
+        {%- elsif rec_hay contains 'jacket' or rec_hay contains 'coat' or rec_hay contains 'blazer' or rec_hay contains 'puffer' -%}
+          {%- assign rec_kind = 'jacket' -%}
+        {%- elsif rec_hay contains 'pant' or rec_hay contains 'jean' or rec_hay contains 'trouser' -%}
+          {%- assign rec_kind = 'pant' -%}
+        {%- elsif rec_hay contains 'top' or rec_hay contains 'shirt' or rec_hay contains 'blouse' or rec_hay contains 'sweater' or rec_hay contains 'knit' -%}
+          {%- assign rec_kind = 'top' -%}
+        {%- endif -%}
+        {%- if rec_kind == main_kind -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign eligible_count = eligible_count | plus: 1 -%}
+      {%- endfor -%}
+      {%- if eligible_count < 1 -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign pick_at = product.id | plus: handle_salt | modulo: eligible_count -%}
+      {%- assign cursor = 0 -%}
+      {%- for rec_product in rec_collection.products -%}
+        {%- if shown >= rec_limit or collection_shown >= per_collection -%}
+          {%- break -%}
+        {%- endif -%}
+        {%- assign id_token = ',' | append: rec_product.id | append: ',' -%}
+        {%- if used_ids contains id_token or rec_product.tags contains 'hide_product' -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign rec_hay = rec_product.title | append: ' ' | append: rec_product.type | downcase -%}
+        {%- assign rec_kind = 'other' -%}
+        {%- if rec_hay contains 'dress' or rec_hay contains 'gown' or rec_hay contains 'robe' -%}
+          {%- assign rec_kind = 'dress' -%}
+        {%- elsif rec_hay contains 'skirt' -%}
+          {%- assign rec_kind = 'skirt' -%}
+        {%- elsif rec_hay contains 'heel' or rec_hay contains 'shoe' or rec_hay contains 'pump' or rec_hay contains 'boot' or rec_hay contains 'sandal' or rec_hay contains 'loafer' -%}
+          {%- assign rec_kind = 'shoe' -%}
+        {%- elsif rec_hay contains 'earring' or rec_hay contains 'necklace' or rec_hay contains 'bracelet' or rec_hay contains 'jewel' or rec_hay contains 'sunglass' or rec_hay contains 'scarf' or rec_hay contains 'belt' or rec_hay contains 'cap' or rec_hay contains 'hat' -%}
+          {%- assign rec_kind = 'accessory' -%}
+        {%- elsif rec_hay contains 'bag' or rec_hay contains 'tote' or rec_hay contains 'handbag' or rec_hay contains 'purse' or rec_hay contains 'clutch' -%}
+          {%- assign rec_kind = 'bag' -%}
+        {%- elsif rec_hay contains 'jacket' or rec_hay contains 'coat' or rec_hay contains 'blazer' or rec_hay contains 'puffer' -%}
+          {%- assign rec_kind = 'jacket' -%}
+        {%- elsif rec_hay contains 'pant' or rec_hay contains 'jean' or rec_hay contains 'trouser' -%}
+          {%- assign rec_kind = 'pant' -%}
+        {%- elsif rec_hay contains 'top' or rec_hay contains 'shirt' or rec_hay contains 'blouse' or rec_hay contains 'sweater' or rec_hay contains 'knit' -%}
+          {%- assign rec_kind = 'top' -%}
+        {%- endif -%}
+        {%- if rec_kind == main_kind -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- if cursor != pick_at -%}
+          {%- assign cursor = cursor | plus: 1 -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign used_ids = used_ids | append: rec_product.id | append: ',' -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- assign collection_shown = collection_shown | plus: 1 -%}
+        <li class="juns-complete-look__item">
+          {% render 'juns-card-product',
+            card_product: rec_product,
+            image_ratio: 'adapt',
+            show_secondary_image: false,
+            show_badges: false,
+            show_swatches: false,
+            lazy_load: true,
+            context: card_context
+          %}
+        </li>
+        {%- break -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign skipped_ok = 0 -%}
+      {%- for rec_product in rec_collection.products -%}
+        {%- if shown >= rec_limit or collection_shown >= per_collection -%}
+          {%- break -%}
+        {%- endif -%}
+        {%- assign id_token = ',' | append: rec_product.id | append: ',' -%}
+        {%- if used_ids contains id_token or rec_product.tags contains 'hide_product' -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- if skipped_ok < rec_skip -%}
+          {%- assign skipped_ok = skipped_ok | plus: 1 -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign used_ids = used_ids | append: rec_product.id | append: ',' -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- assign collection_shown = collection_shown | plus: 1 -%}
+        <li class="grid__item">
+          {% render 'juns-card-product',
+            card_product: rec_product,
+            image_ratio: 'adapt',
+            show_secondary_image: false,
+            show_badges: false,
+            show_swatches: false,
+            lazy_load: true,
+            context: card_context
+          %}
+        </li>
+      {%- endfor -%}
+      {%- if collection_shown < per_collection -%}
+        {%- for rec_product in rec_collection.products -%}
+          {%- if shown >= rec_limit or collection_shown >= per_collection -%}
+            {%- break -%}
+          {%- endif -%}
+          {%- assign id_token = ',' | append: rec_product.id | append: ',' -%}
+          {%- if used_ids contains id_token or rec_product.tags contains 'hide_product' -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- assign used_ids = used_ids | append: rec_product.id | append: ',' -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign collection_shown = collection_shown | plus: 1 -%}
+          <li class="grid__item">
+            {% render 'juns-card-product',
+              card_product: rec_product,
+              image_ratio: 'adapt',
+              show_secondary_image: false,
+              show_badges: false,
+              show_swatches: false,
+              lazy_load: true,
+              context: card_context
+            %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if shown > 0 -%}
+  {%- if rec_intent == 'complete' -%}
+    <section class="juns-complete-look" data-juns-look>
+      <div class="juns-complete-look__head">
+        <h2 class="juns-complete-look__title">{{ 'juns.product.complete_your_look' | t }}</h2>
+        <div class="juns-complete-look__nav"{% if shown <= 4 %} hidden{% endif %}>
+          <button
+            class="juns-complete-look__arrow"
+            type="button"
+            data-juns-look-prev
+            aria-label="{{ 'general.slider.previous_slide' | t }}"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button
+            class="juns-complete-look__arrow"
+            type="button"
+            data-juns-look-next
+            aria-label="{{ 'general.slider.next_slide' | t }}"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+      <ul class="juns-complete-look__list" data-juns-look-list role="list">
+        {{ rec_items }}
+      </ul>
+    </section>
+  {%- else -%}
+    <div class="related-products juns-related__list page-width isolate">
+      {%- if heading != blank -%}
+        <h2 class="related-products__heading juns-related__heading inline-richtext h2">{{ heading }}</h2>
+      {%- else -%}
+        <h2 class="related-products__heading juns-related__heading inline-richtext h2">{{ 'juns.product.you_might_like' | t }}</h2>
+      {%- endif -%}
+      <ul
+        class="grid product-grid juns-related__grid grid--{{ columns_desktop | default: 6 }}-col-desktop"
+        role="list"
+      >
+        {{ rec_items }}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

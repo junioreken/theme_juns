@@ -7,6 +7,7 @@
   - enable_sorting: {Boolean} Show sorting when true
   - filter_type: {String} Type of filter
   - paginate: {Object}
+  - juns_style: {Boolean} JUN'S collection presentation. Default: false (optional)
 
   Usage:
   {% render 'facets', results: collection, enable_filtering: true, enable_sorting: true, filter_type: 'vertical', paginate: paginate %}
@@ -26,9 +27,19 @@
     assign terms = results.terms | escape
     assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
   endif
+  assign juns_collection = false
+  if juns_style == true or juns_style == 'true'
+    assign juns_collection = true
+  endif
+  assign filter_open_label = 'products.facets.filter_button' | t
+  assign filter_sort_label = 'products.facets.filter_and_sort' | t
+  if juns_collection
+    assign filter_open_label = 'juns.collection.filters' | t
+    assign filter_sort_label = 'juns.collection.filters' | t
+  endif
 -%}
 
-<div class="facets-container{% if filter_type == 'drawer' %} facets-container-drawer{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+<div class="facets-container{% if filter_type == 'drawer' %} facets-container-drawer{% endif %}{% if juns_collection %} juns-facets{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
   {%- if filter_type == 'vertical' or filter_type == 'horizontal' -%}
     <facet-filters-form class="facets small-hide">
       <form
@@ -451,16 +462,16 @@
           </span>
           <span class="mobile-facets__open-label button-label medium-hide large-up-hide">
             {%- if enable_filtering and enable_sorting -%}
-              {{ 'products.facets.filter_and_sort' | t }}
+              {{ filter_sort_label }}
             {%- elsif enable_filtering -%}
-              {{ 'products.facets.filter_button' | t }}
+              {{ filter_open_label }}
             {%- elsif enable_sorting -%}
               {{ 'products.facets.sort_button' | t }}
             {%- endif -%}
           </span>
           <span class="mobile-facets__open-label button-label small-hide">
-            {%- if enable_filtering -%}
-              {{ 'products.facets.filter_button' | t }}
+            {%- if enable_filtering or juns_collection -%}
+              {{ filter_open_label }}
             {%- endif -%}
           </span>
         </span>
@@ -477,16 +488,16 @@
               <div class="mobile-facets__header-inner">
                 <h2 class="mobile-facets__heading medium-hide large-up-hide">
                   {%- if enable_filtering and enable_sorting -%}
-                    {{ 'products.facets.filter_and_sort' | t }}
+                    {{ filter_sort_label }}
                   {%- elsif enable_filtering -%}
-                    {{ 'products.facets.filter_button' | t }}
+                    {{ filter_open_label }}
                   {%- elsif enable_sorting -%}
                     {{ 'products.facets.sort_button' | t }}
                   {%- endif -%}
                 </h2>
                 <h2 class="mobile-facets__heading small-hide">
-                  {%- if enable_filtering -%}
-                    {{ 'products.facets.filter_button' | t }}
+                  {%- if enable_filtering or juns_collection -%}
+                    {{ filter_open_label }}
                   {%- endif -%}
                 </h2>
                 <p class="mobile-facets__count">

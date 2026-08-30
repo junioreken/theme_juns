@@ -291,7 +291,7 @@
         "type": "range",
         "id": "logo_width",
         "min": 50,
-        "max": 300,
+        "max": 600,
         "step": 10,
         "default": 100,
         "unit": "px",
@@ -505,6 +505,17 @@
           }
         ],
         "default": "center top"
+      },
+      {
+        "type": "header",
+        "content": "Page transition"
+      },
+      {
+        "type": "checkbox",
+        "id": "juns_page_transition",
+        "label": "Animate between pages",
+        "default": true,
+        "info": "White blocks cover the current page, then uncover the next page or menu. Plays on storefront links, search, and the hamburger menu. Respects reduced-motion settings."
       }
     ]
   },

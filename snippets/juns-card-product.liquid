@@ -1,5 +1,5 @@
 {% doc %}
-  JUN'S product card. Collection uses the interactive card. Related products pass context: 'related'.
+  JUN'S product card. Collection uses the interactive card. You might like passes context: 'might-like'. Complete-the-look thumbnails pass context: 'look'.
 
   @param {object} card_product - Product
   @param {string} [image_ratio] - portrait (2:3), square, or adapt
@@ -7,14 +7,22 @@
   @param {boolean} [show_badges] - SALE / NEW
   @param {boolean} [show_swatches] - Color dots when more than one color exists
   @param {boolean} [lazy_load] - Lazy-load images
-  @param {string} [context] - 'related' disables quick-add, swipe gallery, and collection JS
+  @param {string} [context] - 'look' disables quick-add. 'might-like' shows image, price, and +
 {% enddoc %}
 
 {%- if card_product and card_product != empty -%}
   {%- liquid
     assign related_mode = false
+    assign look_mode = false
+    assign might_like_mode = false
     if context == 'related'
       assign related_mode = true
+    endif
+    if context == 'look'
+      assign look_mode = true
+    endif
+    if context == 'might-like'
+      assign might_like_mode = true
     endif
     assign ratio_name = image_ratio | default: 'portrait'
     assign has_secondary = false
@@ -107,8 +115,12 @@
       endif
     endunless
 
-    if related_mode
+    if related_mode or might_like_mode or look_mode
       assign render_swatches = false
+    endif
+
+    if look_mode
+      assign sizes = '(max-width: 749px) 28vw, 140px'
     endif
 
     assign title_l = card_product.title | downcase
@@ -135,7 +147,7 @@
   -%}
 
   <juns-product-card
-    class="juns-card{% if related_mode %} juns-card--related{% endif %}"
+    class="juns-card{% if related_mode %} juns-card--related{% endif %}{% if look_mode %} juns-card--look{% endif %}{% if might_like_mode %} juns-card--might-like{% endif %}"
     {% unless related_mode %}
     data-ratio="adapt"
     data-has-sizes="{% if has_size_picker %}true{% else %}false{% endif %}"
@@ -168,7 +180,7 @@
                     alt: media.alt | default: card_product.title
                 }}
               </a>
-              {%- if related_mode or gallery_index >= 8 -%}
+              {%- if related_mode or might_like_mode or look_mode or gallery_index >= 8 -%}
                 {%- break -%}
               {%- endif -%}
             {%- endif -%}
@@ -193,8 +205,14 @@
           </a>
         {%- endif -%}
       </div>
-      {% render 'lumin-wishlist-button', product: card_product %}
+      {%- unless look_mode or might_like_mode -%}
+        {% render 'lumin-wishlist-button', product: card_product %}
+      {%- endunless -%}
     </div>
+
+    {%- if look_mode and featured.inventory_management != blank and featured.inventory_quantity > 0 and featured.inventory_quantity <= 5 -%}
+      <p class="juns-card__stock">{{ 'juns.product.few_items_left' | t }}</p>
+    {%- endif -%}
 
     {%- if show_sale or show_new -%}
       <p class="juns-card__badges juns-text-ui">
@@ -265,7 +283,7 @@
       {%- endif -%}
     </div>
 
-    {%- if has_size_picker -%}
+    {%- if has_size_picker or look_mode and card_product.has_only_default_variant == false -%}
       <div class="juns-card__sizes" data-juns-sizes hidden>
         <button class="juns-card__sizes-close juns-text-ui" type="button" data-juns-close-sizes aria-label="{{ 'juns.collection.close_sizes' | t }}">
           ×

@@ -51,7 +51,21 @@
     },
     "product": {
       "add": "ADD",
-      "size_chart": "Size chart"
+      "select_size": "SELECT A SIZE",
+      "close_size": "Close",
+      "size_chart": "Size chart",
+      "complete_your_look": "COMPLETE YOUR LOOK",
+      "few_items_left": "FEW ITEMS LEFT",
+      "you_might_like": "YOU MIGHT LIKE",
+      "see_more": "See more",
+      "see_less": "See less",
+      "product_measurements": "PRODUCT MEASUREMENTS",
+      "composition_prefix": "Composition",
+      "description": "Description",
+      "color": "Color",
+      "contents": "Contents",
+      "measurements": "Measurements",
+      "how_can_we_help": "HOW CAN WE HELP YOU?"
     }
   },
   "lumintheme": {

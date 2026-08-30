@@ -4,9 +4,14 @@
   Usage: {% render 'dynamic-size-chart', product: product %}
 {% endcomment %}
 
-{% assign product_tags = product.tags | join: ',' | downcase %}
-{% assign product_type = product.type | downcase %}
-{% assign product_title_lower = product.title | downcase %}
+{% assign product_tags = '' %}
+{% assign product_type = '' %}
+{% assign product_title_lower = '' %}
+{% if product %}
+  {% assign product_tags = product.tags | join: ',' | downcase %}
+  {% assign product_type = product.type | downcase %}
+  {% assign product_title_lower = product.title | downcase %}
+{% endif %}
 
 {% comment %} Detect product category from tags and type {% endcomment %}
 {% assign dress_type = '' %}
@@ -21,7 +26,27 @@
 {% assign is_shoes = false %}
 
 {% comment %} Check for shoes first (before pants to avoid false matches) {% endcomment %}
-{% if product_tags contains 'shoe' or product_tags contains 'heel' or product_tags contains 'sneaker' or product_tags contains 'boot' or product_tags contains 'sandal' or product_tags contains 'flat' or product_type contains 'shoe' or product_type contains 'heel' or product_title_lower contains 'shoe' or product_title_lower contains 'heel' %}
+{% if chart_type != blank %}
+  {% assign forced_chart = chart_type | downcase %}
+  {% if forced_chart == 'dress' %}
+    {% assign is_dress = true %}
+  {% elsif forced_chart == 'pants' %}
+    {% assign is_pants = true %}
+  {% elsif forced_chart == 'skirt' %}
+    {% assign is_skirt = true %}
+  {% elsif forced_chart == 'shoes' %}
+    {% assign is_shoes = true %}
+    {% assign shoe_type = 'standard' %}
+  {% elsif forced_chart == 'top' %}
+    {% assign is_top = true %}
+  {% elsif forced_chart == 'coat' %}
+    {% assign is_coat = true %}
+  {% elsif forced_chart == 'jacket' %}
+    {% assign is_jacket = true %}
+  {% elsif forced_chart == 'bag' %}
+    {% assign is_bag = true %}
+  {% endif %}
+{% elsif product_tags contains 'shoe' or product_tags contains 'heel' or product_tags contains 'sneaker' or product_tags contains 'boot' or product_tags contains 'sandal' or product_tags contains 'flat' or product_type contains 'shoe' or product_type contains 'heel' or product_title_lower contains 'shoe' or product_title_lower contains 'heel' %}
   {% assign is_shoes = true %}
   {% if product_tags contains 'heel' or product_title_lower contains 'heel' or product_title_lower contains 'pump' or product_title_lower contains 'stiletto' %}
     {% assign shoe_type = 'heels' %}

@@ -1,0 +1,90 @@
+{% doc %}
+  Renders sibling collection links from the JUN'S Shopify menu.
+  Finds the current collection in juns-menu and lists its siblings.
+  Does not hardcode names or invent VIEW ALL.
+
+  @param {object} collection - Current collection
+{% enddoc %}
+
+{%- liquid
+  assign sibling_links = nil
+  assign menu = linklists['juns-menu']
+  assign current_url = collection.url | split: '?' | first
+
+  if menu != blank
+    for link in menu.links
+      assign link_url = link.url | split: '?' | first
+      if link_url == current_url and link.links.size > 0
+        assign sibling_links = link.links
+      endif
+
+      for child in link.links
+        assign child_url = child.url | split: '?' | first
+        if child_url == current_url
+          if child.links.size > 0
+            assign sibling_links = child.links
+          else
+            assign sibling_links = link.links
+          endif
+        endif
+
+        for grandchild in child.links
+          assign grandchild_url = grandchild.url | split: '?' | first
+          if grandchild_url == current_url
+            assign sibling_links = child.links
+          endif
+        endfor
+      endfor
+    endfor
+  endif
+
+  assign visible_count = 0
+  if sibling_links != blank
+    for sibling in sibling_links
+      assign skip = false
+      if sibling.object != blank and sibling.type == 'collection_link'
+        if sibling.object.products_count == 0
+          assign skip = true
+        endif
+      endif
+      unless skip
+        assign visible_count = visible_count | plus: 1
+      endunless
+    endfor
+  endif
+-%}
+
+{%- if sibling_links != blank and visible_count > 0 -%}
+  <nav class="juns-collection-nav" aria-label="{{ 'juns.collection.categories' | t }}">
+    <ol class="juns-collection-nav__list">
+      {%- assign nav_index = 0 -%}
+      {%- for sibling in sibling_links -%}
+        {%- liquid
+          assign skip = false
+          if sibling.object != blank and sibling.type == 'collection_link'
+            if sibling.object.products_count == 0
+              assign skip = true
+            endif
+          endif
+        -%}
+        {%- unless skip -%}
+          {%- assign nav_index = nav_index | plus: 1 -%}
+          {%- assign sibling_url = sibling.url | split: '?' | first -%}
+          {%- assign padded = nav_index | prepend: '00' | slice: -2, 2 -%}
+          <li class="juns-collection-nav__item">
+            <a
+              class="juns-collection-nav__link juns-text-ui{% if sibling_url == current_url %} is-active{% endif %}"
+              href="{{ sibling.url }}"
+              {% if sibling_url == current_url %}
+                aria-current="page"
+              {% endif %}
+            >
+              <span class="juns-collection-nav__index" aria-hidden="true">|{{ padded }}|</span>
+              <span class="juns-collection-nav__label">{{ sibling.title | escape }}</span>
+            </a>
+          </li>
+        {%- endunless -%}
+      {%- endfor -%}
+    </ol>
+  </nav>
+{%- endif -%}

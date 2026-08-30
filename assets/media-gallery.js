@@ -112,7 +112,7 @@ if (!customElements.get('media-gallery')) {
         });
         activeMedia?.classList?.add('is-active');
 
-        if (prepend && this.prependMedia) {
+        if (prepend && this.prependMedia && !this.closest('.juns-product')) {
           activeMedia.parentElement.firstChild !== activeMedia && activeMedia.parentElement.prepend(activeMedia);
 
           if (this.elements.thumbnails) {
@@ -125,6 +125,7 @@ if (!customElements.get('media-gallery')) {
 
         this.preventStickyHeader();
         window.setTimeout(() => {
+          if (this.closest('.juns-product')) return;
           if (!this.mql.matches || this.elements.thumbnails) {
             activeMedia.parentElement.scrollTo({ left: activeMedia.offsetLeft });
           }
@@ -318,8 +319,12 @@ if (!customElements.get('media-gallery')) {
         if (!currentVariantId) return;
 
         this.getVariantImageMap().then((variantImageMap) => {
-          // Filter all media items, thumbnails, and dots using real variant media mapping.
-          const allSlides = this.querySelectorAll('.product__media-item, .thumbnail-list__item, .dot-navigation-dot');
+          const anchors = this.getAnchorBoundaries(variantImageMap);
+          if (anchors.anchorIds.length >= 2) this.prependMedia = false;
+
+          // Filter all media items, thumbnails, and dots using color-group ranges.
+          const scope = this.closest('product-info') || this;
+        const allSlides = scope.querySelectorAll('.product__media-item, .thumbnail-list__item, .dot-navigation-dot');
           allSlides.forEach((slide) => {
             const shouldShow = this.shouldShowElementForVariant(slide, currentVariantId, variantImageMap);
 
@@ -409,10 +414,14 @@ if (!customElements.get('media-gallery')) {
       }
 
       getVariantImageMap() {
+        const productUrl = this.getProductUrl();
+        if (this.variantImageMapUrl && this.variantImageMapUrl !== productUrl) {
+          this.variantImageMap = null;
+          this.variantImageMapPromise = null;
+        }
+        this.variantImageMapUrl = productUrl;
         if (this.variantImageMap) return Promise.resolve(this.variantImageMap);
         if (this.variantImageMapPromise) return this.variantImageMapPromise;
-
-        const productUrl = this.getProductUrl();
         if (!productUrl) {
           this.variantImageMap = {
             byImageId: new Map(),
@@ -567,18 +576,15 @@ if (!customElements.get('media-gallery')) {
         if (!element) return true;
 
         const mediaId = this.getElementMediaId(element);
-        let assignedVariantIds = mediaId ? variantImageMap.byMediaId.get(Number(mediaId)) : null;
-
-        if (!assignedVariantIds) {
-          const imageSrc = this.getElementImageSrc(element);
-          if (imageSrc) assignedVariantIds = variantImageMap.byImageSrc.get(imageSrc);
-        }
-
         const anchorBoundaries = this.getAnchorBoundaries(variantImageMap);
-        const fallbackFeaturedRange = this.getFeaturedMediaRangeSet(variantId, variantImageMap, anchorBoundaries);
-        const mediaPosition = mediaId ? anchorBoundaries.mediaOrder.indexOf(Number(mediaId)) : -1;
 
-        // Keep non-grouped prefix media (before first anchor) visible for all variants.
+        // One featured image (or none) means media is not grouped by color — show everything.
+        if (anchorBoundaries.anchorIds.length < 2) return true;
+        if (!mediaId) return true;
+
+        const mediaPosition = anchorBoundaries.mediaOrder.indexOf(Number(mediaId));
+
+        // Keep photos placed before the first color group visible for every variant.
         if (
           mediaPosition !== -1 &&
           anchorBoundaries.firstAnchorIndex !== -1 &&
@@ -587,21 +593,10 @@ if (!customElements.get('media-gallery')) {
           return true;
         }
 
-        // If this element isn't tied to a variant-mapped product image, keep it visible.
-        if (!assignedVariantIds) {
-          if (fallbackFeaturedRange && mediaId) {
-            return fallbackFeaturedRange.has(Number(mediaId));
-          }
-          return true;
-        }
+        const colorRange = this.getFeaturedMediaRangeSet(variantId, variantImageMap, anchorBoundaries);
+        if (!colorRange) return true;
 
-        // Anchor-only setup: unassigned images belong to the current anchor range.
-        if (!assignedVariantIds.length) {
-          if (fallbackFeaturedRange && mediaId) return fallbackFeaturedRange.has(Number(mediaId));
-          return false;
-        }
-
-        return assignedVariantIds.includes(Number(variantId));
+        return colorRange.has(Number(mediaId));
       }
 
       getFeaturedMediaRangeSet(variantId, variantImageMap, anchorBoundaries = null) {

@@ -1,0 +1,125 @@
+{% doc %}
+  Renders campaign image and deferred video media.
+
+  @param {object} block - Campaign block
+  @param {string} loading - eager or lazy
+  @param {string} fetch_priority - high or auto
+  @param {string} alt - Image alt text
+{% enddoc %}
+
+{%- liquid
+  assign image_desktop = block.settings.image_desktop
+  assign image_mobile = block.settings.image_mobile
+  assign video_desktop = block.settings.video_desktop
+  assign video_mobile = block.settings.video_mobile
+  if image_desktop == blank and image_mobile != blank
+    assign image_desktop = image_mobile
+  endif
+  if image_mobile == blank and image_desktop != blank
+    assign image_mobile = image_desktop
+  endif
+  assign poster = image_desktop
+  if poster == blank and video_desktop != blank
+    assign poster = video_desktop.preview_image
+  endif
+  if poster == blank and video_mobile != blank
+    assign poster = video_mobile.preview_image
+  endif
+-%}
+
+<div class="juns-campaign__media" data-juns-media>
+  {%- if image_desktop != blank or poster != blank -%}
+    {%- if image_mobile != blank and image_mobile != image_desktop -%}
+      <div class="juns-campaign__picture juns-campaign__picture--mobile">
+        {{
+          image_mobile
+          | image_url: width: 1500
+          | image_tag:
+            widths: '375, 550, 750, 1100, 1500',
+            sizes: '100vw',
+            loading: loading,
+            fetchpriority: fetch_priority,
+            decoding: 'async',
+            class: 'juns-media-editorial',
+            alt: alt
+        }}
+      </div>
+    {%- endif -%}
+    {%- assign desktop_image = image_desktop | default: poster -%}
+    {%- if desktop_image != blank -%}
+      <div class="juns-campaign__picture juns-campaign__picture--desktop">
+        {{
+          desktop_image
+          | image_url: width: 3840
+          | image_tag:
+            widths: '750, 1100, 1500, 1780, 2000, 2400, 3000, 3840',
+            sizes: '100vw',
+            loading: loading,
+            fetchpriority: fetch_priority,
+            decoding: 'async',
+            class: 'juns-media-editorial',
+            alt: alt
+        }}
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    {{ 'lifestyle-2' | placeholder_svg_tag: 'juns-campaign__placeholder' }}
+  {%- endif -%}
+
+  {%- if video_desktop != blank or video_mobile != blank -%}
+    <template data-juns-video>
+      {%- if video_desktop != blank and video_mobile != blank -%}
+        {{
+          video_desktop
+          | video_tag:
+            image_size: '1920x',
+            autoplay: false,
+            loop: true,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            preload: 'none',
+            class: 'juns-media-editorial juns-campaign__video juns-campaign__video--desktop'
+        }}
+        {{
+          video_mobile
+          | video_tag:
+            image_size: '1100x',
+            autoplay: false,
+            loop: true,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            preload: 'none',
+            class: 'juns-media-editorial juns-campaign__video juns-campaign__video--mobile'
+        }}
+      {%- elsif video_desktop != blank -%}
+        {{
+          video_desktop
+          | video_tag:
+            image_size: '1920x',
+            autoplay: false,
+            loop: true,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            preload: 'none',
+            class: 'juns-media-editorial juns-campaign__video'
+        }}
+      {%- else -%}
+        {{
+          video_mobile
+          | video_tag:
+            image_size: '1100x',
+            autoplay: false,
+            loop: true,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            preload: 'none',
+            class: 'juns-media-editorial juns-campaign__video'
+        }}
+      {%- endif -%}
+    </template>
+  {%- endif -%}
+</div>

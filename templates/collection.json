@@ -3,50 +3,23 @@
     "banner": {
       "type": "main-collection-banner",
       "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-1"
-      }
-    },
-    "custom_liquid_94xVMY": {
-      "type": "custom-liquid",
-      "disabled": true,
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<style>\n  /* Ensure video stretches full width in any Shopify section */\n  .video-banner-wrapper {\n    position: relative;\n    left: 50%;\n    right: 50%;\n    margin-left: -50vw;\n    margin-right: -50vw;\n    width: 100vw;\n    overflow: hidden;\n  }\n\n  /* Flexible height and full responsiveness */\n  .video-banner {\n    position: relative;\n    width: 100%;\n    height: 70vh; /* dynamic height that adapts to screen */\n    max-height: 700px;\n    min-height: 300px;\n    overflow: hidden;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    text-align: center;\n    color: white;\n  }\n\n  /* Make sure the video always covers the area fully */\n  .video-banner video {\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    width: 100vw;\n    height: 100%;\n    transform: translate(-50%, -50%);\n    object-fit: cover;\n    z-index: 0;\n  }\n\n  .video-overlay {\n    position: absolute;\n    inset: 0;\n    background: rgba(0, 0, 0, 0.35);\n    z-index: 1;\n  }\n\n  .video-content {\n    position: relative;\n    z-index: 2;\n    max-width: 90%;\n    padding: 0 20px;\n  }\n\n  .video-content h1 {\n    font-size: 42px;\n    text-transform: uppercase;\n    letter-spacing: 3px;\n    margin-bottom: 16px;\n  }\n\n  .video-content p {\n    font-size: 17px;\n    line-height: 1.6;\n    color: #f0f0f0;\n  }\n\n  /* Responsive adjustments for smaller devices */\n  @media screen and (max-width: 1024px) {\n    .video-banner {\n      height: 55vh;\n    }\n  }\n\n  @media screen and (max-width: 768px) {\n    .video-banner {\n      height: 50vh;\n      min-height: 250px;\n    }\n\n    .video-content h1 {\n      font-size: 26px;\n      line-height: 1.3;\n    }\n\n    .video-content p {\n      font-size: 14px;\n    }\n  }\n\n  @media screen and (max-width: 480px) {\n    .video-banner {\n      height: 45vh;\n    }\n\n    .video-content h1 {\n      font-size: 22px;\n    }\n  }\n</style>\n\n<div class=\"video-banner-wrapper\">\n  <div class=\"video-banner\">\n    <video autoplay muted loop playsinline>\n      <source src=\"https://cdn.shopify.com/videos/c/o/v/bc867d1b8c5249498b73fef5e950a1da.mp4\" type=\"video/mp4\">\n      {{ 'video_banner.unsupported_text' | t }}\n    </video>\n    <div class=\"video-overlay\"></div>\n    <div class=\"video-content\">\n      <h1>{{ 'video_banner.heading' | t }}</h1>\n      <p>{{ 'video_banner.description' | t }}</p>\n    </div>\n  </div>\n</div>",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "show_collection_description": false,
+        "show_collection_image": false
       }
     },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
         "products_per_page": 24,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-c7656904-3575-45df-a6bb-c0462f554d39",
+        "default_view": "1",
         "image_ratio": "adapt",
-        "image_shape": "default",
-        "image_no_crop": false,
         "show_secondary_image": true,
-        "show_vendor": false,
-        "show_scroll_tags": false,
-        "show_product_description": false,
-        "description_font_size": 12,
-        "description_word_limit": 20,
-        "quick_add": "none",
+        "show_badges": true,
+        "show_swatches": true,
         "enable_filtering": true,
-        "filter_type": "horizontal",
-        "enable_sorting": true,
-        "columns_mobile": "2",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "enable_sorting": true
       }
     }
   },
-  "order": [
-    "banner",
-    "custom_liquid_94xVMY",
-    "product-grid"
-  ]
+  "order": ["banner", "product-grid"]
 }

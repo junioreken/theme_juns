@@ -463,6 +463,10 @@ body:has(.section-header.menu-open) .juns-collection .lumin-wishlist-btn {
   display: none;
 }
 
+.juns-card__sizes-title {
+  display: none;
+}
+
 .juns-card.is-sizes-open .juns-card__sizes {
   display: flex;
   flex-direction: column;
@@ -907,5 +911,75 @@ body.juns-chart-open {
 
   .juns-card:hover .juns-card__media--hover .juns-card__image--secondary {
     opacity: 0;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .juns-card-sizes-sheet,
+  .juns-card.is-sizes-open .juns-card-sizes-sheet {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    max-height: min(85vh, 640px);
+    margin: 0;
+    padding: 20px 20px calc(72px + env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    background: #fff;
+    border-top: 0.5px solid rgb(var(--juns-color-text) / 0.18);
+  }
+
+  .juns-card-sizes-sheet[hidden] {
+    display: none !important;
+  }
+
+  .juns-card-sizes-sheet .juns-card__sizes-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .juns-card-sizes-sheet .juns-card__sizes-title {
+    display: block;
+    margin: 0 36px 8px 0;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .juns-card-sizes-sheet .juns-card__sizes-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .juns-card-sizes-sheet .juns-card__size {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 8px;
+    border: 0;
+    background: none;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: left;
+    text-transform: uppercase;
   }
 }

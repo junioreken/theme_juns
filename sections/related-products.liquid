@@ -3,6 +3,7 @@
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
 {{ 'juns-collection.css' | asset_url | stylesheet_tag }}
 {{ 'juns-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'juns-collection.js' | asset_url }}" defer="defer"></script>
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -22,45 +23,24 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient juns-related">
-  <product-recommendations
-    class="related-products juns-related__list page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-    data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
-    data-section-id="{{ section.id }}"
-    data-product-id="{{ product.id }}"
-  >
-    {% if recommendations.performed and recommendations.products_count > 0 %}
-      <h2 class="related-products__heading juns-related__heading inline-richtext {{ section.settings.heading_size }}">
-        {{ section.settings.heading }}
-      </h2>
-      <ul
-        class="grid product-grid juns-related__grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
-        role="list"
-      >
-        {% for recommendation in recommendations.products %}
-          {% comment %} Skip products with hide_product tag {% endcomment %}
-          {%- if recommendation.tags contains 'hide_product' -%}
-            {%- continue -%}
-          {%- endif -%}
-          <li class="grid__item">
-            {% render 'juns-card-product',
-              card_product: recommendation,
-              image_ratio: 'portrait',
-              show_secondary_image: false,
-              show_badges: false,
-              show_swatches: false,
-              lazy_load: true,
-              context: 'related'
-            %}
-          </li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-  </product-recommendations>
+<product-recommendations
+  class="color-{{ section.settings.color_scheme }} gradient juns-related section-{{ section.id }}-padding"
+  data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}&intent=related"
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+>
+  {% render 'juns-gendered-products',
+    product: product,
+    intent: 'related',
+    limit: section.settings.products_to_show,
+    heading: section.settings.heading,
+    columns_desktop: section.settings.columns_desktop,
+    columns_mobile: section.settings.columns_mobile
+  %}
   {% if section.settings.image_shape == 'arch' %}
     {{ 'mask-arch.svg' | inline_asset_content }}
   {%- endif -%}
-</div>
+</product-recommendations>
 
 {% schema %}
 {
@@ -110,9 +90,9 @@
       "type": "range",
       "id": "products_to_show",
       "min": 2,
-      "max": 10,
+      "max": 60,
       "step": 1,
-      "default": 4,
+      "default": 60,
       "label": "t:sections.related-products.settings.products_to_show.label"
     },
     {
@@ -227,5 +207,4 @@
     }
   ]
 }
-
 {% endschema %}

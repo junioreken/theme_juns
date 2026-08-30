@@ -1,490 +1,164 @@
-  {% comment %}theme-check-disable UndefinedObject{% endcomment %}
-  {{ 'section-footer.css' | asset_url | stylesheet_tag }}
-  {{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
-  {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
-  {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
-  {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{{ 'juns-footer.css' | asset_url | stylesheet_tag: preload: true }}
 
-  {%- style -%}
-    .footer {
-      margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
-    }
+{%- liquid
+  assign has_social = false
+  if settings.social_tiktok_link != blank or settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_youtube_link != blank or settings.social_twitter_link != blank or settings.social_snapchat_link != blank or settings.social_tumblr_link != blank or settings.social_vimeo_link != blank
+    assign has_social = true
+  endif
+-%}
 
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-    }
-
-    @media screen and (min-width: 750px) {
-      .footer {
-        margin-top: {{ section.settings.margin_top }}px;
-      }
-
-      .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
-      }
-    }
-  {%- endstyle -%}
-
-  {% if section.settings.show_collapse %}
-    <style>
-      @media (max-width: 749px) {
-        .grid .footer-block.grid__item {
-          margin: 0;
-        }
-        .grid .footer-block__heading {
-          position: relative;
-          margin: 0;
-          padding: 3.5rem 1.5rem 1.5rem 0;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-        .grid .footer-block__heading.collapsible {
-          cursor: pointer;
-        }
-        .grid .footer-block__heading.collapsible::after {
-          content: "-";
-          position: relative;
-          width: 20px;
-          text-align: center;
-          font-size: 2.4rem;
-          transition: all 0.3s ease;
-        }
-        .grid .footer-block__heading.collapsible.block-collapsed::after {
-          content: "+";
-        }
-        .grid .footer-block__heading + .footer-block__details-content {
-          visibility: visible;
-          opacity: 1;
-          max-height: 1000px;
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          overflow: hidden;
-          margin-bottom: 3rem;
-          padding-left: 0;
-        }
-        .grid .footer-block__heading.block-collapsed + .footer-block__details-content {
-          visibility: hidden;
-          opacity: 0;
-          max-height: 0;
-          margin: 0;
-          padding: 0;
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .footer-block--menu .footer-block__details-content {
-          /*padding-left: 1.5rem;*/
-        }
-      }
-
-    
-    </style>
-    <script>
-  window.addEventListener('DOMContentLoaded', () => {
-    const headings = document.querySelectorAll('.grid .footer-block__heading');
-    const collapseMode = {{ section.settings.collapse_mode | json }};
-
-    const handleCollapse = (heading) => {
-      // Only handle collapse on mobile
-      if (window.innerWidth >= 750) return;
-
-      const content = heading.nextElementSibling;
-      if (!content) return;
-
-      heading.classList.toggle('block-collapsed');
-      heading.setAttribute('aria-expanded', heading.classList.contains('block-collapsed') ? 'false' : 'true');
-      
-      // Let CSS handle the transition
-      if (heading.classList.contains('block-collapsed')) {
-        content.style.maxHeight = '0';
-        content.style.visibility = 'hidden';
-        content.style.opacity = '0';
-        content.style.margin = '0';
-        content.style.padding = '0';
-      } else {
-        content.style.maxHeight = content.scrollHeight + 'px';
-        content.style.visibility = 'visible';
-        content.style.opacity = '1';
-        content.style.marginBottom = '3rem';
-        //content.style.paddingLeft = heading.closest('.footer-block--menu') ? '1.5rem' : '0';
-      }
-    };
-
-    const initializeCollapsible = (heading, index) => {
-      heading.classList.add('collapsible', 'block-collapsed');
-      heading.setAttribute('role', 'button');
-      heading.setAttribute('aria-expanded', 'false');
-      heading.setAttribute('tabindex', '0');
-
-      const content = heading.nextElementSibling;
-      if (!content) return;
-
-      content.setAttribute('id', `footer-block-index-${index}`);
-      heading.setAttribute('aria-controls', `footer-block-index-${index}`);
-
-      // Set initial collapsed state only on mobile
-      if (window.innerWidth < 750) {
-        content.style.maxHeight = '0';
-        content.style.visibility = 'hidden';
-        content.style.opacity = '0';
-        content.style.margin = '0';
-        content.style.padding = '0';
-      }
-
-      heading.addEventListener('click', () => handleCollapse(heading));
-      heading.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          handleCollapse(heading);
-        }
-      });
-    };
-
-    // Initialize collapsible elements
-    headings.forEach((heading, index) => {
-      const isMenuBlock = heading.closest('.footer-block--menu');
-      const isBrandBlock = heading.closest('.footer-block__brand-info');
-      
-      if ((collapseMode === 'all' && !isBrandBlock) || (collapseMode === 'menu_only' && isMenuBlock)) {
-        initializeCollapsible(heading, index);
-      }
-    });
-
-    // Handle window resize
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 750) {
-        // Reset all collapsible content on desktop
-        document.querySelectorAll('.footer-block__details-content').forEach(content => {
-          content.style.maxHeight = 'none';
-          content.style.visibility = 'visible';
-          content.style.opacity = '1';
-          content.style.marginBottom = '3rem';
-          content.style.paddingLeft = content.closest('.footer-block--menu') ? '0rem' : '0';
-        });
-      }
-    });
-  });
-    </script>
-  {% endif %}
-
-  <footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
-    {%- liquid
-      assign has_social_icons = true
-      if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
-        assign has_social_icons = false
-      endif
-
-      if settings.brand_image == blank and settings.brand_headline == blank and settings.brand_description == blank
-        assign brand_empty = true
-      endif
-
-      if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and section.settings.newsletter_enable == false and section.settings.enable_follow_on_shop == false
-        assign only_empty_brand = true
-      endif
-    -%}
-    {%- if section.blocks.size > 0
-      or section.settings.newsletter_enable
-      or section.settings.show_social
-      and has_social_icons == true
-      or section.settings.enable_follow_on_shop
-    -%}
-      {%- unless only_empty_brand -%}
-        <div class="footer__content-top page-width">
-          {%- if section.blocks.size > 0 -%}
-            {%- liquid
-              if section.blocks.size == 9
-                assign footer_grid_class = 'grid--3-col-tablet'
-              elsif section.blocks.size > 6
-                assign footer_grid_class = 'grid--4-col-desktop'
-              elsif section.blocks.size > 4
-                assign footer_grid_class = 'grid--4-col-tablet' 
-              endif
-            -%}
-            <div
-              class="footer__blocks-wrapper grid grid--1-col grid--2-col grid--4-col-tablet {{ footer_grid_class }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-              {% if settings.animations_reveal_on_scroll %}
-                data-cascade
-              {% endif %}
-            >
-              {%- for block in section.blocks -%}
-                <div
-                  class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if block.type == 'big_image' %} grid--1-col-desktop{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                  {{ block.shopify_attributes }}
-                  {% if settings.animations_reveal_on_scroll %}
-                    data-cascade
-                    style="--animation-order: {{ forloop.index }};"
+<footer class="juns-footer">
+  <div class="juns-footer__inner">
+    {%- if section.settings.newsletter_enable -%}
+      <div class="juns-footer__row">
+        {%- form 'customer', id: 'ContactFooter', class: 'juns-footer__newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <details{% if form.errors or form.posted_successfully? %} open{% endif %}>
+            <summary>
+              {%- if section.settings.newsletter_heading != blank -%}
+                {{ section.settings.newsletter_heading }}
+              {%- else -%}
+                {{ 'juns.footer.newsletter' | t }}
+              {%- endif -%}
+            </summary>
+            <div class="juns-footer__newsletter-panel">
+              <div class="juns-footer__newsletter-fields">
+                <input
+                  id="NewsletterForm--{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  value="{{ form.email }}"
+                  aria-required="true"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  autocomplete="email"
+                  placeholder="{{ 'newsletter.label' | t }}"
+                  required
+                  {% if form.errors %}
+                    autofocus
+                    aria-invalid="true"
+                    aria-describedby="ContactFooter-error"
+                  {% elsif form.posted_successfully? %}
+                    aria-describedby="ContactFooter-success"
                   {% endif %}
                 >
-                  {%- if block.settings.heading != blank -%}
-                    <h2 class="footer-block__heading inline-richtext">{{- block.settings.heading -}}</h2>
-                  {%- endif -%}
-
-                  {%- case block.type -%}
-                    {%- when '@app' -%}
-                      {% render block %}
-                    {%- when 'text' -%}
-                      <div class="footer-block__details-content rte">
-                        {{ block.settings.subtext }}
-                      </div>
-                    {%- when 'link_list' -%}
-                      {%- if block.settings.menu != blank -%}
-                        <ul class="footer-block__details-content list-unstyled">
-                          {%- for link in block.settings.menu.links -%}
-                            <li>
-                              <a
-                                href="{{ link.url }}"
-                                class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
-                              >
-                                {{ link.title | escape }}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    {%- when 'brand_information' -%}
-                      <div class="footer-block__brand-info">
-                        {%- if settings.brand_image != blank -%}
-                          {%- assign brand_image_height = settings.brand_image_width
-                            | divided_by: settings.brand_image.aspect_ratio
-                          -%}
-                          <div
-                            class="footer-block__image-wrapper"
-                            style="max-width: min(100%, {{ settings.brand_image_width }}px);"
-                          >
-                            {{
-                              settings.brand_image
-                              | image_url: width: 1100
-                              | image_tag:
-                                loading: 'lazy',
-                                widths: '50, 100, 150, 200, 300, 400, 550, 800, 1100',
-                                height: brand_image_height,
-                                width: settings.brand_image_width
-                            }}
-                          </div>
-                        {%- endif -%}
-                        {%- if settings.brand_headline != blank -%}
-                          <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
-                        {%- endif -%}
-                        {%- if settings.brand_description != blank -%}
-                          <div class="rte">{{ settings.brand_description }}</div>
-                        {%- endif -%}
-                        {%- if block.settings.show_social and has_social_icons -%}
-                          {%- render 'social-icons', class: 'footer__list-social' -%}
-                        {%- endif -%}
-                      </div>
-                    {%- when 'image' -%}
-                      <div class="footer-block__details-content footer-block-image {{ block.settings.alignment }}">
-                        {%- if block.settings.image != blank -%}
-                          {%- assign image_size_2x = block.settings.image_width | times: 2 | at_most: 5760 -%}
-                          <div
-                            class="footer-block__image-wrapper"
-                            style="max-width: min(100%, {{ block.settings.image_width }}px);"
-                          >
-                            <img
-                              srcset="{{ block.settings.image | image_url: width: block.settings.image_width }}, {{ block.settings.image | image_url: width: image_size_2x }} 2x"
-                              src="{{ block.settings.image | image_url: width: 760 }}"
-                              alt="{{ block.settings.image.alt | escape }}"
-                              loading="lazy"
-                              width="{{ block.settings.image.width }}"
-                              height="{{ block.settings.image.height }}"
-                            >
-                          </div>
-                        {%- else -%}
-                          {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
-                        {%- endif -%}
-                      </div>
-                      {%- when 'big_image' -%}
-                        <style>
-                                .lm-feature-image {
-                              display: block;
-                              text-align:{{block.settings.img_position}};
-                              margin: {{block.settings.padding_top_image}}px auto {{block.settings.padding_bottom_image}}px auto;
-                          }
-                          .lm-feature-image img {
-                                width: {{block.settings.image_size}}% !important;
-                                height: auto;
-                                border-radius:{{block.settings.image_border}}px;
-                            }
-                                    .lm-feature-image svg {
-                                width: {{block.settings.image_size}}% !important;
-                                height: auto;
-                            }
-                        </style>
-                        <div class="lm-feature-image">
-                          {%- if block.settings.image_drawer != blank -%}
-                            <img src="{{ block.settings.image_drawer | img_url: '800x' }}" width="{{ block.settings.image_drawer.width }}" height="{{ block.settings.image_drawer.height }}">
-                          {%- else -%}
-                            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
-                          {%- endif -%}
-                        </div>
-                  {%- endcase -%}
-                </div>
-              {%- endfor -%}
+                <button type="submit" name="commit">
+                  {{ 'newsletter.button_label' | t }}
+                </button>
+              </div>
+              {%- if form.errors -%}
+                <p class="juns-footer__message" id="ContactFooter-error" role="alert">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </p>
+              {%- endif -%}
+              {%- if form.posted_successfully? -%}
+                <p class="juns-footer__message" id="ContactFooter-success" tabindex="-1" autofocus>
+                  {{ 'newsletter.success' | t }}
+                </p>
+              {%- endif -%}
             </div>
-          {%- endif -%}
-
-          <div
-            class="footer-block--newsletter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-            {% if settings.animations_reveal_on_scroll %}
-              data-cascade
-            {% endif %}
-          >
-            {%- if section.settings.newsletter_enable -%}
-              <div class="footer-block__newsletter">
-                {%- if section.settings.newsletter_heading != blank -%}
-                  <h2 class="footer-block__heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
-                {%- endif -%}
-                {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
-                  <input type="hidden" name="contact[tags]" value="newsletter">
-                  <div class="newsletter-form__field-wrapper">
-                    <div class="field">
-                      <input
-                        id="NewsletterForm--{{ section.id }}"
-                        type="email"
-                        name="contact[email]"
-                        class="field__input"
-                        value="{{ form.email }}"
-                        aria-required="true"
-                        autocorrect="off"
-                        autocapitalize="off"
-                        autocomplete="email"
-                        {% if form.errors %}
-                          autofocus
-                          aria-invalid="true"
-                          aria-describedby="ContactFooter-error"
-                        {% elsif form.posted_successfully? %}
-                          aria-describedby="ContactFooter-success"
-                        {% endif %}
-                        placeholder="{{ 'newsletter.label' | t }}"
-                        required
-                      >
-                      <label class="field__label" for="NewsletterForm--{{ section.id }}">
-                        {{ 'newsletter.label' | t }}
-                      </label>
-                      <button
-                        type="submit"
-                        class="newsletter-form__button field__button"
-                        name="commit"
-                        id="Subscribe"
-                        aria-label="{{ 'newsletter.button_label' | t }}"
-                      >
-                        <span class="svg-wrapper">
-                          {{- 'icon-arrow.svg' | inline_asset_content -}}
-                        </span>
-                      </button>
-                    </div>
-                    {%- if form.errors -%}
-                      <small class="newsletter-form__message form__message" id="ContactFooter-error">
-                        <span class="svg-wrapper">
-                          {{- 'icon-error.svg' | inline_asset_content -}}
-                        </span>
-                        {{- form.errors.translated_fields.email | capitalize }}
-                        {{ form.errors.messages.email -}}
-                      </small>
-                    {%- endif -%}
-                  </div>
-                  {%- if form.posted_successfully? -%}
-                    <h3
-                      class="newsletter-form__message newsletter-form__message--success form__message"
-                      id="ContactFooter-success"
-                      tabindex="-1"
-                      autofocus
-                    >
-                      <span class="svg-wrapper">
-                        {{- 'icon-success.svg' | inline_asset_content -}}
-                      </span>
-                      {{- 'newsletter.success' | t }}
-                    </h3>
-                  {%- endif -%}
-                {%- endform -%}
-              </div>
-            {%- endif -%}
-
-            {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
-              <div class="footer__follow-on-shop">
-                {{ shop | login_button: action: 'follow' }}
-              </div>
-            {%- endif -%}
-
-            {%- if section.settings.show_social and has_social_icons -%}
-              {%- render 'social-icons', class: 'footer__list-social' -%}
-            {%- endif -%}
-          </div>
-        </div>
-      {%- endunless -%}
+          </details>
+        {%- endform -%}
+      </div>
     {%- endif -%}
 
-    <div
-      class="footer__content-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-      {% if settings.animations_reveal_on_scroll %}
-        data-cascade
-      {% endif %}
-    >
-      <div class="footer__content-bottom-wrapper page-width">
-        <div class="footer__column footer__localization isolate">
-          {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-            <localization-form>
-              {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
-                <div>
-                  <h2 class="caption-large text-body" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
-                  {%- render 'country-localization', localPosition: 'FooterCountry' -%}
-                </div>
-              {%- endform -%}
-            </localization-form>
-          {%- endif -%}
-
-          {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-            <localization-form>
-              {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
-                <div>
-                  <h2 class="caption-large text-body" id="FooterLanguageLabel">
-                    {{ 'localization.language_label' | t }}
-                  </h2>
-                  {%- render 'language-localization', localPosition: 'FooterLanguage' -%}
-                </div>
-              {%- endform -%}
-            </localization-form>
-          {%- endif -%}
-        </div>
-          <div class="footer__column footer__column--info">
-        {%- if section.settings.payment_enable -%}
-              {% render 'payment-icons-footer' section: section  %}
+    {%- if section.settings.show_social and has_social -%}
+      <nav class="juns-footer__row" aria-label="{{ 'juns.footer.social' | t }}">
+        {%- if settings.social_tiktok_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_tiktok_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.tiktok' | t }}</a>
         {%- endif -%}
-       </div>
-      </div>
-      <div class="footer__content-bottom-wrapper page-width{% if section.settings.enable_country_selector == false and section.settings.enable_language_selector == false %} footer__content-bottom-wrapper--center{% endif %}">
-        <div class="footer__copyright caption">
-          <small class="copyright__content"
-            >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
-          </small>
-          <small class="copyright__content">
-            {%- unless section.settings.hide_shopify %}{{ powered_by_link }}{% endunless %}
-            {%- if section.settings.copyright != blank -%}
-              {{- section.settings.copyright -}}
-            {%- endif -%}
-          </small>
-          {%- if section.settings.show_policy -%}
-            <ul class="policies list-unstyled">
-              {%- for policy in shop.policies -%}
-                {%- if policy != blank -%}
-                  <li>
-                    <small class="copyright__content"
-                      ><a href="{{ policy.url }}">{{ policy.title | escape }}</a></small
-                    >
-                  </li>
-                {%- endif -%}
-              {%- endfor -%}
-            </ul>
+        {%- if settings.social_instagram_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_instagram_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.instagram' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_facebook_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_facebook_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.facebook' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_pinterest_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_pinterest_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.pinterest' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_youtube_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_youtube_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.youtube' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_twitter_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_twitter_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.twitter' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_snapchat_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_snapchat_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.snapchat' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_tumblr_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_tumblr_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.tumblr' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_vimeo_link != blank -%}
+          <a class="juns-footer__link" href="{{ settings.social_vimeo_link }}" rel="noopener noreferrer" target="_blank">{{ 'general.social.links.vimeo' | t }}</a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+
+    <nav class="juns-footer__row" aria-label="{{ 'juns.footer.policies' | t }}">
+      <button type="button" class="juns-footer__link" data-juns-cookie-settings>
+        {{ 'juns.footer.cookie_settings' | t }}
+      </button>
+      {%- if section.settings.show_policy -%}
+        {%- for policy in shop.policies -%}
+          {%- if policy != blank -%}
+            <a class="juns-footer__link" href="{{ policy.url }}">{{ policy.title | escape }}</a>
           {%- endif -%}
-        </div>
-      </div>
-      {%- if section.settings.show_bottom_text -%}
-        <p class="copyright__content page-width" style="color:{{ section.settings.color_bottom_text }};font-size:{{section.settings.bottom_text_font_size}}px;text-align:{{section.settings.bottom_text_align}};margin-top: 1rem;">
-          {{- section.settings.bottom_text -}}
-        </p>
+        {%- endfor -%}
       {%- endif -%}
-    </div>
-  </footer>
+    </nav>
+
+    {%- liquid
+      assign show_country = false
+      assign show_language = false
+      if section.settings.enable_country_selector and localization.available_countries.size > 1
+        assign show_country = true
+      endif
+      if section.settings.enable_language_selector and localization.available_languages.size > 1
+        assign show_language = true
+      endif
+    -%}
+    {%- if show_country or show_language -%}
+      <div class="juns-footer__row juns-footer__locale">
+        {%- if show_country -%}
+          <localization-form>
+            {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
+              <div>
+                <h2 class="visually-hidden" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                {%- render 'country-localization', localPosition: 'FooterCountry' -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {%- endif -%}
+        {%- if show_language -%}
+          <localization-form>
+            {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+              <div>
+                <h2 class="visually-hidden" id="FooterLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+                {%- render 'language-localization', localPosition: 'FooterLanguage' -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-juns-cookie-settings]');
+    if (!trigger) return;
+    event.preventDefault();
+    const privacy = window.Shopify && window.Shopify.customerPrivacy;
+    if (privacy && typeof privacy.showPreferences === 'function') {
+      privacy.showPreferences();
+      return;
+    }
+    const prefs = document.querySelector('#shopify-pc__prefs, [href="#shopify-pc__prefs"], button[aria-label*="preferences" i]');
+    if (prefs) prefs.click();
+  });
+{% endjavascript %}
 
   {% schema %}
   {

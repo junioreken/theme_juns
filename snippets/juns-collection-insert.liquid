@@ -1,0 +1,114 @@
+{% doc %}
+  Editorial insert inside the collection product grid. Survives AJAX because it is rendered in Liquid.
+
+  @param {object} block - Section block
+{% enddoc %}
+
+{%- liquid
+  assign variant = block.type
+  assign image = block.settings.image
+  assign mobile_image = block.settings.mobile_image | default: image
+  assign video = block.settings.video
+  assign caption = block.settings.caption
+  assign cta = block.settings.cta_label
+  assign link = block.settings.link
+  assign span = block.settings.span | default: '2'
+  if variant == 'editorial_image'
+    assign span = '2'
+  endif
+  if span == blank
+    assign span = '1'
+  endif
+
+  assign alt = image.alt | default: caption | default: collection.title
+  assign poster = image
+  if poster == blank and video != blank
+    assign poster = video.preview_image
+  endif
+-%}
+
+<li
+  class="grid__item juns-collection-insert juns-collection-insert--{{ variant }} juns-collection-insert--span-{{ span }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="juns-collection-insert__inner">
+    {%- if link != blank -%}
+      <a class="juns-collection-insert__media" href="{{ link }}">
+    {%- else -%}
+      <div class="juns-collection-insert__media">
+    {%- endif -%}
+      {%- if mobile_image != blank and image != blank and mobile_image != image -%}
+        <div class="juns-collection-insert__picture juns-collection-insert__picture--mobile">
+          {{
+            mobile_image
+            | image_url: width: 1500
+            | image_tag:
+              widths: '375, 550, 750, 1100, 1500',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              loading: 'lazy',
+              decoding: 'async',
+              class: 'juns-media-editorial',
+              alt: alt
+          }}
+        </div>
+        <div class="juns-collection-insert__picture juns-collection-insert__picture--desktop">
+          {{
+            image
+            | image_url: width: 2400
+            | image_tag:
+              widths: '750, 1100, 1500, 2000, 2400',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              loading: 'lazy',
+              decoding: 'async',
+              class: 'juns-media-editorial',
+              alt: alt
+          }}
+        </div>
+      {%- elsif poster != blank -%}
+        {{
+          poster
+          | image_url: width: 2400
+          | image_tag:
+            widths: '375, 750, 1100, 1500, 2000, 2400',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            loading: 'lazy',
+            decoding: 'async',
+            class: 'juns-media-editorial',
+            alt: alt
+        }}
+      {%- endif -%}
+
+      {%- if video != blank -%}
+        <template data-juns-collection-video>
+          {{
+            video
+            | video_tag:
+              image_size: '1500x',
+              autoplay: false,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              preload: 'none',
+              class: 'juns-media-editorial juns-collection-insert__video'
+          }}
+        </template>
+      {%- endif -%}
+    {%- if link != blank -%}
+      </a>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+
+    {%- if caption != blank or cta != blank -%}
+      <div class="juns-collection-insert__copy">
+        {%- if caption != blank -%}
+          <p class="juns-collection-insert__caption juns-text-editorial">{{ caption | escape }}</p>
+        {%- endif -%}
+        {%- if cta != blank and link != blank -%}
+          <a class="juns-collection-insert__cta juns-text-ui" href="{{ link }}">{{ cta | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</li>

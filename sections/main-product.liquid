@@ -6,6 +6,14 @@
   data-product-id="{{ product.id }}"
   data-update-url="true"
   data-url="{{ product.url }}"
+  data-juns-select-size="{{ 'juns.product.select_size' | t }}"
+  data-juns-close-size="{{ 'juns.product.close_size' | t }}"
+  data-juns-see-more="{{ 'juns.product.see_more' | t }}"
+  data-juns-see-less="{{ 'juns.product.see_less' | t }}"
+  data-juns-tab-description="{{ 'juns.product.description' | t }}"
+  data-juns-tab-color="{{ 'juns.product.color' | t }}"
+  data-juns-tab-contents="{{ 'juns.product.contents' | t }}"
+  data-juns-tab-measurements="{{ 'juns.product.measurements' | t }}"
   {% if section.settings.image_zoom == 'hover' %}
     data-zoom-on-hover
   {% endif %}
@@ -271,6 +279,7 @@
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'juns-product.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'juns-collection.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -645,6 +654,9 @@
                 </p>
               {%- when 'title' -%}
                 <div class="product__title" {{ block.shopify_attributes }}>
+                  {%- if product.tags contains 'new' or product.tags contains 'New' or product.tags contains 'NEW' -%}
+                    <p class="juns-product-new">{{ 'juns.collection.new' | t }}</p>
+                  {%- endif -%}
                   <div class="juns-product-title-row">
                     <h1 class="product-title-desktop product-title-mobile" style="line-height: {{ block.settings.title_line_height }};text-transform: {{ block.settings.title_text_transform }};letter-spacing: {{ block.settings.title_letter_spacing }}px;font-weight: {{ block.settings.title_font_weight }};">{{ product.title | escape }}</h1>
                     {% render 'lumin-wishlist-pdp-button', product: product %}
@@ -1123,6 +1135,9 @@
                   show_pickup_availability: true,
                   juns_pdp: true
                 -%}
+                {% render 'juns-gendered-products', product: product, intent: 'complete', limit: 4 %}
+                {% render 'juns-product-measurements', product: product %}
+                <a class="juns-product-help" href="{% if pages.contact.url != blank %}{{ pages.contact.url }}{% else %}{{ routes.root_url }}pages/contact{% endif %}">{{ 'juns.product.how_can_we_help' | t }}</a>
               {%- when 'complementary' -%}
                 <product-recommendations
                   class="complementary-products quick-add-hidden{% if block.settings.make_collapsible_row %} is-accordion{% endif %}{% if block.settings.enable_quick_add %} complementary-products-contains-quick-add{% endif %}"
@@ -1406,23 +1421,25 @@
       endif
     -%}
     <div
-      class="juns-product-sticky"
+      class="juns-product-sticky is-visible"
       data-juns-sticky
-      hidden
     >
-      <div class="juns-product-sticky__meta">
-        <div class="juns-product-sticky__heading">
-          <p class="juns-product-sticky__title">{{ product.title | escape }}</p>
-          <div class="juns-product-sticky__fav">
-            {% render 'lumin-wishlist-pdp-button', product: product %}
+      <div class="juns-product-sticky__top">
+        <div class="juns-product-sticky__copy">
+          <div class="juns-product-sticky__heading">
+            <p class="juns-product-sticky__title">{{ product.title | escape }}</p>
+            <div class="juns-product-sticky__fav">
+              {% render 'lumin-wishlist-pdp-button', product: product %}
+            </div>
+          </div>
+          <div class="juns-product-sticky__price" data-juns-sticky-price>
+            {%- render 'price', product: product, use_variant: true, show_badges: false, price_class: 'juns-product-sticky__price-value' -%}
           </div>
         </div>
-        <div class="juns-product-sticky__price" data-juns-sticky-price>
-          {%- render 'price', product: product, use_variant: true, show_badges: false, price_class: 'juns-product-sticky__price-value' -%}
-        </div>
+        <div class="juns-product-sticky__swatches" data-juns-sticky-swatches></div>
       </div>
       <button
-        type="submit"
+        type="button"
         name="add"
         form="{{ juns_product_form_id }}"
         class="juns-product-sticky__add"
@@ -1439,6 +1456,7 @@
           {{ 'juns.product.add' | t }}
         {%- endif -%}
       </button>
+      <div class="juns-product-sticky__wallets" data-juns-sticky-wallets></div>
     </div>
 
     <script type="application/ld+json">

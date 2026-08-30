@@ -642,6 +642,24 @@
       "social": "Réseaux sociaux",
       "policies": "Politiques",
       "cookie_settings": "Paramètres des cookies"
+    },
+    "product": {
+      "add": "AJOUTER",
+      "select_size": "CHOISIR UNE TAILLE",
+      "close_size": "Fermer",
+      "size_chart": "Guide des tailles",
+      "complete_your_look": "COMPLÉTEZ VOTRE LOOK",
+      "few_items_left": "PLUS QUE QUELQUES ARTICLES",
+      "you_might_like": "VOUS AIMEREZ AUSSI",
+      "see_more": "Voir plus",
+      "see_less": "Voir moins",
+      "product_measurements": "MESURES DU PRODUIT",
+      "composition_prefix": "Composition",
+      "description": "Description",
+      "color": "Couleur",
+      "contents": "Composition",
+      "measurements": "Mesures",
+      "how_can_we_help": "COMMENT POUVONS-NOUS VOUS AIDER ?"
     }
   },
   "video_banner": {

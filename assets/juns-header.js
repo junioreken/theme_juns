@@ -63,7 +63,6 @@ class JunsEditorialNav extends HTMLElement {
 
   onTabClick(event) {
     this.activate(event.currentTarget);
-    if (!this.isDesktop) this.setView('panel');
   }
 
   onTabKeydown(event) {
@@ -93,7 +92,6 @@ class JunsEditorialNav extends HTMLElement {
 
     event.preventDefault();
     this.activate(this.tabs[nextIndex], true);
-    if (!this.isDesktop) this.setView('panel');
   }
 
   onNavClick(event) {
@@ -105,9 +103,8 @@ class JunsEditorialNav extends HTMLElement {
     }
 
     const drill = event.target.closest('.juns-nav__drill');
-    if (drill && this.contains(drill) && !this.isDesktop) {
+    if (drill && this.contains(drill)) {
       event.preventDefault();
-      this.openNested(drill.getAttribute('data-section'));
       return;
     }
 
@@ -151,13 +148,11 @@ class JunsEditorialNav extends HTMLElement {
     this.clearNested();
     this.updateBackLabel();
 
-    if (this.isDesktop) {
-      nextTab.scrollIntoView({
-        inline: 'nearest',
-        block: 'nearest',
-        behavior: this.reducedMotion ? 'auto' : 'smooth',
-      });
-    }
+    nextTab.scrollIntoView({
+      inline: 'nearest',
+      block: 'nearest',
+      behavior: this.reducedMotion ? 'auto' : 'smooth',
+    });
 
     if (focus) nextTab.focus();
   }

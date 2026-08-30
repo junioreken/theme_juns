@@ -36,7 +36,8 @@
       ],
       "settings": {
         "auto_advance": true,
-        "auto_advance_speed": 7,
+        "auto_advance_image": 5,
+        "auto_advance_video": 10,
         "show_arrows": true
       }
     },
@@ -69,10 +70,18 @@
         "entry_men"
       ],
       "settings": {}
+    },
+    "juns_details": {
+      "type": "juns-details",
+      "settings": {
+        "title": "THE DETAILS",
+        "scroll_label": "SCROLL DOWN"
+      }
     }
   },
   "order": [
     "juns_campaigns",
-    "juns_women_men"
+    "juns_women_men",
+    "juns_details"
   ]
 }

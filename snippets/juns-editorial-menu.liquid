@@ -143,6 +143,30 @@
     </div>
   </div>
 
+  <div class="juns-nav__rail">
+    <a class="juns-nav__rail-link" href="{{ routes.cart_url }}">
+      {{ 'juns.header.bag' | t: count: cart.item_count }}
+    </a>
+    {%- if shop.customer_accounts_enabled and section.settings.juns_show_account != false -%}
+      <a
+        class="juns-nav__rail-link juns-nav__rail-link--account"
+        href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+        rel="nofollow"
+      >
+        {%- if customer -%}
+          {{ 'customer.account_fallback' | t }}
+        {%- else -%}
+          {{ 'customer.log_in' | t }}
+        {%- endif -%}
+      </a>
+    {%- endif -%}
+    {%- if section.settings.juns_help_link != blank -%}
+      <a class="juns-nav__rail-link" href="{{ section.settings.juns_help_link }}">{{ 'juns.header.help' | t }}</a>
+    {%- elsif section.settings.juns_contact_link != blank -%}
+      <a class="juns-nav__rail-link" href="{{ section.settings.juns_contact_link }}">{{ 'juns.header.help' | t }}</a>
+    {%- endif -%}
+  </div>
+
   <div class="juns-nav__footer">
     {%- if shop.customer_accounts_enabled and section.settings.juns_show_account != false -%}
       <a
@@ -161,7 +185,9 @@
     {%- if use_dedicated_groups == false and nested_primary_count > 0 and section.settings.menu != blank -%}
       {%- for link in section.settings.menu.links -%}
         {%- if link.links.size == 0 -%}
-          <a class="juns-nav__utility-link juns-text-ui" href="{{ link.url }}">{{ link.title | escape }}</a>
+          {%- unless link.url == routes.account_login_url or link.url == routes.account_url -%}
+            <a class="juns-nav__utility-link juns-text-ui" href="{{ link.url }}">{{ link.title | escape }}</a>
+          {%- endunless -%}
         {%- endif -%}
       {%- endfor -%}
     {%- endif -%}
